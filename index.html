@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>汽车构造与原理 · 知识串联与真题题库</title>
+  <meta name="description" content="深职《汽车构造与原理》17讲PPT标红重点图文串联与134道已做真题交互练习系统">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link">跳至主内容</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+            <circle cx="7" cy="17" r="2"/>
+            <path d="M9 17h6"/>
+            <circle cx="17" cy="17" r="2"/>
+          </svg>
+        </span>
+        <span>汽车构造与原理</span>
+      </div>
+
+      <nav class="primary-tabs" role="tablist" aria-label="核心模块切换">
+        <button type="button" role="tab" id="tab-knowledge" class="primary-tab" aria-selected="true" aria-controls="panel-knowledge">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+          </svg>
+          <span>知识串联与PPT重点</span>
+          <span class="tab-count">17讲 · 103图</span>
+        </button>
+        <button type="button" role="tab" id="tab-practice" class="primary-tab" aria-selected="false" aria-controls="panel-practice">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 11l3 3L22 4"/>
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+          </svg>
+          <span>真题题库练习</span>
+          <span class="tab-count">134题</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换深浅色模式" title="切换深浅色模式">
+          <svg id="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-container">
+    <!-- ============ PART 01: 知识串联与PPT重点 ============ -->
+    <section id="panel-knowledge" role="tabpanel" aria-labelledby="tab-knowledge">
+      <div class="knowledge-layout">
+        <aside class="knowledge-sidebar" aria-label="章节与重点导航">
+          <div class="search-field">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input type="search" id="knowledge-search" class="search-input" placeholder="搜考点、标红词、参数..." aria-label="搜索知识点与PPT标红内容">
+          </div>
+
+          <button type="button" id="red-only-toggle" class="red-filter-btn" aria-pressed="false">
+            <span style="display:inline-flex;align-items:center;gap:6px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/>
+              </svg>
+              <span>只看 PPT 标红重点</span>
+            </span>
+            <span class="tabular" id="red-count-label">48组</span>
+          </button>
+
+          <nav aria-label="PPT目录">
+            <div class="toc-group-label">全书总纲</div>
+            <ul class="toc-list">
+              <li>
+                <a href="#sec-connections" class="toc-link" id="toc-conn-link">
+                  <span class="toc-code">MAP</span>
+                  <span>四大主线跨章串联</span>
+                </a>
+              </li>
+            </ul>
+            <div id="chapter-toc-container"></div>
+          </nav>
+        </aside>
+
+        <div class="knowledge-content">
+          <div id="sec-connections" class="connections-block">
+            <div class="block-bar">
+              <h1 class="block-title">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+                <span>全书四大主线跨章串联（燃油 vs 新能源/智能网联）</span>
+              </h1>
+            </div>
+            <div id="connections-grid" class="connections-grid"></div>
+          </div>
+
+          <div id="chapters-container" class="chapters-stack"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PART 02: 真题题库练习 ============ -->
+    <section id="panel-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+      <div class="practice-toolbar">
+        <div class="toolbar-row">
+          <div class="mode-switch" role="group" aria-label="刷题模式">
+            <button type="button" class="mode-btn" data-mode="single" aria-pressed="true">单题精练</button>
+            <button type="button" class="mode-btn" data-mode="list" aria-pressed="false">列表连刷</button>
+            <button type="button" class="mode-btn" data-mode="memorize" aria-pressed="false">背题速览</button>
+          </div>
+
+          <div class="filter-controls">
+            <label for="set-filter" class="skip-link">按作业章节筛选</label>
+            <select id="set-filter" class="select-ctrl" aria-label="按作业章节筛选">
+              <option value="ALL">全部已做作业（13套 · 134题）</option>
+            </select>
+
+            <div class="search-field" style="min-width:210px;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input type="search" id="quiz-search" class="search-input" style="min-height:42px;" placeholder="搜索题目关键词..." aria-label="搜索题目关键词">
+            </div>
+
+            <button type="button" id="shuffle-btn" class="action-btn" aria-pressed="false">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"/><path d="m18 2 4 4-4 4"/><path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"/><path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"/><path d="m18 14 4 4-4 4"/>
+              </svg>
+              <span>随机乱序</span>
+            </button>
+
+            <button type="button" id="reset-progress-btn" class="action-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span>清空重练</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div class="type-pills" id="type-pills" role="group" aria-label="题型筛选">
+            <button type="button" class="type-pill" data-type="ALL" aria-pressed="true">全部题型</button>
+            <button type="button" class="type-pill" data-type="单选题" aria-pressed="false">单选题</button>
+            <button type="button" class="type-pill" data-type="多选题" aria-pressed="false">多选题</button>
+            <button type="button" class="type-pill" data-type="判断题" aria-pressed="false">判断题</button>
+            <button type="button" class="type-pill" data-type="填空题" aria-pressed="false">填空题</button>
+            <button type="button" class="type-pill" data-type="STARRED" aria-pressed="false">重点收藏</button>
+          </div>
+
+          <div class="kpi-strip" aria-live="polite">
+            <span>筛选题量 <strong class="kpi-val" id="kpi-total">134</strong></span>
+            <span>本次已练 <strong class="kpi-val" id="kpi-done">0</strong></span>
+            <span>正确率 <strong class="kpi-val" id="kpi-acc">—</strong></span>
+            <span>收藏 <strong class="kpi-val" id="kpi-star">0</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="practice-workspace" class="practice-layout">
+        <div id="question-stage"></div>
+        <aside id="answer-sheet-aside" class="sheet-panel" aria-label="答题卡导航">
+          <h2 class="sheet-title">
+            <span>答题卡</span>
+            <span class="tabular" id="sheet-pos-label" style="font-weight:500;color:var(--fg-muted);">1 / 134</span>
+          </h2>
+          <div id="sheet-grid" class="sheet-grid"></div>
+          <div class="kbd-hint">
+            快捷键：<strong>1-4</strong> 或 <strong>A-D</strong> 选项 · <strong>Enter</strong> 提交/下一题 · <strong>← / →</strong> 切题
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Native Accessible Lightbox Modal for PPT Slides -->
+  <dialog id="slide-lightbox" class="lightbox" aria-labelledby="lb-caption-text">
+    <div class="lb-header">
+      <div>
+        <span class="tabular" id="lb-badge" style="font-size:0.78rem;font-weight:700;color:var(--accent-red);margin-right:8px;"></span>
+        <span id="lb-caption-text" class="lb-caption"></span>
+      </div>
+      <button type="button" id="lb-close" class="icon-btn" style="width:38px;height:38px;" aria-label="关闭大图预览">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="">
+    </div>
+    <div class="lb-footer">
+      <button type="button" id="lb-prev" class="action-btn">上一张图</button>
+      <span class="tabular" id="lb-counter" style="font-size:0.82rem;color:var(--fg-muted);"></span>
+      <button type="button" id="lb-next" class="action-btn">下一张图</button>
+    </div>
+  </dialog>
+
+  <script src="data/knowledge.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
