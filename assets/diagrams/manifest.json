@@ -1,0 +1,857 @@
+{
+  "1-1_p20": {
+    "id": "1-1_p20",
+    "code": "1-1",
+    "page": 20,
+    "src": "assets/diagrams/1-1_p20.webp",
+    "caption": "1886年卡尔·本茨一号三轮汽车",
+    "width": 1280,
+    "height": 572
+  },
+  "1-1_p41": {
+    "id": "1-1_p41",
+    "code": "1-1",
+    "page": 41,
+    "src": "assets/diagrams/1-1_p41.webp",
+    "caption": "串联、并联与混联混合动力构型",
+    "width": 1280,
+    "height": 521
+  },
+  "1-1_p47": {
+    "id": "1-1_p47",
+    "code": "1-1",
+    "page": 47,
+    "src": "assets/diagrams/1-1_p47.webp",
+    "caption": "中国汽车驾驶自动化 L0–L5 分级",
+    "width": 1166,
+    "height": 758
+  },
+  "1-2_p05": {
+    "id": "1-2_p05",
+    "code": "1-2",
+    "page": 5,
+    "src": "assets/diagrams/1-2_p05.webp",
+    "caption": "汽车四大系统总体组成树状图",
+    "width": 1280,
+    "height": 509
+  },
+  "1-2_p09": {
+    "id": "1-2_p09",
+    "code": "1-2",
+    "page": 9,
+    "src": "assets/diagrams/1-2_p09.webp",
+    "caption": "比亚迪电驱动三合一总成（电机·电控·减速器）",
+    "width": 1280,
+    "height": 741
+  },
+  "1-2_p12": {
+    "id": "1-2_p12",
+    "code": "1-2",
+    "page": 12,
+    "src": "assets/diagrams/1-2_p12.webp",
+    "caption": "奥迪 Ultra Quattro 四驱传动布置",
+    "width": 1237,
+    "height": 773
+  },
+  "2-1_p12": {
+    "id": "2-1_p12",
+    "code": "2-1",
+    "page": 12,
+    "src": "assets/diagrams/2-1_p12.webp",
+    "caption": "四冲程汽油机循环与做功冲程",
+    "width": 1280,
+    "height": 741
+  },
+  "2-1_p15": {
+    "id": "2-1_p15",
+    "code": "2-1",
+    "page": 15,
+    "src": "assets/diagrams/2-1_p15.webp",
+    "caption": "气缸上下止点、活塞行程与工作容积",
+    "width": 1280,
+    "height": 638
+  },
+  "2-1_p22": {
+    "id": "2-1_p22",
+    "code": "2-1",
+    "page": 22,
+    "src": "assets/diagrams/2-1_p22.webp",
+    "caption": "发动机节气门全开外特性曲线",
+    "width": 987,
+    "height": 667
+  },
+  "2-1_p23": {
+    "id": "2-1_p23",
+    "code": "2-1",
+    "page": 23,
+    "src": "assets/diagrams/2-1_p23.webp",
+    "caption": "曲柄连杆机构（机体组·活塞连杆组·曲轴飞轮组）",
+    "width": 1270,
+    "height": 654
+  },
+  "2-1_p33": {
+    "id": "2-1_p33",
+    "code": "2-1",
+    "page": 33,
+    "src": "assets/diagrams/2-1_p33.webp",
+    "caption": "气环密封传热与组合油环刮油结构",
+    "width": 1114,
+    "height": 550
+  },
+  "2-1_p40": {
+    "id": "2-1_p40",
+    "code": "2-1",
+    "page": 40,
+    "src": "assets/diagrams/2-1_p40.webp",
+    "caption": "配气机构：气门组与正时传动组",
+    "width": 1280,
+    "height": 626
+  },
+  "2-1_p44": {
+    "id": "2-1_p44",
+    "code": "2-1",
+    "page": 44,
+    "src": "assets/diagrams/2-1_p44.webp",
+    "caption": "配气相位环形图与气门重叠角",
+    "width": 1280,
+    "height": 737
+  },
+  "2-1_p47": {
+    "id": "2-1_p47",
+    "code": "2-1",
+    "page": 47,
+    "src": "assets/diagrams/2-1_p47.webp",
+    "caption": "可变配气正时（VVT）系统构成",
+    "width": 1278,
+    "height": 682
+  },
+  "2-1_p57": {
+    "id": "2-1_p57",
+    "code": "2-1",
+    "page": 57,
+    "src": "assets/diagrams/2-1_p57.webp",
+    "caption": "发动机压力润滑油路循环总览",
+    "width": 1280,
+    "height": 734
+  },
+  "2-1_p69": {
+    "id": "2-1_p69",
+    "code": "2-1",
+    "page": 69,
+    "src": "assets/diagrams/2-1_p69.webp",
+    "caption": "发动机水冷系统节温器大循环散热",
+    "width": 1082,
+    "height": 792
+  },
+  "2-2_p07": {
+    "id": "2-2_p07",
+    "code": "2-2",
+    "page": 7,
+    "src": "assets/diagrams/2-2_p07.webp",
+    "caption": "起动机吸拉线圈与保持线圈控制电路",
+    "width": 1189,
+    "height": 653
+  },
+  "2-2_p11": {
+    "id": "2-2_p11",
+    "code": "2-2",
+    "page": 11,
+    "src": "assets/diagrams/2-2_p11.webp",
+    "caption": "汽车12V单线制并联负极搭铁电源系",
+    "width": 1139,
+    "height": 684
+  },
+  "2-2_p18": {
+    "id": "2-2_p18",
+    "code": "2-2",
+    "page": 18,
+    "src": "assets/diagrams/2-2_p18.webp",
+    "caption": "发动机管理系统（传感器—ECU—执行器）",
+    "width": 1280,
+    "height": 757
+  },
+  "2-2_p26": {
+    "id": "2-2_p26",
+    "code": "2-2",
+    "page": 26,
+    "src": "assets/diagrams/2-2_p26.webp",
+    "caption": "废气涡轮增压器工作原理",
+    "width": 1280,
+    "height": 718
+  },
+  "2-2_p38": {
+    "id": "2-2_p38",
+    "code": "2-2",
+    "page": 38,
+    "src": "assets/diagrams/2-2_p38.webp",
+    "caption": "缸内高压直喷供油油轨与PWM控制",
+    "width": 1280,
+    "height": 704
+  },
+  "2-2_p39": {
+    "id": "2-2_p39",
+    "code": "2-2",
+    "page": 39,
+    "src": "assets/diagrams/2-2_p39.webp",
+    "caption": "奥迪EA888进气道+缸内双喷射系统",
+    "width": 1045,
+    "height": 757
+  },
+  "2-2_p45": {
+    "id": "2-2_p45",
+    "code": "2-2",
+    "page": 45,
+    "src": "assets/diagrams/2-2_p45.webp",
+    "caption": "点火提前角与上止点后10°峰值缸压",
+    "width": 1280,
+    "height": 698
+  },
+  "2-2_p51": {
+    "id": "2-2_p51",
+    "code": "2-2",
+    "page": 51,
+    "src": "assets/diagrams/2-2_p51.webp",
+    "caption": "三元催化转换器与前后氧传感器闭环",
+    "width": 1280,
+    "height": 481
+  },
+  "3-1_p12": {
+    "id": "3-1_p12",
+    "code": "3-1",
+    "page": 12,
+    "src": "assets/diagrams/3-1_p12.webp",
+    "caption": "磷酸铁锂刀片电池与三元锂电池",
+    "width": 1215,
+    "height": 460
+  },
+  "3-1_p17": {
+    "id": "3-1_p17",
+    "code": "3-1",
+    "page": 17,
+    "src": "assets/diagrams/3-1_p17.webp",
+    "caption": "锂离子单体电芯内部解剖结构",
+    "width": 1280,
+    "height": 575
+  },
+  "3-1_p19": {
+    "id": "3-1_p19",
+    "code": "3-1",
+    "page": 19,
+    "src": "assets/diagrams/3-1_p19.webp",
+    "caption": "锂离子“摇椅式”充放电嵌入脱出原理",
+    "width": 1280,
+    "height": 713
+  },
+  "3-1_p22": {
+    "id": "3-1_p22",
+    "code": "3-1",
+    "page": 22,
+    "src": "assets/diagrams/3-1_p22.webp",
+    "caption": "电芯—模组—动力电池包（PACK）串并联",
+    "width": 1275,
+    "height": 658
+  },
+  "3-1_p28": {
+    "id": "3-1_p28",
+    "code": "3-1",
+    "page": 28,
+    "src": "assets/diagrams/3-1_p28.webp",
+    "caption": "BMS电池管理系统信号采集与控制",
+    "width": 1280,
+    "height": 738
+  },
+  "3-1_p35": {
+    "id": "3-1_p35",
+    "code": "3-1",
+    "page": 35,
+    "src": "assets/diagrams/3-1_p35.webp",
+    "caption": "水冷动力电池热管理（空调冷却+PTC加热）",
+    "width": 1159,
+    "height": 792
+  },
+  "3-2_p06": {
+    "id": "3-2_p06",
+    "code": "3-2",
+    "page": 6,
+    "src": "assets/diagrams/3-2_p06.webp",
+    "caption": "驱动电机低速恒转矩与高速恒功率特性曲线",
+    "width": 1025,
+    "height": 626
+  },
+  "3-2_p17": {
+    "id": "3-2_p17",
+    "code": "3-2",
+    "page": 17,
+    "src": "assets/diagrams/3-2_p17.webp",
+    "caption": "永磁同步电机（PMSM）定转子分解图",
+    "width": 1269,
+    "height": 580
+  },
+  "3-2_p21": {
+    "id": "3-2_p21",
+    "code": "3-2",
+    "page": 21,
+    "src": "assets/diagrams/3-2_p21.webp",
+    "caption": "永磁同步电机磁阻最小路径同步旋转",
+    "width": 1184,
+    "height": 417
+  },
+  "3-2_p30": {
+    "id": "3-2_p30",
+    "code": "3-2",
+    "page": 30,
+    "src": "assets/diagrams/3-2_p30.webp",
+    "caption": "MCU三相逆变（DC-AC）闭环控制框图",
+    "width": 1280,
+    "height": 790
+  },
+  "3-2_p36": {
+    "id": "3-2_p36",
+    "code": "3-2",
+    "page": 36,
+    "src": "assets/diagrams/3-2_p36.webp",
+    "caption": "制动能量回馈（AC-DC整流回充）流程",
+    "width": 1112,
+    "height": 578
+  },
+  "3-2_p41": {
+    "id": "3-2_p41",
+    "code": "3-2",
+    "page": 41,
+    "src": "assets/diagrams/3-2_p41.webp",
+    "caption": "电机控制器内部解剖（IGBT·预充电容·扼流圈）",
+    "width": 919,
+    "height": 582
+  },
+  "3-2_p47": {
+    "id": "3-2_p47",
+    "code": "3-2",
+    "page": 47,
+    "src": "assets/diagrams/3-2_p47.webp",
+    "caption": "IGBT绝缘栅双极型晶体管结构与等效电路",
+    "width": 1149,
+    "height": 670
+  },
+  "3-2_p58": {
+    "id": "3-2_p58",
+    "code": "3-2",
+    "page": 58,
+    "src": "assets/diagrams/3-2_p58.webp",
+    "caption": "VCU高压上电预充与下电控制流程",
+    "width": 1280,
+    "height": 593
+  },
+  "4-1_p06": {
+    "id": "4-1_p06",
+    "code": "4-1",
+    "page": 6,
+    "src": "assets/diagrams/4-1_p06.webp",
+    "caption": "电子电气架构（分布式→域控制→中央集中）",
+    "width": 1111,
+    "height": 711
+  },
+  "4-1_p09": {
+    "id": "4-1_p09",
+    "code": "4-1",
+    "page": 9,
+    "src": "assets/diagrams/4-1_p09.webp",
+    "caption": "传统点对点线束与多路传输总线对比",
+    "width": 1013,
+    "height": 789
+  },
+  "4-1_p17": {
+    "id": "4-1_p17",
+    "code": "4-1",
+    "page": 17,
+    "src": "assets/diagrams/4-1_p17.webp",
+    "caption": "网关（Gateway）跨协议不同网速数据交换",
+    "width": 1256,
+    "height": 658
+  },
+  "4-1_p22": {
+    "id": "4-1_p22",
+    "code": "4-1",
+    "page": 22,
+    "src": "assets/diagrams/4-1_p22.webp",
+    "caption": "LIN单线电平识别与CAN双线差分识别",
+    "width": 1169,
+    "height": 483
+  },
+  "4-1_p26": {
+    "id": "4-1_p26",
+    "code": "4-1",
+    "page": 26,
+    "src": "assets/diagrams/4-1_p26.webp",
+    "caption": "C-V2X车联网蜂窝（Uu）与直连（PC5）通信",
+    "width": 796,
+    "height": 376
+  },
+  "4-2_p05": {
+    "id": "4-2_p05",
+    "code": "4-2",
+    "page": 5,
+    "src": "assets/diagrams/4-2_p05.webp",
+    "caption": "汽车前部灯光分布（行·小·转·大·雾）",
+    "width": 1280,
+    "height": 730
+  },
+  "4-2_p06": {
+    "id": "4-2_p06",
+    "code": "4-2",
+    "page": 6,
+    "src": "assets/diagrams/4-2_p06.webp",
+    "caption": "汽车后部灯光分布（尾·制·转·倒·雾）",
+    "width": 1280,
+    "height": 721
+  },
+  "4-2_p10": {
+    "id": "4-2_p10",
+    "code": "4-2",
+    "page": 10,
+    "src": "assets/diagrams/4-2_p10.webp",
+    "caption": "AFS自适应大灯随动转向与多模式光束",
+    "width": 1214,
+    "height": 792
+  },
+  "4-2_p19": {
+    "id": "4-2_p19",
+    "code": "4-2",
+    "page": 19,
+    "src": "assets/diagrams/4-2_p19.webp",
+    "caption": "汽车空调膨胀阀式制冷循环（冷凝散热·蒸发吸热）",
+    "width": 1280,
+    "height": 646
+  },
+  "4-3_p06": {
+    "id": "4-3_p06",
+    "code": "4-3",
+    "page": 6,
+    "src": "assets/diagrams/4-3_p06.webp",
+    "caption": "纯电动汽车高压电气系统连接拓扑",
+    "width": 1280,
+    "height": 776
+  },
+  "4-3_p12": {
+    "id": "4-3_p12",
+    "code": "4-3",
+    "page": 12,
+    "src": "assets/diagrams/4-3_p12.webp",
+    "caption": "高压配电盒与正负/预充接触器工作原理",
+    "width": 1280,
+    "height": 582
+  },
+  "4-3_p13": {
+    "id": "4-3_p13",
+    "code": "4-3",
+    "page": 13,
+    "src": "assets/diagrams/4-3_p13.webp",
+    "caption": "高压互锁（HVIL）低压信号连续性监测回路",
+    "width": 1280,
+    "height": 779
+  },
+  "4-3_p14": {
+    "id": "4-3_p14",
+    "code": "4-3",
+    "page": 14,
+    "src": "assets/diagrams/4-3_p14.webp",
+    "caption": "高压配电系统各支路（OBC·DC/DC·PTC·压缩机）",
+    "width": 868,
+    "height": 499
+  },
+  "5-1_p07": {
+    "id": "5-1_p07",
+    "code": "5-1",
+    "page": 7,
+    "src": "assets/diagrams/5-1_p07.webp",
+    "caption": "传统燃油车动力传动系统总成布置",
+    "width": 1280,
+    "height": 777
+  },
+  "5-1_p09": {
+    "id": "5-1_p09",
+    "code": "5-1",
+    "page": 9,
+    "src": "assets/diagrams/5-1_p09.webp",
+    "caption": "膜片弹簧离合器压盘、从动盘与分离机构",
+    "width": 1280,
+    "height": 675
+  },
+  "5-1_p14": {
+    "id": "5-1_p14",
+    "code": "5-1",
+    "page": 14,
+    "src": "assets/diagrams/5-1_p14.webp",
+    "caption": "手动变速器齿轮啮合减速增扭原理",
+    "width": 1274,
+    "height": 727
+  },
+  "5-1_p20": {
+    "id": "5-1_p20",
+    "code": "5-1",
+    "page": 20,
+    "src": "assets/diagrams/5-1_p20.webp",
+    "caption": "液力自动变速器（AT）核心结构",
+    "width": 1280,
+    "height": 634
+  },
+  "5-1_p24": {
+    "id": "5-1_p24",
+    "code": "5-1",
+    "page": 24,
+    "src": "assets/diagrams/5-1_p24.webp",
+    "caption": "无级变速器（CVT）锥轮与传动钢带/链",
+    "width": 980,
+    "height": 616
+  },
+  "5-1_p26": {
+    "id": "5-1_p26",
+    "code": "5-1",
+    "page": 26,
+    "src": "assets/diagrams/5-1_p26.webp",
+    "caption": "双离合变速器（DCT）K1/K2与奇偶输入轴",
+    "width": 1252,
+    "height": 759
+  },
+  "5-1_p34": {
+    "id": "5-1_p34",
+    "code": "5-1",
+    "page": 34,
+    "src": "assets/diagrams/5-1_p34.webp",
+    "caption": "驱动半轴三销式+球笼式双等速万向节",
+    "width": 1280,
+    "height": 588
+  },
+  "5-1_p41": {
+    "id": "5-1_p41",
+    "code": "5-1",
+    "page": 41,
+    "src": "assets/diagrams/5-1_p41.webp",
+    "caption": "行星锥齿轮差速器结构与差速原理",
+    "width": 1157,
+    "height": 783
+  },
+  "5-1_p43": {
+    "id": "5-1_p43",
+    "code": "5-1",
+    "page": 43,
+    "src": "assets/diagrams/5-1_p43.webp",
+    "caption": "FF / FR / MR / 4WD 四大驱动形式布置",
+    "width": 1280,
+    "height": 652
+  },
+  "5-2_p05": {
+    "id": "5-2_p05",
+    "code": "5-2",
+    "page": 5,
+    "src": "assets/diagrams/5-2_p05.webp",
+    "caption": "纯电动汽车六种电机与驱动桥布置构型",
+    "width": 1280,
+    "height": 690
+  },
+  "5-2_p12": {
+    "id": "5-2_p12",
+    "code": "5-2",
+    "page": 12,
+    "src": "assets/diagrams/5-2_p12.webp",
+    "caption": "混联式混合动力系统功率流（主流占比80%）",
+    "width": 1132,
+    "height": 576
+  },
+  "5-2_p16": {
+    "id": "5-2_p16",
+    "code": "5-2",
+    "page": 16,
+    "src": "assets/diagrams/5-2_p16.webp",
+    "caption": "丰田THS行星齿轮功率分流双电机路线",
+    "width": 1280,
+    "height": 629
+  },
+  "5-2_p23": {
+    "id": "5-2_p23",
+    "code": "5-2",
+    "page": 23,
+    "src": "assets/diagrams/5-2_p23.webp",
+    "caption": "比亚迪第五代DM-i 5.0 EHS电混系统构型",
+    "width": 1217,
+    "height": 508
+  },
+  "6-1_p08": {
+    "id": "6-1_p08",
+    "code": "6-1",
+    "page": 8,
+    "src": "assets/diagrams/6-1_p08.webp",
+    "caption": "非承载式独立车架与承载式车身对比",
+    "width": 1280,
+    "height": 748
+  },
+  "6-1_p10": {
+    "id": "6-1_p10",
+    "code": "6-1",
+    "page": 10,
+    "src": "assets/diagrams/6-1_p10.webp",
+    "caption": "轿车前/中/后三段式碰撞溃缩吸能结构",
+    "width": 1280,
+    "height": 335
+  },
+  "6-1_p14": {
+    "id": "6-1_p14",
+    "code": "6-1",
+    "page": 14,
+    "src": "assets/diagrams/6-1_p14.webp",
+    "caption": "车门内外板与1400MPa侧防撞梁结构",
+    "width": 1280,
+    "height": 685
+  },
+  "6-1_p21": {
+    "id": "6-1_p21",
+    "code": "6-1",
+    "page": 21,
+    "src": "assets/diagrams/6-1_p21.webp",
+    "caption": "正面碰撞能量吸收与多通道载荷分散路径",
+    "width": 1265,
+    "height": 608
+  },
+  "6-2_p07": {
+    "id": "6-2_p07",
+    "code": "6-2",
+    "page": 7,
+    "src": "assets/diagrams/6-2_p07.webp",
+    "caption": "车轮总成分解：轮辋、轮辐与轮毂",
+    "width": 1209,
+    "height": 697
+  },
+  "6-2_p09": {
+    "id": "6-2_p09",
+    "code": "6-2",
+    "page": 9,
+    "src": "assets/diagrams/6-2_p09.webp",
+    "caption": "深槽式、平底式与对开式轮辋截面",
+    "width": 1265,
+    "height": 396
+  },
+  "6-2_p12": {
+    "id": "6-2_p12",
+    "code": "6-2",
+    "page": 12,
+    "src": "assets/diagrams/6-2_p12.webp",
+    "caption": "斜交轮胎与子午线轮胎帘线结构对比",
+    "width": 1280,
+    "height": 768
+  },
+  "6-2_p16": {
+    "id": "6-2_p16",
+    "code": "6-2",
+    "page": 16,
+    "src": "assets/diagrams/6-2_p16.webp",
+    "caption": "子午线轮胎侧壁规格参数图解",
+    "width": 1169,
+    "height": 792
+  },
+  "6-2_p36": {
+    "id": "6-2_p36",
+    "code": "6-2",
+    "page": 36,
+    "src": "assets/diagrams/6-2_p36.webp",
+    "caption": "悬架三大组成：弹性元件·减振器·导向机构",
+    "width": 1280,
+    "height": 669
+  },
+  "6-2_p43": {
+    "id": "6-2_p43",
+    "code": "6-2",
+    "page": 43,
+    "src": "assets/diagrams/6-2_p43.webp",
+    "caption": "麦弗逊式独立前悬架结构",
+    "width": 1280,
+    "height": 765
+  },
+  "6-2_p46": {
+    "id": "6-2_p46",
+    "code": "6-2",
+    "page": 46,
+    "src": "assets/diagrams/6-2_p46.webp",
+    "caption": "多连杆式独立后悬架结构",
+    "width": 874,
+    "height": 624
+  },
+  "6-2_p54": {
+    "id": "6-2_p54",
+    "code": "6-2",
+    "page": 54,
+    "src": "assets/diagrams/6-2_p54.webp",
+    "caption": "横向稳定杆防车身侧倾扭转原理",
+    "width": 1056,
+    "height": 681
+  },
+  "6-2_p57": {
+    "id": "6-2_p57",
+    "code": "6-2",
+    "page": 57,
+    "src": "assets/diagrams/6-2_p57.webp",
+    "caption": "车轮外倾角等四轮定位几何定义",
+    "width": 1000,
+    "height": 718
+  },
+  "7-1_p09": {
+    "id": "7-1_p09",
+    "code": "7-1",
+    "page": 9,
+    "src": "assets/diagrams/7-1_p09.webp",
+    "caption": "机械转向系统（操纵机构·转向器·传动机构）",
+    "width": 1089,
+    "height": 622
+  },
+  "7-1_p11": {
+    "id": "7-1_p11",
+    "code": "7-1",
+    "page": 11,
+    "src": "assets/diagrams/7-1_p11.webp",
+    "caption": "齿轮齿条式与循环球式转向器",
+    "width": 1119,
+    "height": 792
+  },
+  "7-1_p16": {
+    "id": "7-1_p16",
+    "code": "7-1",
+    "page": 16,
+    "src": "assets/diagrams/7-1_p16.webp",
+    "caption": "电动助力转向三种布置：C-EPS / P-EPS / R-EPS",
+    "width": 1280,
+    "height": 325
+  },
+  "7-1_p17": {
+    "id": "7-1_p17",
+    "code": "7-1",
+    "page": 17,
+    "src": "assets/diagrams/7-1_p17.webp",
+    "caption": "奥迪EPS传感器、控制单元与助力电机总成",
+    "width": 1280,
+    "height": 779
+  },
+  "7-1_p28": {
+    "id": "7-1_p28",
+    "code": "7-1",
+    "page": 28,
+    "src": "assets/diagrams/7-1_p28.webp",
+    "caption": "线控转向（SBW）人工与自动驾驶双模式控制流",
+    "width": 1280,
+    "height": 749
+  },
+  "7-2_p08": {
+    "id": "7-2_p08",
+    "code": "7-2",
+    "page": 8,
+    "src": "assets/diagrams/7-2_p08.webp",
+    "caption": "液压行车制动总泵、真空助力器、轮缸与制动器",
+    "width": 1076,
+    "height": 558
+  },
+  "7-2_p14": {
+    "id": "7-2_p14",
+    "code": "7-2",
+    "page": 14,
+    "src": "assets/diagrams/7-2_p14.webp",
+    "caption": "鼓式制动器领蹄增势与从蹄减势原理",
+    "width": 1280,
+    "height": 444
+  },
+  "7-2_p16": {
+    "id": "7-2_p16",
+    "code": "7-2",
+    "page": 16,
+    "src": "assets/diagrams/7-2_p16.webp",
+    "caption": "定钳盘式与浮钳盘式制动器工作对比",
+    "width": 1280,
+    "height": 755
+  },
+  "7-2_p23": {
+    "id": "7-2_p23",
+    "code": "7-2",
+    "page": 23,
+    "src": "assets/diagrams/7-2_p23.webp",
+    "caption": "电子驻车制动系统（EPB）电机卡钳结构",
+    "width": 1280,
+    "height": 742
+  },
+  "7-2_p32": {
+    "id": "7-2_p32",
+    "code": "7-2",
+    "page": 32,
+    "src": "assets/diagrams/7-2_p32.webp",
+    "caption": "纵向/横向附着系数—滑移率曲线（S≈20%峰值）",
+    "width": 1280,
+    "height": 665
+  },
+  "7-2_p35": {
+    "id": "7-2_p35",
+    "code": "7-2",
+    "page": 35,
+    "src": "assets/diagrams/7-2_p35.webp",
+    "caption": "ESP电子稳定程序传感器与液压控制单元架构",
+    "width": 1220,
+    "height": 792
+  },
+  "7-2_p41": {
+    "id": "7-2_p41",
+    "code": "7-2",
+    "page": 41,
+    "src": "assets/diagrams/7-2_p41.webp",
+    "caption": "线控制动EHB踏板模拟器解耦与电液建压",
+    "width": 1266,
+    "height": 780
+  },
+  "8-1_p05": {
+    "id": "8-1_p05",
+    "code": "8-1",
+    "page": 5,
+    "src": "assets/diagrams/8-1_p05.webp",
+    "caption": "汽车动力性加速过程曲线与三大指标",
+    "width": 1243,
+    "height": 633
+  },
+  "8-1_p23": {
+    "id": "8-1_p23",
+    "code": "8-1",
+    "page": 23,
+    "src": "assets/diagrams/8-1_p23.webp",
+    "caption": "发动机万有特性等油耗曲线图",
+    "width": 1280,
+    "height": 750
+  },
+  "8-2_p08": {
+    "id": "8-2_p08",
+    "code": "8-2",
+    "page": 8,
+    "src": "assets/diagrams/8-2_p08.webp",
+    "caption": "地面制动力FXb、制动器制动力Fμ与附着力Fφ关系",
+    "width": 940,
+    "height": 689
+  },
+  "8-2_p16": {
+    "id": "8-2_p16",
+    "code": "8-2",
+    "page": 16,
+    "src": "assets/diagrams/8-2_p16.webp",
+    "caption": "β线与I曲线交点：同步附着系数φ0",
+    "width": 1280,
+    "height": 694
+  },
+  "8-2_p28": {
+    "id": "8-2_p28",
+    "code": "8-2",
+    "page": 28,
+    "src": "assets/diagrams/8-2_p28.webp",
+    "caption": "不足转向、中性转向与过多转向稳态响应曲线",
+    "width": 1280,
+    "height": 439
+  },
+  "8-2_p30": {
+    "id": "8-2_p30",
+    "code": "8-2",
+    "page": 30,
+    "src": "assets/diagrams/8-2_p30.webp",
+    "caption": "弹性轮胎坐标系：侧偏力FY与侧偏角α",
+    "width": 1280,
+    "height": 734
+  }
+}

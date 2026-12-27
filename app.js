@@ -1,954 +1,934 @@
-/* AutoStructurePro Interactive Engine */
+/* Application Controller — Focused Single-Lecture Studio & Zen Quiz */
 (function () {
   "use strict";
 
   const KB = window.KNOWLEDGE_BASE;
   const QB = window.QUESTION_BANK;
+  const ANIM = window.AUTO_ANIMATIONS;
 
-  const STORAGE_KEY = "szpu_auto_structure_v1";
-  let saved = { answers: {}, starred: {}, theme: null };
+  const STORE_KEY = "szpu_auto_studio_v2";
+  let store = { answers: {}, starred: {}, theme: "light", lastCode: "1-1" };
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) saved = Object.assign(saved, JSON.parse(raw));
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) store = Object.assign(store, JSON.parse(raw));
   } catch (_) {}
 
-  function persist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
-    } catch (_) {}
+  function saveStore() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (_) {}
   }
 
-  // ============ THEME ============
-  const htmlEl = document.documentElement;
-  const themeBtn = document.getElementById("theme-toggle");
-  const iconSun = document.getElementById("icon-sun");
-  const iconMoon = document.getElementById("icon-moon");
-
-  function applyTheme(t) {
-    htmlEl.setAttribute("data-theme", t);
-    const isDark = t === "dark";
-    iconSun.hidden = !isDark;
-    iconMoon.hidden = isDark;
-  }
-
-  const initTheme =
-    saved.theme ||
-    (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-  applyTheme(initTheme);
-
-  themeBtn.addEventListener("click", () => {
-    const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    saved.theme = next;
-    persist();
-    applyTheme(next);
-  });
-
-  // ============ PRIMARY TABS ============
-  const tabKnowledge = document.getElementById("tab-knowledge");
-  const tabPractice = document.getElementById("tab-practice");
-  const panelKnowledge = document.getElementById("panel-knowledge");
-  const panelPractice = document.getElementById("panel-practice");
-
-  function switchPrimaryTab(target) {
-    const isK = target === "knowledge";
-    tabKnowledge.setAttribute("aria-selected", String(isK));
-    tabPractice.setAttribute("aria-selected", String(!isK));
-    panelKnowledge.hidden = !isK;
-    panelPractice.hidden = isK;
-    if (!isK) {
-      renderPractice();
-    }
-  }
-
-  tabKnowledge.addEventListener("click", () => switchPrimaryTab("knowledge"));
-  tabPractice.addEventListener("click", () => switchPrimaryTab("practice"));
-
-  // Map PPT code -> matching Homework set name for instant 1-click cross-jump
-  const PPT_TO_SET = {
-    "1-1": "任务1-1 介绍一辆汽车的技术特点",
-    "1-2": "任务1-1 介绍一辆汽车的技术特点",
-    "2-1": "任务2-1 不解体检测发动机",
-    "2-2": "任务2-2 检测发动机管理系统",
-    "3-1": "作业3-1 测验-动力电池",
-    "3-2": "作业3-2 测验-驱动电机",
-    "4-1": "任务4-1 测验-汽车电气系统",
-    "4-2": "任务4-1 测验-汽车电气系统",
-    "4-3": "任务4-2 测验-汽车高压电气系统",
-    "5-1": "任务5-1 描述车辆的动力传动路线",
-    "5-2": "任务5-2 检查汽车传动系统",
-    "6-1": "任务6-1 介绍一辆汽车车身特点",
-    "6-2": "任务6-2 检查行驶系统",
-    "7-1": "任务8-1 检查制动系统",
-    "7-2": "任务8-1 检查制动系统",
-    "8-1": "ALL",
-    "8-2": "任务8-1 检查制动系统"
-  };
-
-  // ============ LIGHTBOX ============
-  const lightbox = document.getElementById("slide-lightbox");
-  const lbImg = document.getElementById("lb-img");
-  const lbBadge = document.getElementById("lb-badge");
-  const lbCaption = document.getElementById("lb-caption-text");
-  const lbCounter = document.getElementById("lb-counter");
-  const lbClose = document.getElementById("lb-close");
-  const lbPrev = document.getElementById("lb-prev");
-  const lbNext = document.getElementById("lb-next");
-
-  const allSlidesFlat = [];
-  KB.chapters.forEach((ch) => {
-    ch.sections.forEach((sec) => {
-      (sec.slides || []).forEach((sl) => allSlidesFlat.push(sl));
-    });
-  });
-
-  let currentSlideIdx = 0;
-  let lastOpener = null;
-
-  function showSlideAt(idx) {
-    if (!allSlidesFlat.length) return;
-    currentSlideIdx = (idx + allSlidesFlat.length) % allSlidesFlat.length;
-    const sl = allSlidesFlat[currentSlideIdx];
-    lbImg.src = sl.src;
-    lbImg.alt = sl.caption;
-    lbBadge.textContent = `PPT ${sl.code} · P${sl.page}`;
-    lbCaption.textContent = sl.caption;
-    lbCounter.textContent = `${currentSlideIdx + 1} / ${allSlidesFlat.length}`;
-  }
-
-  function openLightbox(slideId, openerEl) {
-    const idx = allSlidesFlat.findIndex((s) => s.id === slideId);
-    if (idx === -1) return;
-    lastOpener = openerEl || document.activeElement;
-    showSlideAt(idx);
-    if (typeof lightbox.showModal === "function") {
-      lightbox.showModal();
-    } else {
-      lightbox.setAttribute("open", "");
-    }
-    lbClose.focus();
-  }
-
-  lbClose.addEventListener("click", () => lightbox.close());
-  lbPrev.addEventListener("click", () => showSlideAt(currentSlideIdx - 1));
-  lbNext.addEventListener("click", () => showSlideAt(currentSlideIdx + 1));
-  lightbox.addEventListener("click", (e) => {
-    if (e.target === lightbox) lightbox.close();
-  });
-  lightbox.addEventListener("close", () => {
-    if (lastOpener && typeof lastOpener.focus === "function") lastOpener.focus();
-  });
-
-  // ============ PART 01 RENDERER ============
-  const tocContainer = document.getElementById("chapter-toc-container");
-  const connGrid = document.getElementById("connections-grid");
-  const connBlock = document.getElementById("sec-connections");
-  const chaptersContainer = document.getElementById("chapters-container");
-  const kSearchInput = document.getElementById("knowledge-search");
-  const redOnlyBtn = document.getElementById("red-only-toggle");
-
-  let redOnlyMode = false;
-  let kQuery = "";
-
-  function escapeHtml(str) {
-    return String(str)
+  function esc(s) {
+    return String(s)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
   }
 
-  function buildToc() {
-    const groups = {};
-    KB.chapters.forEach((ch) => {
-      if (!groups[ch.group]) groups[ch.group] = [];
-      groups[ch.group].push(ch);
-    });
-    let html = "";
-    Object.keys(groups).forEach((g) => {
-      html += `<div class="toc-group-label">${escapeHtml(g)}</div><ul class="toc-list">`;
-      groups[g].forEach((ch) => {
-        const shortTitle = ch.title.replace(/^\d+-\d+\s*/, "");
-        html += `<li><a href="#ppt-${ch.code}" class="toc-link" data-toc="${ch.code}"><span class="toc-code">${ch.code}</span><span>${escapeHtml(shortTitle)}</span></a></li>`;
-      });
-      html += `</ul>`;
-    });
-    tocContainer.innerHTML = html;
+  // Highlight 【...】 phrases in crisp Signal Red without clutter
+  function formatHighlights(s) {
+    return esc(s).replace(/【([^】]+)】/g, '<span class="hl-red">$1</span>');
   }
 
-  function renderConnections() {
-    connGrid.innerHTML = KB.systemConnections
+  // ==================== THEME ====================
+  const htmlEl = document.documentElement;
+  const themeBtn = document.getElementById("theme-btn");
+  const icoMoon = document.getElementById("ico-moon");
+  const icoSun = document.getElementById("ico-sun");
+
+  function setTheme(t) {
+    htmlEl.setAttribute("data-theme", t);
+    icoMoon.hidden = t === "dark";
+    icoSun.hidden = t !== "dark";
+  }
+  setTheme(store.theme || "light");
+
+  themeBtn.addEventListener("click", () => {
+    store.theme = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    saveStore();
+    setTheme(store.theme);
+  });
+
+  // ==================== TOP VIEW TABS ====================
+  const tabStudy = document.getElementById("tab-study");
+  const tabQuiz = document.getElementById("tab-quiz");
+  const viewStudy = document.getElementById("view-study");
+  const viewQuiz = document.getElementById("view-quiz");
+
+  function switchView(which) {
+    const isStudy = which === "study";
+    tabStudy.setAttribute("aria-selected", String(isStudy));
+    tabQuiz.setAttribute("aria-selected", String(!isStudy));
+    viewStudy.hidden = !isStudy;
+    viewQuiz.hidden = isStudy;
+    if (!isStudy) renderQuiz();
+  }
+
+  tabStudy.addEventListener("click", () => switchView("study"));
+  tabQuiz.addEventListener("click", () => switchView("quiz"));
+
+  // ==================== OVERVIEW BLUEPRINT & 4 MASTER CHAINS ====================
+  const toggleOverviewBtn = document.getElementById("toggle-overview-btn");
+  const overviewBody = document.getElementById("overview-body");
+  toggleOverviewBtn.addEventListener("click", () => {
+    const open = overviewBody.hidden;
+    overviewBody.hidden = !open;
+    toggleOverviewBtn.setAttribute("aria-expanded", String(open));
+    toggleOverviewBtn.textContent = open ? "收起总览图" : "展开整车总览图";
+  });
+
+  ANIM.initVehicleBlueprint(document.getElementById("blueprint-mount"), (code) => {
+    selectLecture(code, true);
+  });
+
+  let activeChainId = KB.masterChains[0].id;
+  const chainTabsEl = document.getElementById("chain-tabs");
+  const chainStageEl = document.getElementById("chain-stage");
+
+  function renderMasterChain() {
+    chainTabsEl.innerHTML = KB.masterChains
       .map(
-        (c) => `
-      <article class="conn-card">
-        <div class="conn-head">
-          <div>
-            <span class="conn-tag">${escapeHtml(c.tag)}</span>
-            <h2 class="conn-title">${escapeHtml(c.title)}</h2>
-          </div>
-          <div class="conn-ppts">
-            ${c.linkedPpts.map((p) => `<a href="#ppt-${p}" class="ppt-chip">PPT ${p}</a>`).join("")}
-          </div>
+        (c) =>
+          `<button type="button" class="chain-tab-btn ${c.id === activeChainId ? "active" : ""}" data-chain="${c.id}">${esc(c.name)}</button>`
+      )
+      .join("");
+
+    const chain = KB.masterChains.find((c) => c.id === activeChainId) || KB.masterChains[0];
+    chainStageEl.innerHTML = `
+      <div class="chain-nodes-grid">
+        ${chain.nodes
+          .map(
+            (n) => `
+          <div class="chain-node-card" tabindex="0" role="button" data-goto-code="${n.goto}">
+            <span class="chain-stage-lbl">${esc(n.stage)} · 讲次 ${esc(n.goto)}</span>
+            <div class="chain-node-title">${esc(n.title)}</div>
+            <div class="chain-split">
+              <div class="chain-ice">${esc(n.ice)}</div>
+              <div class="chain-nev">${esc(n.nev)}</div>
+            </div>
+          </div>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
+  chainTabsEl.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-chain]");
+    if (b) {
+      activeChainId = b.getAttribute("data-chain");
+      renderMasterChain();
+    }
+  });
+
+  chainStageEl.addEventListener("click", (e) => {
+    const card = e.target.closest("[data-goto-code]");
+    if (card) selectLecture(card.getAttribute("data-goto-code"), true);
+  });
+
+  renderMasterChain();
+
+  // ==================== FOCUSED SINGLE-LECTURE STUDIO ====================
+  const allCodesOrdered = [];
+  KB.modules.forEach((m) => m.ppts.forEach((c) => allCodesOrdered.push(c)));
+
+  let currentCode = KB.chapters[store.lastCode] ? store.lastCode : "1-1";
+  let redOnly = false;
+
+  const modPillsEl = document.getElementById("module-pills");
+  const lecTabsEl = document.getElementById("lecture-tabs");
+  const redChk = document.getElementById("red-only-chk");
+  const headMount = document.getElementById("lecture-head-mount");
+  const animMount = document.getElementById("chapter-anim-mount");
+  const redsMount = document.getElementById("lecture-reds-mount");
+  const blocksMount = document.getElementById("lecture-blocks-mount");
+  const pagerMount = document.getElementById("lecture-pager-mount");
+
+  function selectLecture(code, scrollIntoStudio) {
+    if (!KB.chapters[code]) return;
+    currentCode = code;
+    store.lastCode = code;
+    saveStore();
+    switchView("study");
+    renderStudio();
+    if (scrollIntoStudio) {
+      document.getElementById("chapter-studio").scrollIntoView({ behavior: "smooth" });
+    }
+  }
+
+  function renderStudio() {
+    const ch = KB.chapters[currentCode];
+    const activeMod = KB.modules.find((m) => m.id === ch.module) || KB.modules[0];
+
+    // 1. 8 Module Pills
+    modPillsEl.innerHTML = KB.modules
+      .map(
+        (m) =>
+          `<button type="button" class="mod-pill ${m.id === activeMod.id ? "active" : ""}" data-mod="${m.id}">${esc(m.name)}</button>`
+      )
+      .join("");
+
+    // 2. Sub-lecture Tabs within Active Module
+    lecTabsEl.innerHTML = activeMod.ppts
+      .map((code) => {
+        const c = KB.chapters[code];
+        return `<button type="button" class="lec-tab ${code === currentCode ? "active" : ""}" data-lec="${code}">${esc(code)} ${esc(c.title)}</button>`;
+      })
+      .join("");
+
+    // 3. Lecture Hero
+    headMount.innerHTML = `
+      <div class="lec-hero">
+        <div>
+          <div class="lec-code">课件讲次 ${esc(ch.code)} · ${esc(activeMod.name)}</div>
+          <h2 class="lec-title">${esc(ch.title)}</h2>
+          <p class="lec-anchor">${esc(ch.anchor)}</p>
         </div>
-        <div class="conn-flow">
-          ${c.flow
+        <button type="button" class="lec-quiz-cta" data-open-quizset="${esc(ch.quizSet)}">
+          练本讲真题
+        </button>
+      </div>
+    `;
+
+    // 4. Interactive Engineering Animation (if available for this lecture)
+    if (redOnly) {
+      ANIM.mountChapterAnimation(null, animMount);
+    } else {
+      ANIM.mountChapterAnimation(currentCode, animMount);
+    }
+
+    // 5. PPT Red Highlights Grid
+    redsMount.innerHTML = `
+      <div>
+        <h3 class="reds-section-title">PPT 标红重点</h3>
+        <div class="reds-grid">
+          ${ch.reds
             .map(
-              (f) => `
-            <div class="flow-step">
-              <div class="flow-node">${escapeHtml(f.node)}</div>
-              <div class="flow-cols">
-                <div class="flow-col-ice">${escapeHtml(f.ice)}</div>
-                <div class="flow-col-nev">${escapeHtml(f.nev)}</div>
+              (r) => `
+            <div class="red-card">
+              <div class="red-card-top">
+                <span class="red-card-lbl">${esc(r.label)}</span>
+                <span class="red-card-pg">${esc(r.page)}</span>
               </div>
+              <div class="red-card-val">${formatHighlights(r.val)}</div>
             </div>`
             )
             .join("")}
         </div>
-      </article>`
-      )
-      .join("");
+      </div>
+    `;
+
+    // 6. Visual Knowledge Blocks + Pure Cropped Diagrams
+    if (redOnly) {
+      // In red-only mode, show only cropped diagrams of this chapter below the red cards for clean visual pairing
+      const allDiags = [];
+      ch.blocks.forEach((b) => (b.diagrams || []).forEach((d) => allDiags.push(d)));
+      blocksMount.innerHTML = allDiags.length
+        ? `<div class="vblock"><h3 class="vblock-title">本讲核心结构原图</h3>${renderDiagramsGrid(allDiags)}</div>`
+        : "";
+    } else {
+      blocksMount.innerHTML = `<div class="blocks-stack">${ch.blocks.map(renderVisualBlock).join("")}</div>`;
+    }
+
+    // 7. Prev / Next Lecture Pager
+    const curIdx = allCodesOrdered.indexOf(currentCode);
+    const prevCode = curIdx > 0 ? allCodesOrdered[curIdx - 1] : null;
+    const nextCode = curIdx < allCodesOrdered.length - 1 ? allCodesOrdered[curIdx + 1] : null;
+
+    pagerMount.innerHTML = `
+      <div class="lec-pager">
+        <button type="button" class="pager-btn" ${prevCode ? `data-lec="${prevCode}"` : "disabled"}>
+          ${prevCode ? `上一讲：${esc(prevCode)} ${esc(KB.chapters[prevCode].title)}` : "已是第一讲"}
+        </button>
+        <button type="button" class="pager-btn" ${nextCode ? `data-lec="${nextCode}"` : "disabled"}>
+          ${nextCode ? `下一讲：${esc(nextCode)} ${esc(KB.chapters[nextCode].title)}` : "已是最后一讲"}
+        </button>
+      </div>
+    `;
   }
 
-  function renderChapters() {
-    const q = kQuery.trim().toLowerCase();
-    connBlock.hidden = redOnlyMode || q.length > 0;
+  function renderDiagramsGrid(diags) {
+    if (!diags || !diags.length) return "";
+    return `
+      <div class="diagrams-grid">
+        ${diags
+          .map(
+            (d) => `
+          <figure class="diag-card" tabindex="0" role="button" data-zoom-src="${esc(d.src)}" data-zoom-cap="${esc(d.caption)}（课件 ${esc(d.code)} P${d.page}）">
+            <div class="diag-plate">
+              <img src="${esc(d.src)}" alt="${esc(d.caption)}" width="${d.width}" height="${d.height}" loading="lazy">
+            </div>
+            <figcaption class="diag-cap">
+              <span>${esc(d.caption)}</span>
+              <span class="diag-ref">${esc(d.code)} P${d.page}</span>
+            </figcaption>
+          </figure>`
+          )
+          .join("")}
+      </div>
+    `;
+  }
 
-    const cardsHtml = [];
-    KB.chapters.forEach((ch) => {
-      const matchReds = ch.redHighlights.filter(
-        (r) => !q || r.text.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)
-      );
-
-      const matchSections = [];
-      ch.sections.forEach((sec) => {
-        const pts = sec.points.filter((pt) => {
-          const plain = pt.replace(/<[^>]+>/g, "").toLowerCase();
-          if (redOnlyMode && !pt.includes("ppt-red")) return false;
-          if (q && !plain.includes(q) && !sec.heading.toLowerCase().includes(q) && !ch.title.toLowerCase().includes(q)) {
-            return false;
-          }
-          return true;
-        });
-        const slides = (sec.slides || []).filter(
-          (sl) => !q || sl.caption.toLowerCase().includes(q) || pts.length > 0
-        );
-        if (pts.length > 0 || (!redOnlyMode && slides.length > 0 && q)) {
-          matchSections.push({ heading: sec.heading, points: pts, slides: sec.slides || [] });
-        }
-      });
-
-      if (q && matchReds.length === 0 && matchSections.length === 0) return;
-
-      const redHtml =
-        matchReds.length > 0
-          ? `<div class="red-box">
-              <div class="red-box-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
-                <span>PPT 标红重点速记</span>
+  function renderVisualBlock(b) {
+    let widgetHtml = "";
+    if (b.type === "flow") {
+      widgetHtml = `
+        <div class="vflow-grid">
+          ${b.steps
+            .map(
+              (st) => `
+            <div class="vflow-step ${st.red ? "is-red" : ""}">
+              <span class="vflow-k">${esc(st.k)}</span>
+              <div class="vflow-t">${esc(st.t)}</div>
+              <div class="vflow-d">${formatHighlights(st.d)}</div>
+            </div>`
+            )
+            .join("")}
+        </div>`;
+    } else if (b.type === "compare") {
+      widgetHtml = `
+        <div class="vcompare-grid">
+          ${b.cols
+            .map(
+              (c) => `
+            <div class="vcompare-col">
+              <div class="vcompare-head">
+                <h4 class="vcompare-h">${esc(c.h)}</h4>
+                <span class="vcompare-tag">${esc(c.badge || "")}</span>
               </div>
-              <ul class="red-list">
-                ${matchReds
-                  .map(
-                    (r) =>
-                      `<li class="red-item"><span class="red-page">${escapeHtml(r.page)}</span><span>${escapeHtml(r.text)}</span></li>`
-                  )
-                  .join("")}
+              <ul class="vcompare-list">
+                ${c.items.map((it) => `<li>${formatHighlights(it)}</li>`).join("")}
               </ul>
             </div>`
-          : "";
+            )
+            .join("")}
+        </div>`;
+    } else if (b.type === "metrics") {
+      widgetHtml = `
+        <div class="vmetrics-grid">
+          ${b.items
+            .map(
+              (m) => `
+            <div class="vmetric-card">
+              <span class="vmetric-k">${esc(m.k)}</span>
+              <div class="vmetric-v">${esc(m.v)}</div>
+              <div class="vmetric-d">${formatHighlights(m.d)}</div>
+            </div>`
+            )
+            .join("")}
+        </div>`;
+    }
 
-      const sectionsHtml = matchSections
-        .map(
-          (sec) => `
-          <div class="sec-block">
-            <h3 class="sec-heading">${escapeHtml(sec.heading)}</h3>
-            ${sec.points.length ? `<ul class="sec-points">${sec.points.map((p) => `<li>${p}</li>`).join("")}</ul>` : ""}
-            ${
-              sec.slides.length
-                ? `<div class="slides-grid">
-                    ${sec.slides
-                      .map(
-                        (sl) => `
-                      <figure class="slide-figure" tabindex="0" role="button" data-slide-id="${sl.id}" aria-label="放大查看课件图：${escapeHtml(sl.caption)}">
-                        <div class="slide-img-wrap">
-                          <span class="slide-tag">PPT ${sl.code} · P${sl.page}</span>
-                          <img src="${sl.src}" alt="${escapeHtml(sl.caption)}" width="${sl.width}" height="${sl.height}" loading="lazy">
-                        </div>
-                        <figcaption class="slide-caption">${escapeHtml(sl.caption)}</figcaption>
-                      </figure>`
-                      )
-                      .join("")}
-                  </div>`
-                : ""
-            }
-          </div>`
-        )
-        .join("");
-
-      cardsHtml.push(`
-        <article class="chapter-card" id="ppt-${ch.code}">
-          <div class="chapter-header">
-            <div class="chapter-title-wrap">
-              <span class="chapter-badge">PPT ${ch.code}</span>
-              <h2 class="chapter-title">${escapeHtml(ch.title.replace(/^\d+-\d+\s*/, ""))}</h2>
-              <span class="chapter-meta">${escapeHtml(ch.group)} · 共 ${ch.slideCount} 页原版课件</span>
-            </div>
-            <button type="button" class="jump-quiz-btn" data-jump-set="${escapeHtml(PPT_TO_SET[ch.code] || "ALL")}">
-              <span>练对应真题</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-          </div>
-          ${redHtml}
-          <div class="chapter-body">${sectionsHtml}</div>
-        </article>
-      `);
-    });
-
-    chaptersContainer.innerHTML =
-      cardsHtml.length > 0
-        ? cardsHtml.join("")
-        : `<div class="empty-box">未找到匹配的 PPT 知识点，请尝试更换搜索词。</div>`;
+    return `
+      <section class="vblock">
+        <h3 class="vblock-title">${esc(b.title)}</h3>
+        ${widgetHtml}
+        ${renderDiagramsGrid(b.diagrams)}
+      </section>
+    `;
   }
 
-  redOnlyBtn.addEventListener("click", () => {
-    redOnlyMode = !redOnlyMode;
-    redOnlyBtn.setAttribute("aria-pressed", String(redOnlyMode));
-    renderChapters();
+  modPillsEl.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-mod]");
+    if (!b) return;
+    const mod = KB.modules.find((m) => m.id === b.getAttribute("data-mod"));
+    if (mod && mod.ppts.length) selectLecture(mod.ppts[0], false);
   });
 
-  kSearchInput.addEventListener("input", () => {
-    kQuery = kSearchInput.value;
-    renderChapters();
-  });
-
-  chaptersContainer.addEventListener("click", (e) => {
-    const fig = e.target.closest(".slide-figure");
-    if (fig) {
-      openLightbox(fig.getAttribute("data-slide-id"), fig);
+  document.getElementById("chapter-studio").addEventListener("click", (e) => {
+    const lecBtn = e.target.closest("[data-lec]");
+    if (lecBtn) {
+      selectLecture(lecBtn.getAttribute("data-lec"), true);
       return;
     }
-    const jumpBtn = e.target.closest("[data-jump-set]");
-    if (jumpBtn) {
-      const targetSet = jumpBtn.getAttribute("data-jump-set");
-      setFilterEl.value = targetSet;
-      state.set = targetSet;
-      state.type = "ALL";
-      syncTypePills();
-      state.idx = 0;
-      rebuildFilteredQuestions();
-      switchPrimaryTab("practice");
+    const qCta = e.target.closest("[data-open-quizset]");
+    if (qCta) {
+      const targetSet = qCta.getAttribute("data-open-quizset");
+      quizSetSelect.value = targetSet;
+      qState.set = targetSet;
+      qState.type = "ALL";
+      syncQTypeButtons();
+      qState.idx = 0;
+      rebuildQuizList();
+      switchView("quiz");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const zoomCard = e.target.closest("[data-zoom-src]");
+    if (zoomCard) {
+      openDiagramModal(zoomCard.getAttribute("data-zoom-src"), zoomCard.getAttribute("data-zoom-cap"));
     }
   });
 
-  chaptersContainer.addEventListener("keydown", (e) => {
+  document.getElementById("chapter-studio").addEventListener("keydown", (e) => {
     if (e.key === "Enter" || e.key === " ") {
-      const fig = e.target.closest(".slide-figure");
-      if (fig) {
+      const zoomCard = e.target.closest("[data-zoom-src]");
+      if (zoomCard) {
         e.preventDefault();
-        openLightbox(fig.getAttribute("data-slide-id"), fig);
+        openDiagramModal(zoomCard.getAttribute("data-zoom-src"), zoomCard.getAttribute("data-zoom-cap"));
       }
     }
   });
 
-  buildToc();
-  renderConnections();
-  renderChapters();
-
-  // ============ PART 02: PRACTICE ENGINE ============
-  const setFilterEl = document.getElementById("set-filter");
-  const quizSearchEl = document.getElementById("quiz-search");
-  const shuffleBtn = document.getElementById("shuffle-btn");
-  const resetBtn = document.getElementById("reset-progress-btn");
-  const typePillsEl = document.getElementById("type-pills");
-  const modeBtns = document.querySelectorAll(".mode-btn");
-  const workspaceEl = document.getElementById("practice-workspace");
-  const stageEl = document.getElementById("question-stage");
-  const sheetAside = document.getElementById("answer-sheet-aside");
-  const sheetGrid = document.getElementById("sheet-grid");
-  const sheetPosLabel = document.getElementById("sheet-pos-label");
-
-  const kpiTotal = document.getElementById("kpi-total");
-  const kpiDone = document.getElementById("kpi-done");
-  const kpiAcc = document.getElementById("kpi-acc");
-  const kpiStar = document.getElementById("kpi-star");
-
-  // Populate assignment dropdown
-  const uniqueSets = [];
-  const setCounts = {};
-  QB.forEach((q) => {
-    if (!setCounts[q.set]) {
-      uniqueSets.push(q.set);
-      setCounts[q.set] = 0;
-    }
-    setCounts[q.set]++;
+  redChk.addEventListener("change", () => {
+    redOnly = redChk.checked;
+    renderStudio();
   });
-  uniqueSets.forEach((s) => {
+
+  // ==================== LIGHTBOX MODAL ====================
+  const diagDlg = document.getElementById("diagram-dialog");
+  const dlgImgEl = document.getElementById("dlg-img-el");
+  const dlgImgTitle = document.getElementById("dlg-img-title");
+
+  function openDiagramModal(src, title) {
+    dlgImgEl.src = src;
+    dlgImgEl.alt = title;
+    dlgImgTitle.textContent = title;
+    diagDlg.showModal();
+  }
+
+  document.getElementById("dlg-img-close").addEventListener("click", () => diagDlg.close());
+  diagDlg.addEventListener("click", (e) => {
+    if (e.target === diagDlg) diagDlg.close();
+  });
+
+  // ==================== PART 2: ZEN QUIZ ENGINE ====================
+  const quizSetSelect = document.getElementById("quiz-set-select");
+  const quizTypeGroup = document.getElementById("quiz-type-group");
+  const memorizeBtn = document.getElementById("memorize-toggle");
+  const shuffleBtn = document.getElementById("shuffle-toggle");
+  const openSheetBtn = document.getElementById("open-sheet-btn");
+  const progressPill = document.getElementById("quiz-progress-pill");
+  const quizCardMount = document.getElementById("quiz-card-mount");
+
+  const sheetDlg = document.getElementById("sheet-dialog");
+  const sheetCellsMount = document.getElementById("sheet-cells-mount");
+  const sheetStatsText = document.getElementById("sheet-stats-text");
+
+  // Populate 13 sets
+  const setMap = {};
+  const setOrder = [];
+  QB.forEach((q) => {
+    if (!setMap[q.set]) {
+      setOrder.push(q.set);
+      setMap[q.set] = 0;
+    }
+    setMap[q.set]++;
+  });
+  setOrder.forEach((s) => {
     const opt = document.createElement("option");
     opt.value = s;
-    opt.textContent = `${s}（${setCounts[s]}题）`;
-    setFilterEl.appendChild(opt);
+    opt.textContent = `${s}（${setMap[s]}题）`;
+    quizSetSelect.appendChild(opt);
   });
 
-  const state = {
-    mode: "single", // "single" | "list" | "memorize"
+  const qState = {
     set: "ALL",
     type: "ALL",
-    search: "",
+    memorize: false,
     shuffled: false,
-    orderIds: QB.map((q) => q.id),
-    filtered: [...QB],
+    order: QB.map((q) => q.id),
+    list: [...QB],
     idx: 0,
-    draftMulti: {}, // qid -> Set of keys
-    draftBlank: {}  // qid -> array of strings
+    multiDraft: {},
+    blankDraft: {}
   };
 
-  function shuffleArray(arr) {
-    const copy = [...arr];
-    for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [copy[i], copy[j]] = [copy[j], copy[i]];
-    }
-    return copy;
-  }
-
-  function rebuildFilteredQuestions() {
+  function rebuildQuizList() {
     const byId = {};
     QB.forEach((q) => (byId[q.id] = q));
-    const kw = state.search.trim().toLowerCase();
-
-    state.filtered = state.orderIds
+    qState.list = qState.order
       .map((id) => byId[id])
       .filter((q) => {
-        if (state.set !== "ALL" && q.set !== state.set) return false;
-        if (state.type === "STARRED") {
-          if (!saved.starred[q.id]) return false;
-        } else if (state.type !== "ALL" && q.type !== state.type) {
-          return false;
-        }
-        if (kw) {
-          const hay = (
-            q.stem +
-            " " +
-            (q.options || []).map((o) => o.text).join(" ") +
-            " " +
-            q.explanation +
-            " " +
-            q.set
-          ).toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
+        if (qState.set !== "ALL" && q.set !== qState.set) return false;
+        if (qState.type === "STAR") return Boolean(store.starred[q.id]);
+        if (qState.type !== "ALL" && q.type !== qState.type) return false;
         return true;
       });
-
-    if (state.idx >= state.filtered.length) state.idx = 0;
+    if (qState.idx >= qState.list.length) qState.idx = 0;
   }
 
-  function normalizeBlank(s) {
+  function normText(s) {
     return String(s || "")
       .trim()
       .toLowerCase()
       .replace(/[\s（）()，,。.;；]/g, "");
   }
 
-  function checkBlankCorrect(q, userArr) {
-    if (!q.blanks || !Array.isArray(userArr)) return false;
-    return q.blanks.every((acceptedList, i) => {
-      const u = normalizeBlank(userArr[i] || "");
-      if (!u) return false;
-      return acceptedList.some((acc) => normalizeBlank(acc) === u);
+  function gradeBlanks(q, arr) {
+    return q.blanks.every((syns, i) => {
+      const u = normText(arr[i] || "");
+      return u && syns.some((a) => normText(a) === u);
     });
   }
 
-  function updateKpis() {
-    kpiTotal.textContent = String(state.filtered.length);
-    let done = 0;
-    let right = 0;
-    state.filtered.forEach((q) => {
-      const rec = saved.answers[q.id];
-      if (rec) {
-        done++;
-        if (rec.correct) right++;
-      }
-    });
-    kpiDone.textContent = String(done);
-    kpiAcc.textContent = done > 0 ? `${Math.round((right / done) * 100)}%` : "—";
-    kpiStar.textContent = String(Object.keys(saved.starred).filter((k) => saved.starred[k]).length);
-  }
-
-  function extractPptCode(pptRef) {
-    const m = String(pptRef || "").match(/PPT\s+(\d+-\d+)/);
+  function parsePptCode(ref) {
+    const m = String(ref || "").match(/PPT\s+(\d+-\d+)/);
     return m ? m[1] : null;
   }
 
-  function renderQuestionCard(q, posInList, totalInList) {
-    const isMem = state.mode === "memorize";
-    const rec = saved.answers[q.id];
+  function renderQuiz() {
+    const len = qState.list.length;
+    progressPill.textContent = len ? `${qState.idx + 1} / ${len}` : "0 / 0";
+
+    if (!len) {
+      quizCardMount.innerHTML = `
+        <div class="zen-qcard" style="text-align:center;color:var(--ink-muted);">
+          当前筛选下暂无题目，可切换题型或作业章节。
+        </div>`;
+      return;
+    }
+
+    const q = qState.list[qState.idx];
+    const rec = store.answers[q.id];
+    const isMem = qState.memorize;
     const revealed = isMem || Boolean(rec);
-    const isStar = Boolean(saved.starred[q.id]);
-    const pptCode = extractPptCode(q.pptRef);
+    const starred = Boolean(store.starred[q.id]);
+    const pct = Math.round(((qState.idx + 1) / len) * 100);
+    const pptCode = parsePptCode(q.pptRef);
 
     let bodyHtml = "";
-
     if (q.type === "单选题" || q.type === "判断题" || q.type === "多选题") {
       const rightSet = new Set(
         q.type === "判断题"
           ? [q.answer === "对" ? "A" : q.answer === "错" ? "B" : q.answer]
           : String(q.answer).split("")
       );
-      const userSet = new Set(
-        rec
-          ? rec.userKeys
-          : state.draftMulti[q.id]
-          ? Array.from(state.draftMulti[q.id])
-          : []
+      const pickedSet = new Set(
+        rec ? rec.keys : qState.multiDraft[q.id] ? Array.from(qState.multiDraft[q.id]) : []
       );
 
-      bodyHtml += `<div class="options-list" role="group" aria-label="题目选项">`;
+      bodyHtml += `<div class="zen-options">`;
       q.options.forEach((opt) => {
-        const isRightOpt = rightSet.has(opt.key) || (q.type === "判断题" && opt.text === q.answer);
-        const isUserOpt = userSet.has(opt.key);
-        let cls = "opt-btn";
-        let statusTag = "";
+        const isRight = rightSet.has(opt.key) || (q.type === "判断题" && opt.text === q.answer);
+        const isPicked = pickedSet.has(opt.key);
+        let cls = "zen-opt";
+        let stateHtml = "";
 
         if (revealed) {
           if (isMem) {
-            if (isRightOpt) {
-              cls += " correct";
-              statusTag = `<span class="opt-status-tag" style="color:var(--success)">✓ 正确答案</span>`;
+            if (isRight) {
+              cls += " is-right";
+              stateHtml = `<span class="zen-opt-state" style="color:var(--ok-green)">正确答案</span>`;
             }
-          } else {
-            if (isRightOpt && isUserOpt) {
-              cls += " correct";
-              statusTag = `<span class="opt-status-tag" style="color:var(--success)">✓ 选对</span>`;
-            } else if (!isRightOpt && isUserOpt) {
-              cls += " wrong";
-              statusTag = `<span class="opt-status-tag" style="color:var(--accent-red)">✕ 误选</span>`;
-            } else if (isRightOpt && !isUserOpt) {
-              cls += " missed";
-              statusTag = `<span class="opt-status-tag" style="color:var(--success)">漏选正解</span>`;
-            }
+          } else if (isRight && isPicked) {
+            cls += " is-right";
+            stateHtml = `<span class="zen-opt-state" style="color:var(--ok-green)">选对</span>`;
+          } else if (!isRight && isPicked) {
+            cls += " is-wrong";
+            stateHtml = `<span class="zen-opt-state" style="color:var(--signal-red)">误选</span>`;
+          } else if (isRight && !isPicked) {
+            cls += " is-missed";
+            stateHtml = `<span class="zen-opt-state" style="color:var(--ok-green)">漏选</span>`;
           }
-        } else if (isUserOpt) {
-          cls += " selected";
+        } else if (isPicked) {
+          cls += " picked";
         }
 
         bodyHtml += `
-          <button type="button" class="${cls}" data-qid="${q.id}" data-opt="${opt.key}" ${revealed ? "disabled" : ""}>
-            <span class="opt-key">${escapeHtml(opt.key)}</span>
-            <span>${escapeHtml(opt.text)}</span>
-            ${statusTag}
+          <button type="button" class="${cls}" data-opt-key="${esc(opt.key)}" ${revealed ? "disabled" : ""}>
+            <span class="zen-opt-letter">${esc(opt.key)}</span>
+            <span>${esc(opt.text)}</span>
+            ${stateHtml}
           </button>`;
       });
       bodyHtml += `</div>`;
 
       if (q.type === "多选题" && !revealed) {
-        bodyHtml += `
-          <div style="display:flex;gap:10px;align-items:center;">
-            <button type="button" class="primary-cta" data-submit-multi="${q.id}">确认提交多选</button>
-            <span style="font-size:0.82rem;color:var(--fg-muted);">选好全部正确项后提交</span>
-          </div>`;
+        bodyHtml += `<div><button type="button" class="zen-submit-btn" id="submit-multi-btn">确认答案</button></div>`;
       }
     } else if (q.type === "填空题") {
-      const drafts = rec ? rec.userBlanks : state.draftBlank[q.id] || q.blanks.map(() => "");
-      bodyHtml += `<div class="blanks-wrap">`;
-      q.blanks.forEach((accList, bIdx) => {
-        const val = isMem ? accList.join(" / ") : drafts[bIdx] || "";
-        let inputCls = "blank-input";
-        if (rec && !isMem) {
-          const ok = accList.some((a) => normalizeBlank(a) === normalizeBlank(val));
-          inputCls += ok ? " correct" : " wrong";
-        } else if (isMem) {
-          inputCls += " correct";
+      const vals = rec ? rec.blanks : qState.blankDraft[q.id] || q.blanks.map(() => "");
+      bodyHtml += `<div class="zen-blanks">`;
+      q.blanks.forEach((syns, i) => {
+        const v = isMem ? syns.join(" / ") : vals[i] || "";
+        let cls = "zen-blank-inp";
+        if (isMem) cls += " is-right";
+        else if (rec) {
+          const ok = syns.some((a) => normText(a) === normText(v));
+          cls += ok ? " is-right" : " is-wrong";
         }
         bodyHtml += `
-          <div class="blank-row">
-            <label class="blank-label" for="blank-${q.id}-${bIdx}">第 ${bIdx + 1} 空</label>
-            <input type="text" id="blank-${q.id}-${bIdx}" class="${inputCls}" data-blank-qid="${q.id}" data-blank-idx="${bIdx}" value="${escapeHtml(val)}" placeholder="输入答案..." ${revealed ? "readonly" : ""}>
+          <div class="zen-blank-row">
+            <label for="zblank-${i}">第 ${i + 1} 空</label>
+            <input type="text" id="zblank-${i}" class="${cls}" data-bidx="${i}" value="${esc(v)}" placeholder="填写答案..." ${revealed ? "readonly" : ""}>
           </div>`;
       });
       bodyHtml += `</div>`;
       if (!revealed) {
         bodyHtml += `
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="primary-cta" data-submit-blank="${q.id}">提交判分</button>
-            <button type="button" class="action-btn" data-reveal-blank="${q.id}">直接看答案与解析</button>
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="zen-submit-btn" id="submit-blank-btn">核对答案</button>
+            <button type="button" class="subtle-btn" id="show-blank-btn">直接看解析</button>
           </div>`;
       }
     }
 
-    // Navigation & re-try controls in single mode
-    let navHtml = "";
-    if (state.mode === "single") {
-      navHtml = `
-        <div class="q-actions-row">
-          <div style="display:flex;gap:8px;">
-            <button type="button" class="action-btn" data-nav="prev" ${posInList === 0 ? "disabled" : ""}>← 上一题</button>
-            <button type="button" class="action-btn" data-nav="next" ${posInList >= totalInList - 1 ? "disabled" : ""}>下一题 →</button>
-          </div>
-          ${
-            rec && !isMem
-              ? `<button type="button" class="action-btn" data-retry="${q.id}">重做本题</button>`
-              : ""
-          }
-        </div>`;
-    } else if (rec && !isMem) {
-      navHtml = `<div class="q-actions-row"><button type="button" class="action-btn" data-retry="${q.id}">重做本题</button></div>`;
-    }
-
-    let expHtml = "";
+    let explainHtml = "";
     if (revealed) {
-      const ansLabel =
+      const ansStr =
         q.type === "填空题"
           ? q.blanks.map((b, i) => `(${i + 1}) ${b.join(" / ")}`).join(" ； ")
           : q.answer;
-      const statusText = isMem
-        ? `标准答案：${ansLabel}`
-        : rec.correct
-        ? `✓ 回答正确 · 标准答案：${ansLabel}`
-        : `✕ 回答有误 · 标准答案：${ansLabel}`;
-      const clsAns = !isMem && !rec.correct ? "exp-ans is-wrong" : "exp-ans";
+      const verdictText = isMem
+        ? `标准答案：${ansStr}`
+        : rec.ok
+        ? `回答正确 · 标准答案：${ansStr}`
+        : `回答有误 · 标准答案：${ansStr}`;
 
-      expHtml = `
-        <div class="explanation-box">
-          <div class="exp-header">
-            <span class="${clsAns}">${escapeHtml(statusText)}</span>
+      explainHtml = `
+        <div class="zen-explain">
+          <div class="zen-exp-top">
+            <span class="zen-verdict ${!isMem && !rec.ok ? "err" : ""}">${esc(verdictText)}</span>
             ${
               pptCode
-                ? `<button type="button" class="exp-ppt-link" data-goto-ppt="${pptCode}">溯源：${escapeHtml(q.pptRef)} →</button>`
-                : `<span class="q-set-badge">${escapeHtml(q.pptRef)}</span>`
+                ? `<button type="button" class="subtle-btn" data-back-ppt="${pptCode}">查看课件图解（${esc(q.pptRef)}）</button>`
+                : ""
             }
           </div>
-          <p class="exp-text">${escapeHtml(q.explanation)}</p>
+          <p class="zen-exp-body">${formatHighlights(q.explanation)}</p>
         </div>`;
     }
 
-    return `
-      <article class="q-card" data-card-qid="${q.id}">
-        <div class="q-meta-bar">
-          <div class="q-badges">
-            <span class="q-index-badge">#${posInList + 1}</span>
-            <span class="q-type-badge">${escapeHtml(q.type)}</span>
-            <span class="q-set-badge">${escapeHtml(q.set)}</span>
-          </div>
-          <button type="button" class="star-btn" data-star="${q.id}" aria-pressed="${isStar}">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="${isStar ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
-            </svg>
-            <span>${isStar ? "已收藏" : "收藏"}</span>
+    quizCardMount.innerHTML = `
+      <article class="zen-qcard">
+        <div class="zen-progress-track"><div class="zen-progress-bar" style="width:${pct}%"></div></div>
+        <div class="zen-qmeta">
+          <span>第 ${qState.idx + 1} 题 / 共 ${len} 题 · ${esc(q.type)} · ${esc(q.set)}</span>
+          <button type="button" class="zen-star ${starred ? "starred" : ""}" id="star-cur-btn">
+            ${starred ? "★ 已收藏" : "☆ 收藏本题"}
           </button>
         </div>
-        <h3 class="q-stem">${escapeHtml(q.stem)}</h3>
+        <h2 class="zen-stem">${esc(q.stem)}</h2>
         ${bodyHtml}
-        ${expHtml}
-        ${navHtml}
+        ${explainHtml}
+        <div class="zen-footer">
+          <div style="display:flex;gap:10px;">
+            <button type="button" class="subtle-btn" id="prev-q-btn" ${qState.idx === 0 ? "disabled" : ""}>上一题</button>
+            <button type="button" class="subtle-btn" id="next-q-btn" ${qState.idx >= len - 1 ? "disabled" : ""}>下一题</button>
+          </div>
+          ${rec && !isMem ? `<button type="button" class="subtle-btn" id="retry-q-btn">重做本题</button>` : ""}
+        </div>
       </article>
     `;
   }
 
-  function renderAnswerSheet() {
-    if (state.mode !== "single") {
-      sheetAside.hidden = true;
-      workspaceEl.classList.add("list-view");
-      return;
-    }
-    sheetAside.hidden = false;
-    workspaceEl.classList.remove("list-view");
-    const len = state.filtered.length;
-    sheetPosLabel.textContent = len ? `${state.idx + 1} / ${len}` : "0 / 0";
-    sheetGrid.innerHTML = state.filtered
-      .map((q, i) => {
-        const rec = saved.answers[q.id];
-        let cls = "sheet-cell";
-        if (i === state.idx) cls += " current";
-        if (rec) cls += rec.correct ? " done-ok" : " done-err";
-        return `<button type="button" class="${cls}" data-sheet-idx="${i}" aria-label="第 ${i + 1} 题">${i + 1}</button>`;
-      })
-      .join("");
-  }
-
-  function renderPractice() {
-    updateKpis();
-    renderAnswerSheet();
-
-    if (state.filtered.length === 0) {
-      stageEl.innerHTML = `<div class="empty-box">当前筛选条件下没有题目，可切换题型或清空搜索框。</div>`;
-      return;
-    }
-
-    if (state.mode === "single") {
-      const q = state.filtered[state.idx];
-      stageEl.innerHTML = renderQuestionCard(q, state.idx, state.filtered.length);
-    } else {
-      stageEl.innerHTML = `<div class="q-list-stack">${state.filtered
-        .map((q, i) => renderQuestionCard(q, i, state.filtered.length))
-        .join("")}</div>`;
-    }
-  }
-
-  function gradeChoiceQuestion(q, pickedKeys) {
+  function gradeCurrentChoice(q, keys) {
     let rightKeys;
     if (q.type === "判断题") {
-      const rightOpt = q.options.find((o) => o.text === q.answer) || {
-        key: q.answer === "对" ? "A" : "B"
-      };
-      rightKeys = [rightOpt.key];
+      const ro = q.options.find((o) => o.text === q.answer) || { key: q.answer === "对" ? "A" : "B" };
+      rightKeys = [ro.key];
     } else {
       rightKeys = String(q.answer).split("").sort();
     }
-    const sortedPicked = [...pickedKeys].sort();
-    const isCorrect =
-      sortedPicked.length === rightKeys.length &&
-      sortedPicked.every((k, idx) => k === rightKeys[idx]);
-    saved.answers[q.id] = {
-      userKeys: sortedPicked,
-      correct: isCorrect
-    };
-    persist();
-    renderPractice();
+    const sorted = [...keys].sort();
+    const ok = sorted.length === rightKeys.length && sorted.every((k, i) => k === rightKeys[i]);
+    store.answers[q.id] = { keys: sorted, ok };
+    saveStore();
+    renderQuiz();
   }
 
-  stageEl.addEventListener("click", (e) => {
-    const optBtn = e.target.closest(".opt-btn");
-    if (optBtn && !optBtn.disabled) {
-      const qid = Number(optBtn.getAttribute("data-qid"));
-      const key = optBtn.getAttribute("data-opt");
-      const q = QB.find((x) => x.id === qid);
-      if (!q) return;
+  quizCardMount.addEventListener("click", (e) => {
+    if (!qState.list.length) return;
+    const q = qState.list[qState.idx];
 
+    const optBtn = e.target.closest("[data-opt-key]");
+    if (optBtn && !optBtn.disabled) {
+      const k = optBtn.getAttribute("data-opt-key");
       if (q.type === "单选题" || q.type === "判断题") {
-        gradeChoiceQuestion(q, [key]);
+        gradeCurrentChoice(q, [k]);
       } else if (q.type === "多选题") {
-        if (!state.draftMulti[qid]) state.draftMulti[qid] = new Set();
-        if (state.draftMulti[qid].has(key)) state.draftMulti[qid].delete(key);
-        else state.draftMulti[qid].add(key);
-        renderPractice();
+        if (!qState.multiDraft[q.id]) qState.multiDraft[q.id] = new Set();
+        if (qState.multiDraft[q.id].has(k)) qState.multiDraft[q.id].delete(k);
+        else qState.multiDraft[q.id].add(k);
+        renderQuiz();
       }
       return;
     }
 
-    const subMulti = e.target.closest("[data-submit-multi]");
-    if (subMulti) {
-      const qid = Number(subMulti.getAttribute("data-submit-multi"));
-      const q = QB.find((x) => x.id === qid);
-      const picked = state.draftMulti[qid] ? Array.from(state.draftMulti[qid]) : [];
-      if (picked.length === 0) return;
-      gradeChoiceQuestion(q, picked);
+    if (e.target.closest("#submit-multi-btn")) {
+      const picked = qState.multiDraft[q.id] ? Array.from(qState.multiDraft[q.id]) : [];
+      if (picked.length) gradeCurrentChoice(q, picked);
       return;
     }
 
-    const subBlank = e.target.closest("[data-submit-blank]");
-    if (subBlank) {
-      const qid = Number(subBlank.getAttribute("data-submit-blank"));
-      const q = QB.find((x) => x.id === qid);
-      const inputs = stageEl.querySelectorAll(`input[data-blank-qid="${qid}"]`);
-      const vals = Array.from(inputs).map((inp) => inp.value);
-      const ok = checkBlankCorrect(q, vals);
-      saved.answers[qid] = { userBlanks: vals, correct: ok };
-      persist();
-      renderPractice();
+    if (e.target.closest("#submit-blank-btn") || e.target.closest("#show-blank-btn")) {
+      const inps = quizCardMount.querySelectorAll(".zen-blank-inp");
+      const vals = Array.from(inps).map((el) => el.value);
+      store.answers[q.id] = { blanks: vals, ok: gradeBlanks(q, vals) };
+      saveStore();
+      renderQuiz();
       return;
     }
 
-    const revBlank = e.target.closest("[data-reveal-blank]");
-    if (revBlank) {
-      const qid = Number(revBlank.getAttribute("data-reveal-blank"));
-      const q = QB.find((x) => x.id === qid);
-      const inputs = stageEl.querySelectorAll(`input[data-blank-qid="${qid}"]`);
-      const vals = Array.from(inputs).map((inp) => inp.value);
-      const ok = checkBlankCorrect(q, vals);
-      saved.answers[qid] = { userBlanks: vals, correct: ok };
-      persist();
-      renderPractice();
+    if (e.target.closest("#prev-q-btn") && qState.idx > 0) {
+      qState.idx--;
+      renderQuiz();
       return;
     }
-
-    const retryBtn = e.target.closest("[data-retry]");
-    if (retryBtn) {
-      const qid = Number(retryBtn.getAttribute("data-retry"));
-      delete saved.answers[qid];
-      delete state.draftMulti[qid];
-      delete state.draftBlank[qid];
-      persist();
-      renderPractice();
+    if (e.target.closest("#next-q-btn") && qState.idx < qState.list.length - 1) {
+      qState.idx++;
+      renderQuiz();
       return;
     }
-
-    const starBtn = e.target.closest("[data-star]");
-    if (starBtn) {
-      const qid = Number(starBtn.getAttribute("data-star"));
-      saved.starred[qid] = !saved.starred[qid];
-      persist();
-      renderPractice();
+    if (e.target.closest("#retry-q-btn")) {
+      delete store.answers[q.id];
+      delete qState.multiDraft[q.id];
+      delete qState.blankDraft[q.id];
+      saveStore();
+      renderQuiz();
       return;
     }
-
-    const navBtn = e.target.closest("[data-nav]");
-    if (navBtn) {
-      const dir = navBtn.getAttribute("data-nav");
-      if (dir === "prev" && state.idx > 0) state.idx--;
-      if (dir === "next" && state.idx < state.filtered.length - 1) state.idx++;
-      renderPractice();
+    if (e.target.closest("#star-cur-btn")) {
+      store.starred[q.id] = !store.starred[q.id];
+      saveStore();
+      renderQuiz();
       return;
     }
-
-    const pptLink = e.target.closest("[data-goto-ppt]");
-    if (pptLink) {
-      const code = pptLink.getAttribute("data-goto-ppt");
-      redOnlyMode = false;
-      redOnlyBtn.setAttribute("aria-pressed", "false");
-      kQuery = "";
-      kSearchInput.value = "";
-      renderChapters();
-      switchPrimaryTab("knowledge");
-      const targetEl = document.getElementById(`ppt-${code}`);
-      if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+    const backPpt = e.target.closest("[data-back-ppt]");
+    if (backPpt) {
+      selectLecture(backPpt.getAttribute("data-back-ppt"), true);
     }
   });
 
-  stageEl.addEventListener("input", (e) => {
-    const inp = e.target.closest("input[data-blank-qid]");
-    if (inp) {
-      const qid = Number(inp.getAttribute("data-blank-qid"));
-      const idx = Number(inp.getAttribute("data-blank-idx"));
-      if (!state.draftBlank[qid]) state.draftBlank[qid] = [];
-      state.draftBlank[qid][idx] = inp.value;
+  quizCardMount.addEventListener("input", (e) => {
+    const inp = e.target.closest(".zen-blank-inp");
+    if (inp && qState.list.length) {
+      const q = qState.list[qState.idx];
+      const idx = Number(inp.getAttribute("data-bidx"));
+      if (!qState.blankDraft[q.id]) qState.blankDraft[q.id] = [];
+      qState.blankDraft[q.id][idx] = inp.value;
     }
   });
 
-  // IME-safe Enter handling for Fill-in-the-blank & Global keyboard shortcuts in Single Mode
+  quizSetSelect.addEventListener("change", () => {
+    qState.set = quizSetSelect.value;
+    qState.idx = 0;
+    rebuildQuizList();
+    renderQuiz();
+  });
+
+  function syncQTypeButtons() {
+    quizTypeGroup.querySelectorAll(".qtype-btn").forEach((b) => {
+      b.classList.toggle("active", b.getAttribute("data-qtype") === qState.type);
+    });
+  }
+
+  quizTypeGroup.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-qtype]");
+    if (!b) return;
+    qState.type = b.getAttribute("data-qtype");
+    qState.idx = 0;
+    syncQTypeButtons();
+    rebuildQuizList();
+    renderQuiz();
+  });
+
+  memorizeBtn.addEventListener("click", () => {
+    qState.memorize = !qState.memorize;
+    memorizeBtn.setAttribute("aria-pressed", String(qState.memorize));
+    renderQuiz();
+  });
+
+  shuffleBtn.addEventListener("click", () => {
+    qState.shuffled = !qState.shuffled;
+    shuffleBtn.setAttribute("aria-pressed", String(qState.shuffled));
+    if (qState.shuffled) {
+      const arr = QB.map((q) => q.id);
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      qState.order = arr;
+    } else {
+      qState.order = QB.map((q) => q.id);
+    }
+    qState.idx = 0;
+    rebuildQuizList();
+    renderQuiz();
+  });
+
+  // Answer sheet drawer dialog
+  openSheetBtn.addEventListener("click", () => {
+    let done = 0, ok = 0;
+    qState.list.forEach((q) => {
+      const r = store.answers[q.id];
+      if (r) {
+        done++;
+        if (r.ok) ok++;
+      }
+    });
+    sheetStatsText.textContent = done ? `已答 ${done} 题 · 正确率 ${Math.round((ok / done) * 100)}%` : "尚未作答";
+    sheetCellsMount.innerHTML = qState.list
+      .map((q, i) => {
+        const r = store.answers[q.id];
+        let cls = "scell";
+        if (i === qState.idx) cls += " cur";
+        if (r) cls += r.ok ? " ok" : " err";
+        return `<button type="button" class="${cls}" data-jump-qidx="${i}">${i + 1}</button>`;
+      })
+      .join("");
+    sheetDlg.showModal();
+  });
+
+  sheetCellsMount.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-jump-qidx]");
+    if (b) {
+      qState.idx = Number(b.getAttribute("data-jump-qidx"));
+      sheetDlg.close();
+      renderQuiz();
+    }
+  });
+
+  document.getElementById("sheet-dlg-close").addEventListener("click", () => sheetDlg.close());
+  sheetDlg.addEventListener("click", (e) => {
+    if (e.target === sheetDlg) sheetDlg.close();
+  });
+
+  document.getElementById("reset-quiz-btn").addEventListener("click", () => {
+    if (!window.confirm("确定清空本次刷题作答记录以便重练吗？")) return;
+    store.answers = {};
+    qState.multiDraft = {};
+    qState.blankDraft = {};
+    saveStore();
+    sheetDlg.close();
+    renderQuiz();
+  });
+
+  // ==================== GLOBAL SEARCH (Ctrl+K) ====================
+  const searchDlg = document.getElementById("search-dialog");
+  const searchInp = document.getElementById("global-search-input");
+  const searchResMount = document.getElementById("search-results-mount");
+
+  function openSearch() {
+    searchDlg.showModal();
+    searchInp.focus();
+    renderSearchResults(searchInp.value);
+  }
+
+  document.getElementById("search-open-btn").addEventListener("click", openSearch);
+  document.getElementById("search-dlg-close").addEventListener("click", () => searchDlg.close());
+  searchDlg.addEventListener("click", (e) => {
+    if (e.target === searchDlg) searchDlg.close();
+  });
+
+  function renderSearchResults(kw) {
+    const q = kw.trim().toLowerCase();
+    if (!q) {
+      searchResMount.innerHTML = `<div style="padding:18px;color:var(--ink-muted);font-size:0.88rem;">输入关键词即可跨 17 讲课件标红考点与 134 道真题瞬时检索。</div>`;
+      return;
+    }
+    const hits = [];
+    Object.values(KB.chapters).forEach((ch) => {
+      ch.reds.forEach((r) => {
+        if (r.label.toLowerCase().includes(q) || r.val.toLowerCase().includes(q) || ch.title.toLowerCase().includes(q)) {
+          hits.push({
+            kind: `PPT ${ch.code} 标红重点 (${r.page})`,
+            main: `${r.label}：${r.val.replace(/【|】/g, "")}`,
+            action: () => selectLecture(ch.code, true)
+          });
+        }
+      });
+    });
+    QB.forEach((item) => {
+      if (item.stem.toLowerCase().includes(q) || item.explanation.toLowerCase().includes(q)) {
+        hits.push({
+          kind: `真题 · ${item.type} · ${item.set}`,
+          main: item.stem,
+          action: () => {
+            qState.set = "ALL";
+            quizSetSelect.value = "ALL";
+            qState.type = "ALL";
+            syncQTypeButtons();
+            rebuildQuizList();
+            const pos = qState.list.findIndex((x) => x.id === item.id);
+            qState.idx = pos >= 0 ? pos : 0;
+            switchView("quiz");
+          }
+        });
+      }
+    });
+
+    const top = hits.slice(0, 18);
+    searchResMount.innerHTML = top.length
+      ? top
+          .map(
+            (h, idx) => `
+          <button type="button" class="sres-item" data-sres-idx="${idx}">
+            <span class="sres-kind">${esc(h.kind)}</span>
+            <span class="sres-main">${esc(h.main)}</span>
+          </button>`
+          )
+          .join("")
+      : `<div style="padding:18px;color:var(--ink-muted);font-size:0.88rem;">未找到与“${esc(kw)}”匹配的考点或题目。</div>`;
+
+    searchResMount._hits = top;
+  }
+
+  searchInp.addEventListener("input", () => renderSearchResults(searchInp.value));
+  searchResMount.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sres-idx]");
+    if (b && searchResMount._hits) {
+      const h = searchResMount._hits[Number(b.getAttribute("data-sres-idx"))];
+      searchDlg.close();
+      if (h) h.action();
+    }
+  });
+
+  // Keyboard shortcuts
   document.addEventListener("keydown", (e) => {
     if (e.isComposing || e.keyCode === 229) return;
-    if (lightbox.open) {
-      if (e.key === "ArrowLeft") showSlideAt(currentSlideIdx - 1);
-      if (e.key === "ArrowRight") showSlideAt(currentSlideIdx + 1);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openSearch();
       return;
     }
-    if (panelPractice.hidden || state.mode !== "single" || !state.filtered.length) return;
+    if (diagDlg.open || sheetDlg.open || searchDlg.open || viewQuiz.hidden || !qState.list.length) return;
 
-    const activeTag = document.activeElement ? document.activeElement.tagName : "";
-    if (activeTag === "INPUT" || activeTag === "SELECT" || activeTag === "TEXTAREA") {
-      if (e.key === "Enter" && document.activeElement.hasAttribute("data-blank-qid")) {
+    const tag = document.activeElement ? document.activeElement.tagName : "";
+    if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") {
+      if (e.key === "Enter" && document.activeElement.classList.contains("zen-blank-inp")) {
         e.preventDefault();
-        const qid = Number(document.activeElement.getAttribute("data-blank-qid"));
-        const subBtn = stageEl.querySelector(`[data-submit-blank="${qid}"]`);
-        if (subBtn) subBtn.click();
+        const sb = document.getElementById("submit-blank-btn");
+        if (sb) sb.click();
       }
       return;
     }
 
-    const q = state.filtered[state.idx];
-    const rec = saved.answers[q.id];
+    const q = qState.list[qState.idx];
+    const rec = store.answers[q.id];
 
-    if (e.key === "ArrowLeft" && state.idx > 0) {
+    if (e.key === "ArrowLeft" && qState.idx > 0) {
       e.preventDefault();
-      state.idx--;
-      renderPractice();
-    } else if (e.key === "ArrowRight" && state.idx < state.filtered.length - 1) {
+      qState.idx--;
+      renderQuiz();
+    } else if (e.key === "ArrowRight" && qState.idx < qState.list.length - 1) {
       e.preventDefault();
-      state.idx++;
-      renderPractice();
-    } else if (!rec && (q.type === "单选题" || q.type === "判断题" || q.type === "多选题")) {
+      qState.idx++;
+      renderQuiz();
+    } else if (!rec && !qState.memorize) {
       const map = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
-      const letter = map[e.key.toLowerCase()];
-      if (letter) {
-        const btn = stageEl.querySelector(`.opt-btn[data-opt="${letter}"]`);
+      const k = map[e.key.toLowerCase()];
+      if (k) {
+        const btn = quizCardMount.querySelector(`[data-opt-key="${k}"]`);
         if (btn) {
           e.preventDefault();
           btn.click();
         }
       } else if (e.key === "Enter" && q.type === "多选题") {
-        const sub = stageEl.querySelector(`[data-submit-multi="${q.id}"]`);
-        if (sub) {
+        const sm = document.getElementById("submit-multi-btn");
+        if (sm) {
           e.preventDefault();
-          sub.click();
+          sm.click();
         }
       }
-    } else if (rec && e.key === "Enter" && state.idx < state.filtered.length - 1) {
+    } else if ((rec || qState.memorize) && e.key === "Enter" && qState.idx < qState.list.length - 1) {
       e.preventDefault();
-      state.idx++;
-      renderPractice();
+      qState.idx++;
+      renderQuiz();
     }
   });
 
-  sheetGrid.addEventListener("click", (e) => {
-    const cell = e.target.closest("[data-sheet-idx]");
-    if (cell) {
-      state.idx = Number(cell.getAttribute("data-sheet-idx"));
-      renderPractice();
-    }
-  });
-
-  modeBtns.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      state.mode = btn.getAttribute("data-mode");
-      modeBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      renderPractice();
-    });
-  });
-
-  setFilterEl.addEventListener("change", () => {
-    state.set = setFilterEl.value;
-    state.idx = 0;
-    rebuildFilteredQuestions();
-    renderPractice();
-  });
-
-  quizSearchEl.addEventListener("input", () => {
-    state.search = quizSearchEl.value;
-    state.idx = 0;
-    rebuildFilteredQuestions();
-    renderPractice();
-  });
-
-  function syncTypePills() {
-    typePillsEl.querySelectorAll(".type-pill").forEach((p) => {
-      p.setAttribute("aria-pressed", String(p.getAttribute("data-type") === state.type));
-    });
-  }
-
-  typePillsEl.addEventListener("click", (e) => {
-    const pill = e.target.closest(".type-pill");
-    if (!pill) return;
-    state.type = pill.getAttribute("data-type");
-    state.idx = 0;
-    syncTypePills();
-    rebuildFilteredQuestions();
-    renderPractice();
-  });
-
-  shuffleBtn.addEventListener("click", () => {
-    state.shuffled = !state.shuffled;
-    shuffleBtn.setAttribute("aria-pressed", String(state.shuffled));
-    shuffleBtn.classList.toggle("active", state.shuffled);
-    state.orderIds = state.shuffled ? shuffleArray(QB.map((q) => q.id)) : QB.map((q) => q.id);
-    state.idx = 0;
-    rebuildFilteredQuestions();
-    renderPractice();
-  });
-
-  resetBtn.addEventListener("click", () => {
-    if (!window.confirm("确定清空本次所有刷题记录以便重新练习吗？（收藏题目会保留）")) return;
-    saved.answers = {};
-    state.draftMulti = {};
-    state.draftBlank = {};
-    persist();
-    renderPractice();
-  });
-
-  // Scroll-spy for Part 1 TOC
-  const tocLinks = Array.from(document.querySelectorAll(".toc-link[data-toc]"));
-  if ("IntersectionObserver" in window && tocLinks.length) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const code = entry.target.id.replace("ppt-", "");
-            tocLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("data-toc") === code));
-          }
-        });
-      },
-      { rootMargin: "-90px 0px -70% 0px", threshold: 0 }
-    );
-    document.querySelectorAll(".chapter-card").forEach((el) => obs.observe(el));
-  }
+  // Initial render
+  renderStudio();
 })();
