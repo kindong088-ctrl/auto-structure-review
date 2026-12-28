@@ -1,5 +1,4 @@
-// Auto-generated verified question bank (134 questions across all 13 completed assignments)
-// Note: User's past attempt records are intentionally excluded so all questions are practiced uniformly.
+// Verified 134 homework questions (zero page numbers, uniform practice)
 window.QUESTION_BANK = [
   {
     "id": 1,
@@ -9,7 +8,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "世界汽车工业第一次重大变革是( )。",
-    "pptRef": "PPT 1-1 P22",
     "explanation": "1913年福特在底特律建成世界第一条汽车装配流水线（第一次变革，中心从欧洲转向美国）；第二次为20世纪50年代欧洲产品多样化；第三次为60年代丰田精益生产方式；第四次为全球化与本地化发展。",
     "options": [
       {
@@ -29,7 +27,9 @@ window.QUESTION_BANK = [
         "text": "20世纪80年代开始,世界汽车工业从发达国家转向发展中国家,向全球化、本地化发展"
       }
     ],
-    "answer": "A"
+    "answer": "A",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 2,
@@ -39,7 +39,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "关于我国新能源汽车和智能网联汽车产业的描述,不正确的是( )。",
-    "pptRef": "PPT 1-1 P32-34",
     "explanation": "我国动力电池产业竞争力、新能源客车技术均居世界领先，智能网联汽车持续创新；但在车规级芯片、部分高端电机电控底层核心元器件等领域仍在持续攻关，笼统称核心部件全部世界领先不准确。",
     "options": [
       {
@@ -59,7 +58,9 @@ window.QUESTION_BANK = [
         "text": "智能网联汽车技术融合突破、产品持续创新"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 3,
@@ -69,7 +70,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "对传动系统功能的描述,错误的是( )。",
-    "pptRef": "PPT 1-2 P11 / 5-1 P5",
     "explanation": "传动系统的四大功能是：减速增扭、实现倒车、中断传动（非“保持动力传递”）、差速作用。发动机起动或怠速停车时必须能够中断动力传递。",
     "options": [
       {
@@ -89,7 +89,9 @@ window.QUESTION_BANK = [
         "text": "保持动力传递"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "1-2",
+    "lectureTitle": "1-2 介绍汽车的总体结构"
   },
   {
     "id": 4,
@@ -99,7 +101,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "单选题",
     "stem": "当前应用最多的新能源汽车类型是( )。",
-    "pptRef": "PPT 1-1 P40-42",
     "explanation": "我国新能源汽车主要包括纯电动汽车（BEV）、插电式混合动力（含增程式）汽车（PHEV/REEV）和燃料电池汽车（FCEV），其中当前应用最多、保有量最大的是纯电动汽车。",
     "options": [
       {
@@ -119,7 +120,9 @@ window.QUESTION_BANK = [
         "text": "太阳能汽车"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 5,
@@ -129,7 +132,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "单选题",
     "stem": "下列不属于高级驾驶辅助系统的功能是( )。",
-    "pptRef": "PPT 1-1 P45-48",
     "explanation": "车道保持、换道辅助、自适应巡航（ACC）均属于L1～L2级高级驾驶辅助系统（ADAS）；完全“无人驾驶”属于最高等级自动驾驶（L5），不属于驾驶辅助范畴。",
     "options": [
       {
@@ -149,7 +151,9 @@ window.QUESTION_BANK = [
         "text": "自适应巡航"
       }
     ],
-    "answer": "A"
+    "answer": "A",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 6,
@@ -159,7 +163,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "多选题",
     "stem": "关于中国古代战车的描述,正确的是( )。",
-    "pptRef": "PPT 1-1 P8-11",
     "explanation": "古代战车中：车前驾牲畜的直木为“辕”，车厢前供扶手的横木为“轼”，套在牲畜脖子上的曲木为“轭”。车轮中心穿轴的圆木才是“毂”，车轮外圈称为“辋”（牙），故D错误。",
     "options": [
       {
@@ -179,7 +182,9 @@ window.QUESTION_BANK = [
         "text": "车轮的外圈为毂"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 7,
@@ -189,7 +194,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "多选题",
     "stem": "关于内燃机汽车的诞生,描述正确的是( )。",
-    "pptRef": "PPT 1-1 P14, P20-21",
     "explanation": "1885年德国卡尔·本茨研制第一辆三轮汽油汽车，并于1886年1月29日获专利（标红：公认世界汽车诞生日）；1886年戴姆勒制成世界第一辆四轮汽车。法国古诺制造的是蒸汽汽车而非内燃机汽车，故B错。",
     "options": [
       {
@@ -209,7 +213,9 @@ window.QUESTION_BANK = [
         "text": "1886年,德国戴姆勒制造出世界上第一辆四轮汽车"
       }
     ],
-    "answer": "ACD"
+    "answer": "ACD",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 8,
@@ -219,7 +225,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "多选题",
     "stem": "关于新中国汽车工业的发展,描述正确的是( )。",
-    "pptRef": "PPT 1-1 P28-31",
     "explanation": "新中国先建一汽，随后形成长春、南京、上海、济南、北京五大老基地；老基地包建支援二汽、川汽、陕汽三线厂；1994年颁布《汽车工业产业政策》；2009年产销首次超越美国成为世界第一并保持至今。",
     "options": [
       {
@@ -239,7 +244,9 @@ window.QUESTION_BANK = [
         "text": "2009年,中国汽车产销首次超越美国,成为世界汽车产销第一大国,并一直保持领先"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 9,
@@ -249,7 +256,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "多选题",
     "stem": "传统燃油汽车的基本组成包括( )。",
-    "pptRef": "PPT 1-2 P5",
     "explanation": "传统燃油汽车由发动机、底盘（传动/行驶/转向/制动）、车身、电气系统四大部分组成。",
     "options": [
       {
@@ -269,7 +275,9 @@ window.QUESTION_BANK = [
         "text": "电气系统"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "1-2",
+    "lectureTitle": "1-2 介绍汽车的总体结构"
   },
   {
     "id": 10,
@@ -279,7 +287,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "多选题",
     "stem": "关于我国《汽车驾驶自动化分级》(GB/T 40429-2021)标准,描述正确的是( )。",
-    "pptRef": "PPT 1-1 P46-48",
     "explanation": "我国《汽车驾驶自动化分级》（GB/T 40429-2021）于2022年3月1日实施：0级为应急辅助，1～2级为驾驶辅助（部分/组合驾驶辅助），3～5级称为自动驾驶（有条件/高度/完全自动驾驶）。",
     "options": [
       {
@@ -299,7 +306,9 @@ window.QUESTION_BANK = [
         "text": "该标准2022年3月1日开始实施"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 11,
@@ -309,7 +318,6 @@ window.QUESTION_BANK = [
     "numInSet": 11,
     "type": "判断题",
     "stem": "1876年德国奥托研制成功第一台往复式四冲程煤气机,1883年德国戴姆勒研制出转速和热效率更高的小型高速汽油机。",
-    "pptRef": "PPT 1-1 P18",
     "explanation": "PPT标红重点：1876年德国奥托试制成功第一台往复式四冲程煤气机；1883年德国戴姆勒研制出转速达800r/min以上的小型高速汽油机，大幅提升了热效率。",
     "options": [
       {
@@ -321,7 +329,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 12,
@@ -331,7 +341,6 @@ window.QUESTION_BANK = [
     "numInSet": 12,
     "type": "判断题",
     "stem": "所有的乘用车都采用承载式车身,为的是减轻车身重量、增大车内空间。",
-    "pptRef": "PPT 1-2 P19-21",
     "explanation": "绝大多数轿车采用承载式车身，但部分硬派越野乘用车（如普拉多、牧马人等）为增强抗扭强度与恶劣路况承载能力，仍采用带独立车架的非承载式车身，并非“所有乘用车”。",
     "options": [
       {
@@ -343,7 +352,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "1-2",
+    "lectureTitle": "1-2 介绍汽车的总体结构"
   },
   {
     "id": 13,
@@ -353,7 +364,6 @@ window.QUESTION_BANK = [
     "numInSet": 13,
     "type": "填空题",
     "stem": "我国汽车的定义:由____驱动,具有四个或四个以上车轮的____承载的车辆。",
-    "pptRef": "PPT 1-1 P36",
     "explanation": "GB/T 3730.1-2022 国家标准定义：汽车是由【动力】驱动，具有4个或4个以上车轮的【非轨道】承载的车辆。注意第一空标准用词为“动力”。",
     "options": [],
     "blanks": [
@@ -364,7 +374,9 @@ window.QUESTION_BANK = [
         "非轨道"
       ]
     ],
-    "answer": "动力 / 非轨道"
+    "answer": "动力 / 非轨道",
+    "lectureCode": "1-1",
+    "lectureTitle": "1-1 区分汽车的结构类型"
   },
   {
     "id": 14,
@@ -374,7 +386,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "下列哪项不是飞轮的作用",
-    "pptRef": "PPT 2-1 P38",
     "explanation": "飞轮作用：贮存做功行程旋转能量以克服非做功行程阻力、使曲轴输出扭矩和转速均匀、改善克服短时超载能力并将动力传给离合器。附件皮带轮装在曲轴前端，由曲轴前端驱动而非后端飞轮。",
     "options": [
       {
@@ -394,7 +405,9 @@ window.QUESTION_BANK = [
         "text": "驱动皮带轮"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 15,
@@ -404,7 +417,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "现代发动机正常的水温大概是( )℃。",
-    "pptRef": "PPT 2-1 P62",
     "explanation": "现代电控水冷加压冷却系统的正常工作水温范围约为 85～110℃（加压膨胀箱提高了冷却液沸点，兼顾热效率与降低磨损）。",
     "options": [
       {
@@ -424,7 +436,9 @@ window.QUESTION_BANK = [
         "text": "110-130"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 16,
@@ -434,7 +448,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "不属于配气机构的部件是",
-    "pptRef": "PPT 2-1 P40",
     "explanation": "配气机构含气门组（气门、气门弹簧等）和气门传动组（正时皮带/链条、凸轮轴、挺柱摇臂等）。节气门属于进气系统部件，不属于配气机构。",
     "options": [
       {
@@ -454,7 +467,9 @@ window.QUESTION_BANK = [
         "text": "节气门"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 17,
@@ -464,7 +479,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "单选题",
     "stem": "下面不属于润滑系统组成部件的是",
-    "pptRef": "PPT 2-1 P54",
     "explanation": "油底壳、集滤器、机油泵、机油滤清器、机油冷却器均属润滑系统；“塞尺”是测量间隙的量具（注意区别于“机油尺”）。",
     "options": [
       {
@@ -484,7 +498,9 @@ window.QUESTION_BANK = [
         "text": "集滤器"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 18,
@@ -494,7 +510,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "单选题",
     "stem": "曲轴正时传动链带动下面哪一部件",
-    "pptRef": "PPT 2-1 P40",
     "explanation": "曲轴正时皮带/正时链条严格按 2:1 传动比驱动凸轮轴以保证配气正时；发电机、空调压缩机、助力转向泵由附件多楔带驱动。",
     "options": [
       {
@@ -514,7 +529,9 @@ window.QUESTION_BANK = [
         "text": "凸轮轴"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 19,
@@ -524,7 +541,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "单选题",
     "stem": "下面关于发动机排量的描述错误的是",
-    "pptRef": "PPT 2-1 P15-18",
     "explanation": "排量是所有气缸工作容积之和（2.2L总工作容积必大于2.0L），但发动机功率和最大扭矩还取决于是否采用涡轮增压（如2.0T扭矩和功率常远超2.2L自然吸气），故“一定大于”错误。",
     "options": [
       {
@@ -544,7 +560,9 @@ window.QUESTION_BANK = [
         "text": "2.2L发动机总工作容积一定大于2.0L发动机"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 20,
@@ -554,7 +572,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "单选题",
     "stem": "关于发动机有关技术参数的叙述,正确的是",
-    "pptRef": "PPT 2-1 P15-22",
     "explanation": "活塞在高温下会受热膨胀，因此气缸缸径略大于活塞直径（正确）。汽油机热效率一般在40%左右（未普遍达50%）；活塞行程 S=2R（曲柄半径的2倍）；节气门全开测得的是“外特性曲线”。",
     "options": [
       {
@@ -574,7 +591,9 @@ window.QUESTION_BANK = [
         "text": "发动机节气门保持全开所测得的速度特性曲线,称为负荷曲线。"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 21,
@@ -584,7 +603,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "单选题",
     "stem": "发动机主要性能指标不包括()",
-    "pptRef": "PPT 2-1 P17-19",
     "explanation": "发动机核心动力性与经济性指标包括：有效转矩 Te、有效功率 Pe（动力性）以及有效燃油消耗率 ge、有效热效率（经济性），没有“有效转速”这一指标。",
     "options": [
       {
@@ -604,7 +622,9 @@ window.QUESTION_BANK = [
         "text": "有效燃油消耗率"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 22,
@@ -614,7 +634,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "填空题",
     "stem": "冷却系统通过( )控制冷却液的大循环和小循环,其中大循环时,冷却液流出发动机水套,到( )散热后,再流回水套。",
-    "pptRef": "PPT 2-1 P65-69",
     "explanation": "冷却系通过【节温器】（石蜡感温控制主阀/旁通阀）切换大小循环；水温升高开启大循环时，冷却液流出水套进入【散热器】散热后再流回水套。",
     "options": [],
     "blanks": [
@@ -625,7 +644,9 @@ window.QUESTION_BANK = [
         "散热器"
       ]
     ],
-    "answer": "节温器 / 散热器"
+    "answer": "节温器 / 散热器",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 23,
@@ -635,7 +656,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "填空题",
     "stem": "润滑系统的作用有:( )、冷却、( )、密封、减振以及防锈。",
-    "pptRef": "PPT 2-1 P53",
     "explanation": "发动机润滑系统六大功用：【润滑】、冷却、【清洗】、密封、减振、防锈。（注意标准术语为“清洗”而非“清洁”）。",
     "options": [],
     "blanks": [
@@ -646,7 +666,9 @@ window.QUESTION_BANK = [
         "清洗"
       ]
     ],
-    "answer": "润滑 / 清洗"
+    "answer": "润滑 / 清洗",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 24,
@@ -656,7 +678,6 @@ window.QUESTION_BANK = [
     "numInSet": 11,
     "type": "填空题",
     "stem": "活塞在作功行程时发动机向外输出动力的传递路线是: 活塞、活塞销、( )、曲轴、 ( )。",
-    "pptRef": "PPT 2-1 P31-38",
     "explanation": "做功行程燃气压力推动活塞→活塞销→【连杆】→曲轴→【飞轮】对外输出转矩。",
     "options": [],
     "blanks": [
@@ -667,7 +688,9 @@ window.QUESTION_BANK = [
         "飞轮"
       ]
     ],
-    "answer": "连杆 / 飞轮"
+    "answer": "连杆 / 飞轮",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 25,
@@ -677,7 +700,6 @@ window.QUESTION_BANK = [
     "numInSet": 12,
     "type": "判断题",
     "stem": "气缸垫可以防止冷却液或机油外流或进入气缸内。",
-    "pptRef": "PPT 2-1 P29",
     "explanation": "气缸垫安装在气缸体与气缸盖结合面之间，负责密封高压燃气、冷却液水道与机油油道，防止相互窜漏或外泄。",
     "options": [
       {
@@ -689,7 +711,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 26,
@@ -699,7 +723,6 @@ window.QUESTION_BANK = [
     "numInSet": 13,
     "type": "判断题",
     "stem": "可变配气正时控制系统(VVT)通过电磁阀控制机油的流动改变配气相位。",
-    "pptRef": "PPT 2-1 P47-49",
     "explanation": "可变配气正时（VVT）由ECU控制凸轮轴调节电磁阀（如N205），改变进入叶片式凸轮轴调节器提前腔/滞后腔的机油压力与流向，从而连续调节配气相位。",
     "options": [
       {
@@ -711,7 +734,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 27,
@@ -721,7 +746,6 @@ window.QUESTION_BANK = [
     "numInSet": 14,
     "type": "判断题",
     "stem": "四个冲程中,进气和做功冲程产生做功,其他冲程是辅助冲程,都要消耗一部分能量。",
-    "pptRef": "PPT 2-1 P14",
     "explanation": "四冲程（进气、压缩、做功、排气）中，**只有做功冲程**产生对外有效功，进气、压缩、排气三个冲程均为消耗能量的辅助冲程。",
     "options": [
       {
@@ -733,7 +757,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 28,
@@ -743,7 +769,6 @@ window.QUESTION_BANK = [
     "numInSet": 15,
     "type": "判断题",
     "stem": "一台发动机所有气缸工作容积之和称为该发动机的排量。",
-    "pptRef": "PPT 2-1 P15",
     "explanation": "发动机排量 VL 定义为所有气缸工作容积 Vh 的总和：VL = Vh × i（i为气缸数）。",
     "options": [
       {
@@ -755,7 +780,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "2-1",
+    "lectureTitle": "2-1 分析发动机的机械构造"
   },
   {
     "id": 29,
@@ -765,7 +792,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "判断题",
     "stem": "起动机刚开始通电时，保持线圈和吸拉线圈同时通电。一旦触点B和M短路接通，就只有吸拉线圈通电了。",
-    "pptRef": "PPT 2-2 P7",
     "explanation": "起动机刚通电吸合时，吸拉线圈与保持线圈同时通电产生强磁力拉动拨叉；一旦主触点B与M接通，**吸拉线圈两端等电位被短路断电**，仅靠**保持线圈**维持吸合（题干说反了，故错）。",
     "options": [
       {
@@ -777,7 +803,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 30,
@@ -787,7 +815,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "判断题",
     "stem": "供油系温度过低时,容易发生“气阻”,妨碍汽油正常流动,使得供油不足,发动机转速突然下降。",
-    "pptRef": "PPT 2-2 P32",
     "explanation": "“气阻”是因为供油系**温度过高**时汽油受热蒸发产生蒸汽泡堵塞油路，而不是温度过低，故错误。",
     "options": [
       {
@@ -799,7 +826,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 31,
@@ -809,7 +838,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "判断题",
     "stem": "奥迪缸内直喷发动机,为了调整油泵的供油量,发动机控制单元发出一个PWM信号给油泵控制单元,油泵控制单元再通过一个PWM信号来控制油泵的供电电压。",
-    "pptRef": "PPT 2-2 P38",
     "explanation": "奥迪缸内直喷低压按需供油控制中，发动机ECU发送PWM脉宽调制信号给燃油泵控制单元，再由其通过PWM调节电动燃油泵供电电压来精准控制供油量。",
     "options": [
       {
@@ -821,7 +849,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 32,
@@ -831,7 +861,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "单选题",
     "stem": "关于汽车电源系统，下列哪项是正确的？",
-    "pptRef": "PPT 2-2 P11",
     "explanation": "汽车低压电源系统三大特点：单线制、蓄电池与发电机**并联**供电、**负极**车身搭铁。发动机起动瞬间由蓄电池供电。",
     "options": [
       {
@@ -851,7 +880,9 @@ window.QUESTION_BANK = [
         "text": "发动机启动时用的是发电机的电"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 33,
@@ -861,7 +892,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "单选题",
     "stem": "关于点火系统的相关描述错误的是( )。",
-    "pptRef": "PPT 2-2 P40-44",
     "explanation": "点火系统利用点火线圈（自耦/互感变压器原理，初/次级匝数比约1:100）将12V低压电感应升压至1.5～3万伏脉冲高压击穿火花塞间隙，并没有专门的高压直流电源。",
     "options": [
       {
@@ -881,7 +911,9 @@ window.QUESTION_BANK = [
         "text": "有专门的高压直流电源给火花塞供电"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 34,
@@ -891,7 +923,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "单选题",
     "stem": "三元催化转换器的作用是:( )。",
-    "pptRef": "PPT 2-2 P51",
     "explanation": "三元催化转换器（TWC）通过氧化还原反应，同时将尾气中的三种有害气体 CO、HC、NOx 转化为无害的 CO2、H2O 和 N2。",
     "options": [
       {
@@ -911,7 +942,9 @@ window.QUESTION_BANK = [
         "text": "把废气中的HC、CO 和N0x转变为H2O、O2和N2"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 35,
@@ -921,7 +954,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "填空题",
     "stem": "发动机管理系统由传感器、( )和执行器三部分构成。",
-    "pptRef": "PPT 2-2 P18",
     "explanation": "电控发动机管理系统（EMS）标准三大组成部分为：传感器、【电控单元】（ECU）和执行器。",
     "options": [],
     "blanks": [
@@ -929,7 +961,9 @@ window.QUESTION_BANK = [
         "电控单元"
       ]
     ],
-    "answer": "电控单元"
+    "answer": "电控单元",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 36,
@@ -939,7 +973,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "填空题",
     "stem": "非增压发动机进气系统的基本组成一般包括:( )、 空气流量计、进气软管、节气门体、进气总管、进气歧管等。",
-    "pptRef": "PPT 2-2 P19-20",
     "explanation": "非增压发动机进气道首端部件是【空气滤清器】（或空气过滤器/空气格），负责滤除灰尘杂质并降低进气噪声。",
     "options": [],
     "blanks": [
@@ -949,7 +982,9 @@ window.QUESTION_BANK = [
         "空气格"
       ]
     ],
-    "answer": "空气滤清器"
+    "answer": "空气滤清器",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 37,
@@ -959,7 +994,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "填空题",
     "stem": "过量空气系数λ>1是( )(浓/稀)混合气。",
-    "pptRef": "PPT 2-2 P33",
     "explanation": "过量空气系数 λ = 实际空气量 / 理论空气量。λ = 1 为理论混合气（空燃比14.7:1）；λ > 1 表示空气过量，为【稀】混合气；λ < 1 为浓混合气。",
     "options": [],
     "blanks": [
@@ -967,7 +1001,9 @@ window.QUESTION_BANK = [
         "稀"
       ]
     ],
-    "answer": "稀"
+    "answer": "稀",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 38,
@@ -977,7 +1013,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "填空题",
     "stem": "直喷式发动机的喷油量主要是通过油轨的压力与 ( )(喷油时间/喷油正时)来控制的。",
-    "pptRef": "PPT 2-2 P36-38",
     "explanation": "缸内直喷（GDI）喷油量取决于油轨燃油压力与喷油器开启持续时间即【喷油时间】（脉宽ms）；喷油正时决定的是在何曲轴转角时刻开始喷油。",
     "options": [],
     "blanks": [
@@ -985,7 +1020,9 @@ window.QUESTION_BANK = [
         "喷油时间"
       ]
     ],
-    "answer": "喷油时间"
+    "answer": "喷油时间",
+    "lectureCode": "2-2",
+    "lectureTitle": "2-2 分析发动机管理系统的性能"
   },
   {
     "id": 39,
@@ -995,7 +1032,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "判断题",
     "stem": "铅酸蓄电池具有工作电压高、比能量高、循环使用寿命长等优点，广泛应用在电动汽车中。",
-    "pptRef": "PPT 3-1 P9, P11",
     "explanation": "工作电压高、比能量高、循环寿命长并广泛应用在现代电动汽车中的是**锂离子蓄电池**；铅酸蓄电池比能量低、笨重，主要用于低速车和12V低压起动电源。",
     "options": [
       {
@@ -1007,7 +1043,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 40,
@@ -1017,7 +1055,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "判断题",
     "stem": "目前，车用锂电池正极主要选用磷酸铁锂和三元锂两种材料。",
-    "pptRef": "PPT 3-1 P12",
     "explanation": "PPT标红重点：目前车用动力锂离子电池正极材料主要选用【磷酸铁锂】（安全性高、寿命长、成本低）和【三元锂】（镍钴锰，能量密度高）两大技术路线。",
     "options": [
       {
@@ -1029,7 +1066,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 41,
@@ -1039,7 +1078,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "判断题",
     "stem": "氢燃料电池基本原理是把氢和氧分别供给阴极和阳极，氢通过阴极向外扩散和电解质（铂）发生反应后，放出的电子通过外部负载到达阳极。",
-    "pptRef": "PPT 3-1 P13",
     "explanation": "考核氢燃料电池直接电化学发电基本原理（注意课件原题库设定该题标准答案为“对”，复习练习时请按题库给定判断标准记忆，同时注意电化学上氢气侧为负极/阳极氧化释放电子）。",
     "options": [
       {
@@ -1051,7 +1089,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 42,
@@ -1061,7 +1101,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "串并结合能够满足电池模块既提供高电压又要有大电流放电的工作条件。",
-    "pptRef": "PPT 3-1 P22-23",
     "explanation": "单体电芯电压（3.2～3.7V）和容量有限；串联提高总电压、并联提高总容量与放电电流，串并结合成组（PACK）可同时满足高电压与大电流工作条件。",
     "options": [
       {
@@ -1073,7 +1112,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 43,
@@ -1083,7 +1124,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "填空题",
     "stem": "( )是蓄电池放电后剩余容量与电池额定容量的百分比。",
-    "pptRef": "PPT 3-1 P30",
     "explanation": "PPT标红重点：【SOC】（电池荷电状态，State of Charge）= 剩余容量 Qr / 额定容量 Qn × 100%，取值 0≤SOC≤100%。",
     "options": [],
     "blanks": [
@@ -1094,7 +1134,9 @@ window.QUESTION_BANK = [
         "电池荷电状态(State of Charge, SOC)"
       ]
     ],
-    "answer": "电池荷电状态"
+    "answer": "电池荷电状态",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 44,
@@ -1104,15 +1146,16 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "填空题",
     "stem": "动力电池组热管理系统有风冷和（ ）形式。",
-    "pptRef": "PPT 3-1 P34-35",
-    "explanation": "按照课程PPT 3-1 P34-35分类标题，动力电池组热管理系统分为风冷和【水冷】两种形式（题库标准填空词为“水冷”）。",
+    "explanation": "按照本讲课件分类标题，动力电池组热管理系统分为风冷和【水冷】两种形式（题库标准填空词为“水冷”）。",
     "options": [],
     "blanks": [
       [
         "水冷"
       ]
     ],
-    "answer": "水冷"
+    "answer": "水冷",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 45,
@@ -1122,7 +1165,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "多选题",
     "stem": "电池管理系统主要功能包括：",
-    "pptRef": "PPT 3-1 P27-29",
     "explanation": "电池管理系统（BMS）四大核心功能模块：电池状态监测与分析（电压/电流/温度/SOC/SOH）、电池安全保护、能量控制管理（充放电与均衡控制）、电池信息管理（CAN通信与故障上报）。",
     "options": [
       {
@@ -1142,7 +1184,9 @@ window.QUESTION_BANK = [
         "text": "电池信息管理"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "3-1",
+    "lectureTitle": "3-1 分析动力电池系统的参数"
   },
   {
     "id": 46,
@@ -1152,7 +1196,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "多选题",
     "stem": "关于电动汽车的驱动电机的描述正确的是（ ）。",
-    "pptRef": "PPT 3-2 P6, P8",
     "explanation": "PPT标红重点：驱动电机直接影响动力性、经济性和舒适性；低速/爬坡要求高转矩低转速（恒转矩区），高速要求低转矩恒功率且调速范围宽。有刷直流电机因电刷磨损与火花已被现代电动汽车淘汰（D错）。",
     "options": [
       {
@@ -1172,7 +1215,9 @@ window.QUESTION_BANK = [
         "text": "目前电动汽车主要采用直流电机"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 47,
@@ -1182,7 +1227,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "多选题",
     "stem": "整车控制器功能包括：",
-    "pptRef": "PPT 3-2 P54",
     "explanation": "PPT标红重点：整车控制器（VCU）是电动汽车“大脑”，核心功能涵盖驾驶员意图解析（基本驱动控制）、制动能量回馈控制、整车能量优化、高压上下电控制、状态监测显示及故障诊断与处理。",
     "options": [
       {
@@ -1202,7 +1246,9 @@ window.QUESTION_BANK = [
         "text": "故障诊断与处理"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 48,
@@ -1212,7 +1258,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "判断题",
     "stem": "永磁同步电机系统具有高控制精度、高转矩密度、良好的转矩平稳性以及低噪声的特点, 所以在电动汽车方面得到了广泛的应用。",
-    "pptRef": "PPT 3-2 P10, P14",
     "explanation": "永磁同步电机（PMSM）功率密度高、峰值效率高达95%～97%，具备高控制精度、高转矩密度、转矩平稳及低噪声优势，是当前乘用电动汽车最主流的驱动电机。",
     "options": [
       {
@@ -1224,7 +1269,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 49,
@@ -1234,7 +1281,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "驱动电机在电动汽车中一般承担着驱动车辆和发电的双重功能。",
-    "pptRef": "PPT 3-2 P5, P27",
     "explanation": "驱动电机具备电动与发电双重工作状态：加速/行驶时消耗电能输出机械能驱动车轮；减速滑行/制动时由车轮反拖发电，经MCU整流回充动力电池。",
     "options": [
       {
@@ -1246,7 +1292,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 50,
@@ -1256,7 +1304,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "判断题",
     "stem": "永磁同步电机基本工作原理是磁通总是沿磁阻最小的路径闭合，利用磁引力拉动转子旋转，于是永磁转子跟随定子产生的旋转磁场同步旋转，故称之为同步电动机。",
-    "pptRef": "PPT 3-2 P21",
     "explanation": "PPT标红原文：永磁同步电机基本工作原理是【磁通总是沿磁阻最小的路径闭合，利用磁引力拉动转子旋转，于是永磁转子跟随定子产生的旋转磁场同步旋转】。",
     "options": [
       {
@@ -1268,7 +1315,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 51,
@@ -1278,7 +1327,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "填空题",
     "stem": "驱动电机系统的组成包括：整车控制器、驱动电机、（ ）、机械传动装置、冷却系统等。",
-    "pptRef": "PPT 3-2 P30",
     "explanation": "电驱动系统核心组成为：整车控制器（VCU）、【电机控制器】（MCU，或称电机驱动器）、驱动电机、机械传动装置（减速器/差速器）及冷却系统。",
     "options": [],
     "blanks": [
@@ -1287,7 +1335,9 @@ window.QUESTION_BANK = [
         "电机驱动器"
       ]
     ],
-    "answer": "电机控制器"
+    "answer": "电机控制器",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 52,
@@ -1297,7 +1347,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "多选题",
     "stem": "驱动电机控制器基本功用包括：",
-    "pptRef": "PPT 3-2 P29-30, P54",
     "explanation": "易错高频题！MCU（电机控制器）负责DC-AC逆变供电（A）、信号处理与电机状态控制（B）及故障诊断（D）；而【整车能量管理】（C）是**整车控制器（VCU）**的职责，不属于MCU基本功用！",
     "options": [
       {
@@ -1317,7 +1366,9 @@ window.QUESTION_BANK = [
         "text": "诊断功能"
       }
     ],
-    "answer": "ABD"
+    "answer": "ABD",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 53,
@@ -1327,7 +1378,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "多选题",
     "stem": "检测电机状态的传感器包括：",
-    "pptRef": "PPT 3-2 P33",
     "explanation": "电机状态实时检测四大传感器：电流传感器（母线/三相电流）、电压传感器（高压/12V电压）、温度传感器（IGBT/基板/定子绕组PT1000）、旋变传感器（标红：检测转子位置和转速）。",
     "options": [
       {
@@ -1347,7 +1397,9 @@ window.QUESTION_BANK = [
         "text": "旋变传感器"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 54,
@@ -1357,7 +1409,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "关于电机控制器内部结构描述错误的是：",
-    "pptRef": "PPT 3-2 P41, P43",
     "explanation": "MCU内部放电电阻在高压断电时释放母线电容残余高压电；当放电电路发生故障时，在报送放电超时故障的同时**必须切断高压供电**以确保安全，故D“不用切断”错误。",
     "options": [
       {
@@ -1377,7 +1428,9 @@ window.QUESTION_BANK = [
         "text": "在放电电路故障时，报送放电超时故障，但不用切断高压供电"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 55,
@@ -1387,7 +1440,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "IGBT兼有 MOSFET的高输入阻抗和GTR(功率晶体管) 的低导通压降两方面的优点",
-    "pptRef": "PPT 3-2 P46-47",
     "explanation": "IGBT（绝缘栅双极型晶体管）由MOSFET与双极型功率晶体管GTR复合而成，兼有MOSFET高输入阻抗（驱动功率小、开关快）和GTR低导通压降（通态损耗小、耐高压大电流）的双重优点。",
     "options": [
       {
@@ -1399,7 +1451,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 56,
@@ -1409,7 +1463,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "判断题",
     "stem": "当电机控制器监测到驱动电机温度≥80℃时，降功率至0，停机保护。",
-    "pptRef": "PPT 3-2 P38",
     "explanation": "PPT标红温度阈值：驱动电机温度120℃≤T＜140℃降功率运行，**温度≥140℃**才降功率至0停机保护（控制器散热基板则是≥85℃停机），绝非80℃停机，故错！",
     "options": [
       {
@@ -1421,7 +1474,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 57,
@@ -1431,7 +1486,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "判断题",
     "stem": "IGBT模块根据控制器主板的指令，将输入的高压直流电流逆变成频率可调的三相交流电流供给配套的三相永磁同步电机使用。",
-    "pptRef": "PPT 3-2 P46",
     "explanation": "PPT标红重点：驱动状态下IGBT功率模块按控制主板SPWM指令将动力电池高压直流电【逆变】为频率与幅值可调的三相交流电供给永磁同步电机（能量回收时则进行整流）。",
     "options": [
       {
@@ -1443,7 +1497,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "3-2",
+    "lectureTitle": "3-2 检测电机控制系统的性能"
   },
   {
     "id": 58,
@@ -1453,7 +1509,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "以下关于前照灯，不正确的是（ ）。",
-    "pptRef": "PPT 4-2 P5",
     "explanation": "前照灯俗称大灯，包含**远光灯和近光灯**两部分，仅说“前照灯指的是远光灯”不完整、不正确。",
     "options": [
       {
@@ -1473,7 +1528,9 @@ window.QUESTION_BANK = [
         "text": "氙灯的亮度高于卤素灯泡"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 59,
@@ -1483,7 +1540,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "以下关于汽车的灯光技术，哪项说法错误？",
-    "pptRef": "PPT 4-2 P6",
     "explanation": "尾灯与制动灯共用LED模组时，踩刹车点亮**制动灯时必须比普通示宽尾灯更亮更醒目**以警示后车防追尾；B项说“作为尾灯使用时比制动更亮”完全颠倒。",
     "options": [
       {
@@ -1503,7 +1559,9 @@ window.QUESTION_BANK = [
         "text": "具有AUTO档功能的车灯开关，可以进行小灯和大灯之间的切换。"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 60,
@@ -1513,7 +1571,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "关于汽车总线连接（多路传输）的优点，描述错误的是？",
-    "pptRef": "PPT 4-1 P9",
     "explanation": "汽车采用数据总线（多路传输）能够简化线束布线、降低整车线束成本与重量、实现传感器信息共享、便于扩展功能；D项“成本提高了”描述错误。",
     "options": [
       {
@@ -1533,7 +1590,9 @@ window.QUESTION_BANK = [
         "text": "控制复杂，成本提高了。"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 61,
@@ -1543,7 +1602,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "自适应大灯系统具有随动转向，动态水平调节，雨天以及起动、紧急制动等行车模式的光束照射角度和范围的控制功能等。",
-    "pptRef": "PPT 4-2 P10",
     "explanation": "PPT标红重点：自适应大灯系统（AFS）具备弯道随动转向、动态水平高度调节以及乡村/高速/雨雾/紧急制动等多模式光束角度与照射范围自动控制功能。",
     "options": [
       {
@@ -1555,7 +1613,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 62,
@@ -1565,7 +1625,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "判断题",
     "stem": "前照灯的远光的要求是要防止炫目，近光要求能够产生一百米左右的照明。",
-    "pptRef": "PPT 4-2 P5",
     "explanation": "概念颠倒：**近光灯**才要求防止对向来车眩目（明暗截止线）；**远光灯**才要求提供100m以上的远距离明亮照明，故该题错误。",
     "options": [
       {
@@ -1577,7 +1636,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 63,
@@ -1587,7 +1648,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "判断题",
     "stem": "高级音响系统包括高音、中音、低音扬声器、放大器、数字音响控制单元等。",
-    "pptRef": "PPT 4-2 P35-36",
     "explanation": "现代车载高级音响系统（如B&O）包含高音、中音、低音扬声器阵列、多声道功率放大器及数字音响控制单元（DSP）。",
     "options": [
       {
@@ -1599,7 +1659,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 64,
@@ -1609,7 +1671,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "判断题",
     "stem": "高速CAN面向闭环控制的多路传输高速网络，如：动力传动系统。",
-    "pptRef": "PPT 4-1 P11",
     "explanation": "高速CAN（典型速率500kbps～1Mbps）面向实时性要求高的闭环控制多路传输网络，如发动机、变速器、ABS/ESP等动力传动与底盘控制系统。",
     "options": [
       {
@@ -1621,7 +1682,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 65,
@@ -1631,7 +1694,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "判断题",
     "stem": "LIN网络（Local Interconnect Network）于1999年推出的开放式串行通讯标准，是一种低成本的网络，一般最高速率20kbps。",
-    "pptRef": "PPT 4-1 P12",
     "explanation": "LIN（局部互联网络）是1999年推出的低成本单线串行通信辅助总线（一主多从），最高传输速率一般为20kbps，广泛用于车窗、座椅、后视镜、雨刮等车身舒适电器。",
     "options": [
       {
@@ -1643,7 +1705,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 66,
@@ -1653,7 +1717,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "判断题",
     "stem": "为了使采用不同协议及网速的数据总线间实现无差错数据传输，必须要用一种特定的控制单元，它就是节点。",
-    "pptRef": "PPT 4-1 P17",
     "explanation": "易错概念题！使不同通讯协议及不同网速的数据总线之间实现无差错数据转换与传输的特定控制单元叫做**网关（Gateway）**，而不是普通“节点”！",
     "options": [
       {
@@ -1665,7 +1728,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 67,
@@ -1675,7 +1740,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "判断题",
     "stem": "通讯协议是指数据在总线上的传输规则。",
-    "pptRef": "PPT 4-1 P16",
     "explanation": "数据总线是传递数字信号的通道，而通讯协议（Protocol）就是数据在总线上的传输规则与约定格式。",
     "options": [
       {
@@ -1687,7 +1751,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 68,
@@ -1697,7 +1763,6 @@ window.QUESTION_BANK = [
     "numInSet": 11,
     "type": "判断题",
     "stem": "当我们使用计算机上网，通过某个网络平台与异地的另一台计算机通讯，则两端的计算机就是网络中的两个网关，服务器终端是网关。",
-    "pptRef": "PPT 4-1 P16",
     "explanation": "PPT原文对比：两端的计算机以及中间的服务器终端都叫做网络中的**节点（Node）**，而非网关，故错。",
     "options": [
       {
@@ -1709,7 +1774,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 69,
@@ -1719,7 +1786,6 @@ window.QUESTION_BANK = [
     "numInSet": 12,
     "type": "判断题",
     "stem": "汽车舒适系统包括：汽车的车窗、座椅、后视镜、雨刷、门锁等系统。",
-    "pptRef": "PPT 4-2 P13-16",
     "explanation": "汽车舒适与便捷系统涵盖电动车窗、电动座椅、电动后视镜、雨刮洗涤、中控门锁与智能钥匙等子系统。",
     "options": [
       {
@@ -1731,7 +1797,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 70,
@@ -1741,7 +1809,6 @@ window.QUESTION_BANK = [
     "numInSet": 13,
     "type": "多选题",
     "stem": "汽车空调系统的作用包括：（ ）。",
-    "pptRef": "PPT 4-2 P18",
     "explanation": "汽车空调系统兼具四大核心作用：制冷（降温）、制热（取暖除霜）、通风换气、除湿与空气净化，调节车厢微气候环境。",
     "options": [
       {
@@ -1761,7 +1828,9 @@ window.QUESTION_BANK = [
         "text": "除湿和净化空气"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 71,
@@ -1771,7 +1840,6 @@ window.QUESTION_BANK = [
     "numInSet": 14,
     "type": "多选题",
     "stem": "汽车上常使用哪些类型的数据总线？",
-    "pptRef": "PPT 4-1 P8, P11-15",
     "explanation": "车载常用数据总线涵盖：CAN总线（控制主流）、LIN总线（低速车身从属）、MOST总线（光纤多媒体娱乐）、FlexRay总线（高实时容错线控底盘）及汽车以太网。",
     "options": [
       {
@@ -1791,7 +1859,9 @@ window.QUESTION_BANK = [
         "text": "FlexRay总线"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "4-1",
+    "lectureTitle": "4-1 分析汽车电子电气架构"
   },
   {
     "id": 72,
@@ -1801,7 +1871,6 @@ window.QUESTION_BANK = [
     "numInSet": 15,
     "type": "填空题",
     "stem": "汽车空调的几个主要部件中， 是散热部件， 是吸热部件。",
-    "pptRef": "PPT 4-2 P19",
     "explanation": "空调制冷循环中，车头迎风处的【冷凝器】将高温高压气态冷媒散热液化（散热部件）；车厢仪表台内的【蒸发器】（蒸发箱）使低温低压液态冷媒汽化吸收车内热量降温（吸热部件）。",
     "options": [],
     "blanks": [
@@ -1812,7 +1881,9 @@ window.QUESTION_BANK = [
         "蒸发器"
       ]
     ],
-    "answer": "冷凝器 / 蒸发器"
+    "answer": "冷凝器 / 蒸发器",
+    "lectureCode": "4-2",
+    "lectureTitle": "4-2 检测汽车低压电气系统"
   },
   {
     "id": 73,
@@ -1822,7 +1893,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "填空题",
     "stem": "（ ）通常安装在动力电池内，接受电池管理器的控制指令，接通动力电池高压正负极对外输出。",
-    "pptRef": "PPT 4-3 P12",
     "explanation": "【高压接触器】（含正极、负极、预充接触器）通常集成在动力电池包/高压配电盒内，受BMS控制接通或切断动力电池高压正负极对外输出。",
     "options": [],
     "blanks": [
@@ -1830,7 +1900,9 @@ window.QUESTION_BANK = [
         "高压接触器"
       ]
     ],
-    "answer": "高压接触器"
+    "answer": "高压接触器",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 74,
@@ -1840,7 +1912,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "填空题",
     "stem": "拔出（ ）直接将动力电池高压断路，防止在不知情的情况下误上高压电而造成安全事故。",
-    "pptRef": "PPT 4-3 P10",
     "explanation": "【高压维修开关】（MSD，常布置于动力电池组正极或电池包串接中部）在维修保养时手动拔出即可物理切断高压回路，防止误上高压电引发触电事故。",
     "options": [],
     "blanks": [
@@ -1848,7 +1919,9 @@ window.QUESTION_BANK = [
         "高压维修开关"
       ]
     ],
-    "answer": "高压维修开关"
+    "answer": "高压维修开关",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 75,
@@ -1858,7 +1931,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "填空题",
     "stem": "（ ）是将动力电池的高压电分配给电机控制器、驱动电机、电动空调压缩机、PTC加热器、DC/DC等高压用电设备。",
-    "pptRef": "PPT 4-3 P14",
     "explanation": "【高压配电系统】（或【高压配电盒】PDU）负责将动力电池高压电分配至MCU、电动空调压缩机、PTC加热器、DC/DC等各高压支路，并汇总交/直流充电电流。",
     "options": [],
     "blanks": [
@@ -1867,7 +1939,9 @@ window.QUESTION_BANK = [
         "高压配电盒"
       ]
     ],
-    "answer": "高压配电系统"
+    "answer": "高压配电系统",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 76,
@@ -1877,7 +1951,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "填空题",
     "stem": "（ ）的作用是在电动汽车上电、充电或在电机启动时保持电压稳定防止因驱动电机启动电流太大造成对动力电池冲击。",
-    "pptRef": "PPT 4-3 P22 / 3-2 P43",
     "explanation": "易错填空！【预充电容】（注意不是“超级电容”）在高压上电、充电或电机启动瞬间缓冲并保持母线电压稳定，配合预充接触器防止瞬间大电流冲击损坏接触器与动力电池。",
     "options": [],
     "blanks": [
@@ -1885,7 +1958,9 @@ window.QUESTION_BANK = [
         "预充电容"
       ]
     ],
-    "answer": "预充电容"
+    "answer": "预充电容",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 77,
@@ -1895,7 +1970,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "多选题",
     "stem": "下面属于高压电气系统的部件是（ ）。",
-    "pptRef": "PPT 4-3 P14, P20-24",
     "explanation": "空调高压PTC加热器、DC/DC转换器、电动空调压缩机均直接接入数百伏高压母线；音响系统属于12V低压电气系统设备。",
     "options": [
       {
@@ -1915,7 +1989,9 @@ window.QUESTION_BANK = [
         "text": "电动压缩机"
       }
     ],
-    "answer": "ACD"
+    "answer": "ACD",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 78,
@@ -1925,7 +2001,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "多选题",
     "stem": "关于高压互锁功能描述正确的是（ ）。",
-    "pptRef": "PPT 4-3 P13",
     "explanation": "核心细节：高压互锁（HVIL）是通过**低压信号**（绝非A选项说的“高压信号”！）串联监测所有高压连接器与护盖回路的电气连续性，上电前校验封闭完整性、运行中断开即触发断电保护、防止带电插拔拉弧。",
     "options": [
       {
@@ -1945,7 +2020,9 @@ window.QUESTION_BANK = [
         "text": "防止带电插拔高压连接器给高压端子造成拉弧损坏，甚至造成人身伤害"
       }
     ],
-    "answer": "BCD"
+    "answer": "BCD",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 79,
@@ -1955,7 +2032,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "判断题",
     "stem": "电池信息采集器（BIC）采集各电池模组信息，通过电池子网发送给电池管理器（BMS），如条件满足，电池管理器接通高压接触器，动力电池对外输出高压电。",
-    "pptRef": "PPT 4-3 P9",
     "explanation": "电池信息采集器（BIC/从控BMU）实时采集各模组单体电压与温度并经内部子网发给BMS主控；自检满足上电条件后，BMS按预充时序吸合高压接触器对外供电。",
     "options": [
       {
@@ -1967,7 +2043,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 80,
@@ -1977,7 +2055,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "判断题",
     "stem": "过电流及短路保护主要是为了保证电动汽车高压电气系统安全运行而采用的一种防护措施。",
-    "pptRef": "PPT 4-3 P11",
     "explanation": "高压回路配备高压熔断器与自动断开装置双重过电流及短路保护，在发生短路/过流时毫秒级熔断或跳开接触器保障安全。",
     "options": [
       {
@@ -1989,7 +2066,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 81,
@@ -1999,7 +2078,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "判断题",
     "stem": "利用车载充电机（OBC）充电需要经过双方确认连接，确认充电功率等工作过程。",
-    "pptRef": "PPT 4-3 P15",
     "explanation": "交流慢充经车载充电机（OBC）完成AC-DC变换，完整流程包含物理半连接、双方确认连接（CC/CP检测）、充电准备就绪、确认充电功率、正式充电及停止充电8个阶段。",
     "options": [
       {
@@ -2011,7 +2089,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 82,
@@ -2021,7 +2101,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "判断题",
     "stem": "直流充电口一般有充电连接确认、充电通讯、直流电源、电压辅助电源、车身地等端子。",
-    "pptRef": "PPT 4-3 P18",
     "explanation": "国标9孔直流快充口包含：直流电源正负极（DC+/DC-）、充电连接确认（CC1/CC2）、充电CAN通讯（S+/S-）、低压辅助电源（A+/A-）及车身保护地（PE）9个端子。",
     "options": [
       {
@@ -2033,7 +2112,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "4-3",
+    "lectureTitle": "4-3 检测汽车高压电气系统"
   },
   {
     "id": 83,
@@ -2043,7 +2124,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "CVT是指的汽车中的哪一项技术？",
-    "pptRef": "PPT 5-1 P22",
     "explanation": "PPT标红重点：CVT（Continuously Variable Transmission）是无级自动变速器；AT为液力自动变速器；DCT（大众称DSG）为双离合自动变速器；MT为手动变速器。",
     "options": [
       {
@@ -2063,7 +2143,9 @@ window.QUESTION_BANK = [
         "text": "手动变速器技术"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 84,
@@ -2073,7 +2155,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "关于传动轴的要求叙述错误的是？",
-    "pptRef": "PPT 5-1 P31-32",
     "explanation": "PPT标红重点：传动轴四大要求为①传递转速不变、②**能够伸缩**（通过伸缩花键适应悬架跳动引起的距离变化）、③允许不同轴、④允许轴线变动。D项“不能够伸缩”错误。",
     "options": [
       {
@@ -2093,7 +2174,9 @@ window.QUESTION_BANK = [
         "text": "不能够伸缩"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 85,
@@ -2103,7 +2186,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "关于驱动形式特点描述错误的是？",
-    "pptRef": "PPT 5-1 P43-48",
     "explanation": "FF前置前驱车内宽敞紧凑；FR前置后驱前后配重均衡、操纵稳定性好；MR中置后驱多用于超跑，公路操控极限高但离地间隙低且仅两驱；**4WD四轮驱动**才是驱动与越野性能最好的形式，故C错。",
     "options": [
       {
@@ -2123,7 +2205,9 @@ window.QUESTION_BANK = [
         "text": "4WD-四轮驱动驱动性能好"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 86,
@@ -2133,7 +2217,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "多选题",
     "stem": "自动变速器的优点有哪些？",
-    "pptRef": "PPT 5-1 P18",
     "explanation": "自动变速器优点：操作简便省力、提高行车安全性与乘坐舒适性、液力/电控柔和换挡延长传动系机件寿命、使发动机更常处于理想工况从而改善动力性并减少排气污染。",
     "options": [
       {
@@ -2153,7 +2236,9 @@ window.QUESTION_BANK = [
         "text": "减少了尾气污染的排放"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 87,
@@ -2163,7 +2248,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "多选题",
     "stem": "传动系统作用？",
-    "pptRef": "PPT 5-1 P5",
     "explanation": "传动系统四大核心功用：减速增扭（匹配高转速低转矩发动机与车轮需求）、实现倒车、必要时中断动力传动、转向时实现左右驱动轮差速作用。",
     "options": [
       {
@@ -2183,7 +2267,9 @@ window.QUESTION_BANK = [
         "text": "差速作用"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 88,
@@ -2193,7 +2279,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "多选题",
     "stem": "离合器的作用有？",
-    "pptRef": "PPT 5-1 P8",
     "explanation": "离合器三大作用：柔和接合使汽车平稳起步（A）、换挡时暂时切断发动机与变速器动力连接（C）、限制最大传递转矩防止传动系过载并**衰减（而非增加！）**扭振冲击（B说“增加扭震冲击”错误）。",
     "options": [
       {
@@ -2213,7 +2298,9 @@ window.QUESTION_BANK = [
         "text": "防止传动系统过载"
       }
     ],
-    "answer": "ACD"
+    "answer": "ACD",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 89,
@@ -2223,7 +2310,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "多选题",
     "stem": "关于差速器的作用是？",
-    "pptRef": "PPT 5-1 P42",
     "explanation": "PPT原文四条完整作用：差速器用来①在两输出半轴间分配转矩；②转弯或路面不平时保证两输出轴以不同角速度转动；③保证各驱动轮在各种运动条件下的动力传递；④避免轮胎与地面拖滑打滑和异常磨损。",
     "options": [
       {
@@ -2243,7 +2329,9 @@ window.QUESTION_BANK = [
         "text": "避免轮胎与地面打滑"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 90,
@@ -2253,7 +2341,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "判断题",
     "stem": "离合器可以控制车速，所以可以利用离合器的接合程度控制汽车行驶。",
-    "pptRef": "PPT 5-1 P8",
     "explanation": "严禁长期用离合器半联动控制车速行驶！半联动仅用于起步极短过程，行驶中持续半联动会导致摩擦片剧烈发热烧蚀损坏；车速应通过节气门（油门）、变速器挡位和制动器控制。",
     "options": [
       {
@@ -2265,7 +2352,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 91,
@@ -2275,7 +2364,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "判断题",
     "stem": "对汽车半轴的要求包括：传递转速不变；能够伸缩；允许大角度轴线变化。",
-    "pptRef": "PPT 5-1 P33-34",
     "explanation": "PPT标红原文：驱动半轴连接差速器与独立悬架跳动/转向驱动轮，三大要求正是：①传递转速不变（采用差速器侧三销式+车轮侧球笼式**两个等速万向节**）、②能够轴向伸缩、③允许大角度轴线变化。",
     "options": [
       {
@@ -2287,7 +2375,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 92,
@@ -2297,7 +2387,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "判断题",
     "stem": "主减速器作用是：进一步降低转速；增大扭矩；改变动力的传递方向。",
-    "pptRef": "PPT 5-1 P37",
     "explanation": "主减速器的三大作用：进一步降低转速、相应增大输出扭矩、在纵置发动机（如FR）车型上通过准双曲面锥齿轮将动力传递方向改变90°。",
     "options": [
       {
@@ -2309,7 +2398,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "5-1",
+    "lectureTitle": "5-1 分析传统汽车的动力传动"
   },
   {
     "id": 93,
@@ -2319,7 +2410,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "判断题",
     "stem": "混合动力汽车动力源至少有2个，至少有一种动力源是电能。",
-    "pptRef": "PPT 5-2 P8",
     "explanation": "混合动力汽车（HEV/PHEV）定义核心：车载动力源≥2个，且其中至少有一种动力源为电能（电机驱动系统）。",
     "options": [
       {
@@ -2331,7 +2421,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "5-2",
+    "lectureTitle": "5-2 分析新能源汽车的动力传动"
   },
   {
     "id": 94,
@@ -2341,7 +2433,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "判断题",
     "stem": "微混相比其它混合动力形式节油效果不突出。",
-    "pptRef": "PPT 5-2 P14",
     "explanation": "微混系统（如12V/48V自动起停BSG系统）电机功率很小，仅负责快速起停与微弱能量回收，无法单独纯电驱动车轮，因此相比中混、重混和插混，节油效果并不突出。",
     "options": [
       {
@@ -2353,7 +2444,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "5-2",
+    "lectureTitle": "5-2 分析新能源汽车的动力传动"
   },
   {
     "id": 95,
@@ -2363,7 +2456,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "判断题",
     "stem": "牵引力耦合式混合动力汽车电动机可直接驱动车轮，转弯的性能更高，车辆可以实现四驱。",
-    "pptRef": "PPT 5-2 P9",
     "explanation": "牵引力耦合式混动利用发动机驱动前桥（或后桥）、电动机独立驱动另一车桥，通过地面牵引力合成动力，无需复杂机械耦合箱即可实现电动四驱（e-AWD）并提升弯道操控性能。",
     "options": [
       {
@@ -2375,7 +2467,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "5-2",
+    "lectureTitle": "5-2 分析新能源汽车的动力传动"
   },
   {
     "id": 96,
@@ -2385,8 +2479,7 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "多选题",
     "stem": "混合动力汽车动力耦合方式有（ ）。",
-    "pptRef": "PPT 5-2 P9",
-    "explanation": "PPT 5-2 P9明确列出混合动力四大动力耦合方式：①扭矩耦合式、②转速耦合式（如行星齿轮机构）、③牵引力耦合式（前后桥异轴驱动）、④混合耦合式（兼具扭矩与转速耦合多模式）。切勿漏选C！",
+    "explanation": "本讲课件明确列出混合动力四大动力耦合方式：①扭矩耦合式、②转速耦合式（如行星齿轮机构）、③牵引力耦合式（前后桥异轴驱动）、④混合耦合式（兼具扭矩与转速耦合多模式）。切勿漏选C！",
     "options": [
       {
         "key": "A",
@@ -2405,7 +2498,9 @@ window.QUESTION_BANK = [
         "text": "混合耦合式"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "5-2",
+    "lectureTitle": "5-2 分析新能源汽车的动力传动"
   },
   {
     "id": 97,
@@ -2415,7 +2510,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "多选题",
     "stem": "燃料电池电动汽车动力传动类型有（ ）。",
-    "pptRef": "PPT 5-2 P8",
     "explanation": "燃料电池本身动态响应较慢且不能回收制动能量，按辅助储能配置可分为：纯燃料电池驱动、燃料电池+辅助蓄电池、燃料电池+超级电容、燃料电池+辅助蓄电池+超级电容四种传动构型。",
     "options": [
       {
@@ -2435,7 +2529,9 @@ window.QUESTION_BANK = [
         "text": "燃料电池与辅助蓄电池和超级电容联合驱动传动系统"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "5-2",
+    "lectureTitle": "5-2 分析新能源汽车的动力传动"
   },
   {
     "id": 98,
@@ -2445,7 +2541,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "下列关于车身的说法，正确的是（ ）?",
-    "pptRef": "PPT 6-1 P8",
     "explanation": "A项描述的是非承载式车身的优点；**非承载式车身**因带有独立刚性大梁车架，缺点正是**质量大、地板承载面高、制造成本高**（B正确）。",
     "options": [
       {
@@ -2465,7 +2560,9 @@ window.QUESTION_BANK = [
         "text": "车身本体不安装天窗"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 99,
@@ -2475,7 +2572,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "下列关于车身的说法，错误的是（ ）?",
-    "pptRef": "PPT 6-1 P17-18",
     "explanation": "钢材密度远大于铝合金、镁合金和碳纤维复合材料（CFK）。为了车身轻量化降低重量，现代汽车是部分或全部采用**铝合金、镁合金、碳纤维复合材料或高强薄板**替代普通厚钢材，故D说法错误。",
     "options": [
       {
@@ -2495,7 +2591,9 @@ window.QUESTION_BANK = [
         "text": "为了降低车身重量，车身部分或全部使用了钢材料"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 100,
@@ -2505,7 +2603,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "判断题",
     "stem": "所有的乘用车都采用承载式车身,为的是减轻车身重量、增大车内空间。",
-    "pptRef": "PPT 6-1 P8",
     "explanation": "轿车、城市SUV等多数乘用车采用承载式车身，但硬派越野车（同样属于乘用车范畴）普遍采用带独立车架的非承载式车身以保证抗扭刚度，故“所有乘用车”说法错误。",
     "options": [
       {
@@ -2517,7 +2614,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 101,
@@ -2527,7 +2626,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "车门的开启方式有旋转式（逆开式、顺开式）、侧刀式、水平滑移式（推拉式）、欧翼式等。",
-    "pptRef": "PPT 6-1 P15",
     "explanation": "按车门开启运动方式分类，汽车车门包括旋转式（顺开式、逆开式）、剪刀/侧刀式、水平滑移式（MPV推拉门）、鸥翼式等结构。",
     "options": [
       {
@@ -2539,7 +2637,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 102,
@@ -2549,7 +2649,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "判断题",
     "stem": "整体式车门是指车门内外板和车门框都是由整块钢板冲压成型，然后进行包边。",
-    "pptRef": "PPT 6-1 P14",
     "explanation": "整体式车门的内外板与窗框分别由整块钢板整体冲压成型后包边焊接（刚度好但模具复杂、耗材多）；与之相对的分体式车门则是将门框与门板分开制造再焊接。",
     "options": [
       {
@@ -2561,7 +2660,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 103,
@@ -2571,7 +2672,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "判断题",
     "stem": "车架类型有梯形车架、X形车架（脊梁式车架）、框式车架。",
-    "pptRef": "PPT 6-1 P8",
     "explanation": "非承载式车身的独立车架按结构形式主要分为：边梁式（梯形车架，货车/越野车最常用）、中梁式（X形/脊梁式车架）和综合式（框式车架）。",
     "options": [
       {
@@ -2583,7 +2683,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 104,
@@ -2593,7 +2695,6 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "判断题",
     "stem": "轿车中间车身设有车门、侧体门框、门槛及沿周采用高强度钢制成的抗弯曲能力较高的箱型断面。",
-    "pptRef": "PPT 6-1 P12",
     "explanation": "PPT原文：轿车中间车身（乘员舱B段）设有车门、侧体门框、A/B/C立柱及门槛，沿周采用高强度/超高强度钢制成抗弯曲能力极强的封闭箱型断面以保护乘员生存空间。",
     "options": [
       {
@@ -2605,7 +2706,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 105,
@@ -2615,7 +2718,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "判断题",
     "stem": "轿车前车身结构部位包括前保险杠、前翼子板、发动机罩、前围板、前纵梁等。",
-    "pptRef": "PPT 6-1 P11",
     "explanation": "轿车前车身（A段溃缩吸能区）核心构件包括：前保险杠、前翼子板、发动机罩、前围板（隔开发动机舱与乘员舱）、前纵梁（主要承载与溃缩强度件）等。",
     "options": [
       {
@@ -2627,7 +2729,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 106,
@@ -2637,7 +2741,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "多选题",
     "stem": "关于车门作用及要求有（ ）。",
-    "pptRef": "PPT 6-1 P14",
     "explanation": "车门设计四大基本要求：足够的最大开度方便上下车；门锁安全可靠行车绝不自行打开；开闭轻便、玻璃升降顺畅且密封隔音防雨良好；足够刚度不易下沉变形且行车无异响。",
     "options": [
       {
@@ -2657,7 +2760,9 @@ window.QUESTION_BANK = [
         "text": "具有足够的刚度，不易变形下沉，行车时不震响。"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 107,
@@ -2667,7 +2772,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "多选题",
     "stem": "按车身外形分类，轿车车身有哪些类型？（ ）",
-    "pptRef": "PPT 6-1 P7",
     "explanation": "按背部轮廓外形特征，轿车车身可分为阶梯背式（三厢折背）、斜背式（掀背/快背）、短背式和直背/平背式（两厢/旅行车）。",
     "options": [
       {
@@ -2687,7 +2791,9 @@ window.QUESTION_BANK = [
         "text": "平背式"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "6-1",
+    "lectureTitle": "6-1 分析车身结构与安全设计"
   },
   {
     "id": 108,
@@ -2697,7 +2803,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "单选题",
     "stem": "关于轮辋的描述，错误的是（ ）。",
-    "pptRef": "PPT 6-2 P9",
     "explanation": "轮辋适用车型对应关系：深槽式轮辋→轿车及轻型越野车（一件式）；平底式轮辋→中型货车；**对开式轮辋→越野车、重型货车和大型客车**（非轻型货车，故C错误）。",
     "options": [
       {
@@ -2717,7 +2822,9 @@ window.QUESTION_BANK = [
         "text": "铝合金轮辋非常适用于轿车"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 109,
@@ -2727,7 +2834,6 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "单选题",
     "stem": "某轮胎信息：Michelin 235/55R19 101W LATITUDE SPORT 3，表示轮胎速度级别的是（ ）。",
-    "pptRef": "PPT 6-2 P16-19",
     "explanation": "轮胎规格 `235/55 R19 101W` 中：235为断面宽(mm)，55为扁平比(%)，R为子午线结构，19为轮辋直径(in)，101为负荷指数，**W为速度级别代号**（对应最高车速270km/h）。",
     "options": [
       {
@@ -2747,7 +2853,9 @@ window.QUESTION_BANK = [
         "text": "SPORT"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 110,
@@ -2757,7 +2865,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "单选题",
     "stem": "乘用车使用最普遍的轮胎类型是。（ ）",
-    "pptRef": "PPT 6-2 P11-12",
     "explanation": "PPT标红重点：乘用车最普遍使用的是【子午线轮胎】（代号R，帘线与胎面中心线呈90°子午线方向排列，滚动阻力小、耐磨、抓地与减振性能优越）。",
     "options": [
       {
@@ -2777,7 +2884,9 @@ window.QUESTION_BANK = [
         "text": "经纬线轮胎"
       }
     ],
-    "answer": "C"
+    "answer": "C",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 111,
@@ -2787,7 +2896,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "单选题",
     "stem": "悬架系统按导向机构分类,可分为()和非独立悬架。",
-    "pptRef": "PPT 6-2 P35",
     "explanation": "悬架按导向机构结构不同，分为【独立悬架】（左右车轮单独通过悬架连车身，互不干涉）和非独立悬架（左右车轮装在一根整体车桥上）。按控制方式才分被动/半主动/主动电控悬架。",
     "options": [
       {
@@ -2807,7 +2915,9 @@ window.QUESTION_BANK = [
         "text": "半主动悬架"
       }
     ],
-    "answer": "B"
+    "answer": "B",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 112,
@@ -2817,8 +2927,7 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "多选题",
     "stem": "车轮和轮胎的作用主要包括（ ）。",
-    "pptRef": "PPT 6-2 P6",
-    "explanation": "PPT 6-2 P6明确归纳车轮和轮胎三大核心作用：①支撑（支承整车质量）、②减振（缓和路面冲击）、③附着（与路面产生驱动力、制动力和侧向附着力）。不含“降噪”。",
+    "explanation": "本讲课件明确归纳车轮和轮胎三大核心作用：①支撑（支承整车质量）、②减振（缓和路面冲击）、③附着（与路面产生驱动力、制动力和侧向附着力）。不含“降噪”。",
     "options": [
       {
         "key": "A",
@@ -2837,7 +2946,9 @@ window.QUESTION_BANK = [
         "text": "降噪"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 113,
@@ -2847,7 +2958,6 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "多选题",
     "stem": "汽车车轮总成包括（ ）。",
-    "pptRef": "PPT 6-2 P7",
     "explanation": "汽车车轮总成由三大部件组成：安装轮胎的【轮辋】（Rim，俗称轮圈，故不重复选“轮圈”）、连接支撑的【轮辐】（Spoke）、安装在车轴/半轴轴承上的【轮毂】（Hub）。",
     "options": [
       {
@@ -2867,7 +2977,9 @@ window.QUESTION_BANK = [
         "text": "轮毂"
       }
     ],
-    "answer": "ABD"
+    "answer": "ABD",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 114,
@@ -2877,8 +2989,7 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "多选题",
     "stem": "主动悬架阻尼和刚度都可调，可实现( )。",
-    "pptRef": "PPT 6-2 P55",
-    "explanation": "PPT 6-2 P55原文：主动悬架的刚度和阻尼均可电控调节，能够实现①车速与路面感应控制、②车身姿态控制（防侧倾/点头）、③车身高度控制。防抱死控制属于制动ABS功能。",
+    "explanation": "本讲课件原文：主动悬架的刚度和阻尼均可电控调节，能够实现①车速与路面感应控制、②车身姿态控制（防侧倾/点头）、③车身高度控制。防抱死控制属于制动ABS功能。",
     "options": [
       {
         "key": "A",
@@ -2897,7 +3008,9 @@ window.QUESTION_BANK = [
         "text": "防抱死控制"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 115,
@@ -2907,7 +3020,6 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "多选题",
     "stem": "关于悬架的功用和组成，描述正确的是（ ）。",
-    "pptRef": "PPT 6-2 P36",
     "explanation": "悬架三大组成及分工：弹性元件→缓冲；减振器→衰减振动（减振）；导向机构→导向并决定车轮运动轨迹；三者共同作用→传递车轮与车架间的一切力和力矩（传力）。",
     "options": [
       {
@@ -2927,7 +3039,9 @@ window.QUESTION_BANK = [
         "text": "三者同时起作用 — 传力"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 116,
@@ -2937,7 +3051,6 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "多选题",
     "stem": "导向元件的结构形式决定了悬架的类型，乘用车常见的悬架类型有（ ）。",
-    "pptRef": "PPT 6-2 P42",
     "explanation": "乘用车常见悬架类型涵盖：麦弗逊式独立悬架（最常用前悬）、双叉臂/双横臂式独立悬架（运动/中大型车）、多连杆式独立悬架（四连杆/五连杆，中高级车前后悬）以及扭转梁式半独立后悬架。",
     "options": [
       {
@@ -2957,7 +3070,9 @@ window.QUESTION_BANK = [
         "text": "扭转梁式半独立悬架"
       }
     ],
-    "answer": "ABCD"
+    "answer": "ABCD",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 117,
@@ -2967,7 +3082,6 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "多选题",
     "stem": "车轮定位参数主要有（ ）。",
-    "pptRef": "PPT 6-2 P56-60",
     "explanation": "车轮定位四大几何参数为：主销后倾角、主销内倾角（SAI）、车轮外倾角、车轮前束（总前束）。刚度与阻尼属于悬架弹性元件与减振器的力学参数。",
     "options": [
       {
@@ -2987,7 +3101,9 @@ window.QUESTION_BANK = [
         "text": "刚度与阻尼"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 118,
@@ -2997,7 +3113,6 @@ window.QUESTION_BANK = [
     "numInSet": 11,
     "type": "判断题",
     "stem": "普通轿车的前桥最有可能是整体式转向驱动桥。",
-    "pptRef": "PPT 6-2 P27-33",
     "explanation": "普通前置前驱（FF）轿车前桥既是转向桥又是驱动桥，且普遍采用麦弗逊等独立悬架，因此是**断开式转向驱动桥**，绝非硬派越野车才用的“整体式转向驱动桥”。",
     "options": [
       {
@@ -3009,7 +3124,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 119,
@@ -3019,7 +3136,6 @@ window.QUESTION_BANK = [
     "numInSet": 12,
     "type": "判断题",
     "stem": "安装新轮胎时，轮胎的轮辋名义直径与车轮的轮辋直径必须相同。",
-    "pptRef": "PPT 6-2 P16-17",
     "explanation": "更换安装轮胎时，轮胎内径（即轮辋名义直径，如R19表示19英寸）必须与金属车轮轮辋的直径严格一致才能气密装配。",
     "options": [
       {
@@ -3031,7 +3147,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 120,
@@ -3041,7 +3159,6 @@ window.QUESTION_BANK = [
     "numInSet": 13,
     "type": "判断题",
     "stem": "轿车普遍采用螺旋弹簧，部分高级轿车和大客车采用空气弹簧。",
-    "pptRef": "PPT 6-2 P37",
     "explanation": "悬架弹性元件应用规律：轿车普遍采用螺旋弹簧；部分高级豪华轿车和大型客车采用刚度可调、平顺性极佳的空气弹簧；货车多用钢板弹簧。",
     "options": [
       {
@@ -3053,7 +3170,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 121,
@@ -3063,8 +3182,7 @@ window.QUESTION_BANK = [
     "numInSet": 14,
     "type": "判断题",
     "stem": "麦弗逊式悬架是最常用的前悬架，简单实用，占用空间较小，综合性能一般，低端车普遍采用，部分中端车也会采用。",
-    "pptRef": "PPT 6-2 P43",
-    "explanation": "PPT 6-2 P43原文：麦弗逊式独立悬架结构简单紧凑、占用发动机舱横向空间小，便于FF横置发动机布置，是最常用的乘用车前悬架（减振支柱兼作主销承受侧向力矩，极限操控性能一般）。",
+    "explanation": "本讲课件原文：麦弗逊式独立悬架结构简单紧凑、占用发动机舱横向空间小，便于FF横置发动机布置，是最常用的乘用车前悬架（减振支柱兼作主销承受侧向力矩，极限操控性能一般）。",
     "options": [
       {
         "key": "A",
@@ -3075,7 +3193,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 122,
@@ -3085,7 +3205,6 @@ window.QUESTION_BANK = [
     "numInSet": 15,
     "type": "判断题",
     "stem": "当两侧悬架变形不等，车身相对路面发生侧向倾斜时，弹性的稳定杆产生扭杆内力矩就阻碍了悬架弹簧的变形，从而减小了车身的侧倾和侧向角振动。",
-    "pptRef": "PPT 6-2 P54",
     "explanation": "直路同向跳动时横向稳定杆随悬架一起转动不起作用；转弯或单侧颠簸导致左右悬架变形不等、车身侧倾时，稳定杆扭转产生反向内力矩阻碍弹簧变形，有效抑制车身侧倾。",
     "options": [
       {
@@ -3097,7 +3216,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "6-2",
+    "lectureTitle": "6-2 评价行驶系统的结构类型"
   },
   {
     "id": 123,
@@ -3107,7 +3228,6 @@ window.QUESTION_BANK = [
     "numInSet": 1,
     "type": "多选题",
     "stem": "鼓式制动器的缺点有（）。",
-    "pptRef": "PPT 7-2 P18",
     "explanation": "鼓式制动器优点是利用领蹄增势使制动效能强、且易于附设驻车制动（故A是优点）；其三大缺点是：对摩擦系数敏感导致**制动效能不稳定（B）**、封闭鼓腔**排水困难易水衰退（C）**、**散热困难易热衰退（D）**。",
     "options": [
       {
@@ -3127,7 +3247,9 @@ window.QUESTION_BANK = [
         "text": "散热困难，热衰退"
       }
     ],
-    "answer": "BCD"
+    "answer": "BCD",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 124,
@@ -3137,8 +3259,7 @@ window.QUESTION_BANK = [
     "numInSet": 2,
     "type": "多选题",
     "stem": "下面关于制动系统基本功能描述正确的是（ ）。",
-    "pptRef": "PPT 7-2 P5",
-    "explanation": "PPT 7-2 P5原文：制动系统三大基本功能为①使行驶中的汽车减速乃至停车；②使下长坡的汽车车速稳定；③使停驶的汽车在原地（含坡道）可靠驻停。“保持方向稳定性”是制动性评价指标而非基本功能。",
+    "explanation": "本讲课件原文：制动系统三大基本功能为①使行驶中的汽车减速乃至停车；②使下长坡的汽车车速稳定；③使停驶的汽车在原地（含坡道）可靠驻停。“保持方向稳定性”是制动性评价指标而非基本功能。",
     "options": [
       {
         "key": "A",
@@ -3157,7 +3278,9 @@ window.QUESTION_BANK = [
         "text": "保持方向稳定性"
       }
     ],
-    "answer": "ABC"
+    "answer": "ABC",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 125,
@@ -3167,7 +3290,6 @@ window.QUESTION_BANK = [
     "numInSet": 3,
     "type": "多选题",
     "stem": "关于附着系数与附着率描述正确的是（ ）。",
-    "pptRef": "PPT 7-2 P32",
     "explanation": "PPT标红重点：附着系数取决于路面性质（A对），并随滑移率变化（B对）；各种路面上**滑移率在20%左右时纵向附着系数最大、制动效果最好（D对）**。当滑移率为100%（车轮完全抱死拖滑）时，横向附着系数趋近于0，车辆极易侧滑甩尾失去方向稳定性，故C错误！",
     "options": [
       {
@@ -3187,7 +3309,9 @@ window.QUESTION_BANK = [
         "text": "各种路面上滑移率为20%左右时，纵向附着系数最大，制动效果最好"
       }
     ],
-    "answer": "ABD"
+    "answer": "ABD",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 126,
@@ -3197,7 +3321,6 @@ window.QUESTION_BANK = [
     "numInSet": 4,
     "type": "判断题",
     "stem": "利用与车身(或车架)相连的非旋转元件和与车轮相连的旋转元件之间的相互摩擦来阻止车轮的转动或转动的趋势的部件是制动总泵。",
-    "pptRef": "PPT 7-2 P8",
     "explanation": "偷换概念题！利用非旋转元件（制动蹄/制动块）与旋转元件（制动鼓/制动盘）相互摩擦阻止车轮转动或转动趋势的部件是**车轮制动器**，而“制动总泵（主缸）”的作用是将踏板机械力转化为液压油压力，故错！",
     "options": [
       {
@@ -3209,7 +3332,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 127,
@@ -3219,7 +3344,6 @@ window.QUESTION_BANK = [
     "numInSet": 5,
     "type": "判断题",
     "stem": "真空助力器利用助力器内的真空和大气压力之差使踩制动踏板省力，保证安全迅速制动。",
-    "pptRef": "PPT 7-2 P11",
     "explanation": "真空助力器利用真空腔（燃油车取自进气歧管真空度，电动车由电动真空泵抽真空）与大气压力的压力差放大驾驶员踏板推力，减轻踩踏板力并保障迅速制动。",
     "options": [
       {
@@ -3231,7 +3355,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 128,
@@ -3241,8 +3367,7 @@ window.QUESTION_BANK = [
     "numInSet": 6,
     "type": "判断题",
     "stem": "电子驻车制动系统简称EPB，它将行车过程中的临时性制动和停车后的长时间制动功能整合在一起，并且由电子控制方式实现停车制动的技术。",
-    "pptRef": "PPT 7-2 P22",
-    "explanation": "PPT 7-2 P22原文：电子驻车制动系统（EPB，俗称电子手刹）将行车过程中的临时性制动（如AutoHold/紧急动态制动）与停车后的长时间驻车制动整合在一起，由电控电机卡钳实现驻车。",
+    "explanation": "本讲课件原文：电子驻车制动系统（EPB，俗称电子手刹）将行车过程中的临时性制动（如AutoHold/紧急动态制动）与停车后的长时间驻车制动整合在一起，由电控电机卡钳实现驻车。",
     "options": [
       {
         "key": "A",
@@ -3253,7 +3378,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 129,
@@ -3263,8 +3390,7 @@ window.QUESTION_BANK = [
     "numInSet": 7,
     "type": "判断题",
     "stem": "如果没有ABS，紧急制动时会出现：车轮和轮胎抱死不能转动，不仅失去转向控制能力，大部分情况下制动距离会变长，车辆容易跑偏或甩尾。",
-    "pptRef": "PPT 7-2 P27",
-    "explanation": "PPT 7-2 P27原文：无ABS车辆紧急制动车轮抱死（滑移率100%）时，前轮抱死将丧失转向控制能力，后轮抱死极易侧滑甩尾，且绝大多数硬路面上抱死滑动附着系数低于峰值附着系数，导致制动距离变长。",
+    "explanation": "本讲课件原文：无ABS车辆紧急制动车轮抱死（滑移率100%）时，前轮抱死将丧失转向控制能力，后轮抱死极易侧滑甩尾，且绝大多数硬路面上抱死滑动附着系数低于峰值附着系数，导致制动距离变长。",
     "options": [
       {
         "key": "A",
@@ -3275,7 +3401,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 130,
@@ -3285,8 +3413,7 @@ window.QUESTION_BANK = [
     "numInSet": 8,
     "type": "判断题",
     "stem": "目前国内外主要研究的线控制动系统是电子液压制动（EHB）系统、电子机械制动（EMB）系统以及混合线控制动（HBBW）系统。",
-    "pptRef": "PPT 7-2 P38",
-    "explanation": "PPT 7-2 P38原文：目前国内外主要研发的线控制动系统分为电子液压制动（EHB）、电子机械制动（EMB）和混合线控制动（HBBW）三大类。",
+    "explanation": "本讲课件原文：目前国内外主要研发的线控制动系统分为电子液压制动（EHB）、电子机械制动（EMB）和混合线控制动（HBBW）三大类。",
     "options": [
       {
         "key": "A",
@@ -3297,7 +3424,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 131,
@@ -3307,8 +3436,7 @@ window.QUESTION_BANK = [
     "numInSet": 9,
     "type": "判断题",
     "stem": "受技术条件限制，还未在智能网联汽车上批量应用，但EHB的制动响应高、布局空间灵活，及安全性、舒适性、稳定性好等优点将是无人驾驶线控制动的趋势。",
-    "pptRef": "PPT 7-2 P42",
-    "explanation": "高频对比陷阱！PPT 7-2 P42明确对比：**EHB（如博世iBooster）技术已经成熟并大批量装车占主流**；受高温冗余等技术条件限制尚未批量应用、代表未来全干式无人驾驶线控制动趋势的是 **EMB（电子机械制动）**！题干把EMB偷换成了EHB，故错！",
+    "explanation": "高频对比陷阱！本讲课件明确对比：**EHB（如博世iBooster）技术已经成熟并大批量装车占主流**；受高温冗余等技术条件限制尚未批量应用、代表未来全干式无人驾驶线控制动趋势的是 **EMB（电子机械制动）**！题干把EMB偷换成了EHB，故错！",
     "options": [
       {
         "key": "A",
@@ -3319,7 +3447,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "错"
+    "answer": "错",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 132,
@@ -3329,8 +3459,7 @@ window.QUESTION_BANK = [
     "numInSet": 10,
     "type": "判断题",
     "stem": "电子液压制动（EHB）系统技术成熟，市场前景广阔，目前已占研发和应用的主流。",
-    "pptRef": "PPT 7-2 P42",
-    "explanation": "PPT 7-2 P42原文：电子液压制动（EHB）系统保留了成熟可靠的液压备份回路，踏板解耦易于能量回收和主动建压，技术成熟，目前已占研发和量产应用主流。",
+    "explanation": "本讲课件原文：电子液压制动（EHB）系统保留了成熟可靠的液压备份回路，踏板解耦易于能量回收和主动建压，技术成熟，目前已占研发和量产应用主流。",
     "options": [
       {
         "key": "A",
@@ -3341,7 +3470,9 @@ window.QUESTION_BANK = [
         "text": "错"
       }
     ],
-    "answer": "对"
+    "answer": "对",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 133,
@@ -3351,7 +3482,6 @@ window.QUESTION_BANK = [
     "numInSet": 11,
     "type": "单选题",
     "stem": "下面关于盘式制动器优点描述错误的是（ ）。",
-    "pptRef": "PPT 7-2 P18",
     "explanation": "盘式制动器制动盘外露散热好、浸水后水膜易甩干水衰退小、易自动调间隙维修简便，但盘式制动器**一般无摩擦助势作用**（正因为无助势作用，其制动效能才稳定，但需要更大促动液压力），故D“有助势作用”错误！",
     "options": [
       {
@@ -3371,7 +3501,9 @@ window.QUESTION_BANK = [
         "text": "有助势作用，即效能较稳定"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   },
   {
     "id": 134,
@@ -3381,7 +3513,6 @@ window.QUESTION_BANK = [
     "numInSet": 12,
     "type": "单选题",
     "stem": "关于电子稳定程序（ESP）的叙述错误的是（ ）。",
-    "pptRef": "PPT 7-2 P34-37",
     "explanation": "ESP通过单轮独立制动干预和限制发动机输出扭矩来纠正转向不足或转向过度；但在深沙、深雪、泥泞越野脱困路况下，车轮需要一定滑转才能刨出牵引力，若开启ESP限制发动机扭矩反而会导致车辆陷车无法脱困（此时通常需关闭ESP/TCS），故D错误。",
     "options": [
       {
@@ -3401,6 +3532,8 @@ window.QUESTION_BANK = [
         "text": "一般越野路况此功能也适用"
       }
     ],
-    "answer": "D"
+    "answer": "D",
+    "lectureCode": "7-2",
+    "lectureTitle": "7-2 分析制动系统的构造与参数"
   }
 ];

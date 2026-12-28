@@ -1,174 +1,194 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>汽车构造与原理</title>
-  <meta name="description" content="《汽车构造与原理》17讲课件图解串联、交互原理动画与134道真题练习">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#07090E" />
+  <title>汽车构造与原理 · 数字工程图解与真题实训</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B111B' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpath d='M6 19h20M9 19l3-6h8l3 6' fill='none' stroke='%2338BDF8' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10.5' cy='20.5' r='2.5' fill='%23FF3B30'/%3E%3Ccircle cx='21.5' cy='20.5' r='2.5' fill='%23FF3B30'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <a href="#app-main" class="skip-link">跳至主内容</a>
-
+  <!-- Sticky Digital Engineering Showroom Command Bar -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand-title">汽车构造与原理</div>
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 17.5h20M6.5 17.5l3-6.5h9l3 6.5" />
+            <circle cx="8.5" cy="18.5" r="2.3" fill="#FF3B30" stroke="none" />
+            <circle cx="19.5" cy="18.5" r="2.3" fill="#FF3B30" stroke="none" />
+            <path d="M11 8h6" stroke="#38BDF8" />
+          </svg>
+        </span>
+        <div class="brand-copy">
+          <span class="brand-title">汽车构造与原理</span>
+          <span class="brand-meta">17讲全动画串讲 · 134道真题</span>
+        </div>
+      </div>
 
-      <nav class="nav-segment" role="tablist" aria-label="主模块切换">
-        <button type="button" role="tab" id="tab-study" class="seg-btn" aria-selected="true" aria-controls="view-study">
-          知识图解与串联
+      <!-- Strictly Two Core Parts Switcher -->
+      <nav class="main-switch" aria-label="两大核心模块切换">
+        <button type="button" id="tab-knowledge" class="switch-btn active" data-view="knowledge">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="3" width="6" height="6" rx="1.5" />
+            <rect x="11.5" y="3" width="6" height="6" rx="1.5" />
+            <rect x="7" y="11.5" width="6" height="5.5" rx="1.5" />
+            <path d="M5.5 9v2.5h9V9" />
+          </svg>
+          <span>知识图解与串联</span>
+          <span class="switch-badge">17讲</span>
         </button>
-        <button type="button" role="tab" id="tab-quiz" class="seg-btn" aria-selected="false" aria-controls="view-quiz">
-          真题练习
+        <button type="button" id="tab-quiz" class="switch-btn" data-view="quiz">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6.5 10.2l2.3 2.3 4.8-5" />
+            <rect x="2.5" y="2.5" width="15" height="15" rx="3.5" />
+          </svg>
+          <span>真题练习</span>
+          <span class="switch-badge">134题</span>
         </button>
       </nav>
 
-      <div class="topbar-right">
-        <button type="button" id="search-open-btn" class="ghost-icon-btn" aria-label="全局搜索考点与题目" title="搜索 (Ctrl+K)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+      <!-- Right Showroom Search / Live Combo Telemetry -->
+      <div class="topbar-tools">
+        <div id="knowledge-search-box" class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="9" r="5.8" />
+            <path d="M13.5 13.5L17 17" />
           </svg>
-        </button>
-        <button type="button" id="theme-btn" class="ghost-icon-btn" aria-label="切换深浅色主题" title="切换深浅色主题">
-          <svg id="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-          </svg>
-          <svg id="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
-            <circle cx="12" cy="12" r="4"/>
-            <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-          </svg>
-        </button>
+          <input
+            type="search"
+            id="global-search"
+            placeholder="搜考点 / 标红词 / 公式 (按 /)"
+            autocomplete="off"
+            aria-label="搜索课程知识点与公式"
+          />
+          <div id="search-dropdown" class="search-dropdown" hidden></div>
+        </div>
+
+        <div id="quiz-hud-pill" class="quiz-hud-pill" hidden>
+          <span id="hud-combo" class="hud-combo">连对 ×0</span>
+          <span id="hud-score" class="hud-score">已练 0 / 134</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="app-main" class="page-shell">
-    <!-- ==================== VIEW 1: 知识图解与串联 ==================== -->
-    <section id="view-study" role="tabpanel" aria-labelledby="tab-study">
-      <!-- Interactive Whole-Vehicle System Blueprint & 4 Master Chains -->
-      <section class="overview-panel" id="overview-panel">
-        <div class="overview-head">
-          <div>
-            <h1 class="overview-title">整车架构串联与能量流动态透视</h1>
-          </div>
-          <button type="button" id="toggle-overview-btn" class="subtle-btn" aria-expanded="true">
-            收起总览图
-          </button>
+  <!-- =================================================================== -->
+  <!-- PART 1: 知识图解与串联 (Mentor-Guided Showroom + 18 Animations)     -->
+  <!-- =================================================================== -->
+  <main id="view-knowledge" class="view-container active" tabindex="-1">
+    <!-- Top Interactive Whole-Vehicle Energy Flow Blueprint + 4 Master Chains -->
+    <section class="showroom-overview" aria-label="整车透视能量流与四大串联主线">
+      <div id="vehicle-blueprint-mount"></div>
+
+      <div class="chains-panel">
+        <div class="chains-bar">
+          <h2 class="chains-heading">全书跨章节四大串联主线</h2>
+          <div id="chain-tabs" class="chain-tabs" role="tablist" aria-label="四大知识串联主线"></div>
         </div>
-
-        <div id="overview-body">
-          <div id="blueprint-mount"></div>
-
-          <div class="chain-switcher-wrap">
-            <div class="chain-tabs" id="chain-tabs" role="tablist" aria-label="四大跨章串联路线"></div>
-            <div id="chain-stage" class="chain-stage"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Focused Single-Chapter Studio (No 17-chapter wall of text!) -->
-      <section class="studio-section" id="chapter-studio">
-        <div class="module-nav-bar">
-          <div class="module-pills" id="module-pills" role="tablist" aria-label="八大系统模块"></div>
-        </div>
-
-        <div class="subchapter-bar">
-          <div class="lecture-tabs" id="lecture-tabs" role="tablist" aria-label="本模块课件讲次"></div>
-          <label class="red-switch">
-            <input type="checkbox" id="red-only-chk">
-            <span class="red-switch-dot"></span>
-            <span>仅看 PPT 标红重点</span>
-          </label>
-        </div>
-
-        <article id="lecture-canvas" class="lecture-canvas" aria-live="polite">
-          <div id="lecture-head-mount"></div>
-          <div id="chapter-anim-mount" hidden></div>
-          <div id="lecture-reds-mount"></div>
-          <div id="lecture-blocks-mount"></div>
-          <div id="lecture-pager-mount"></div>
-        </article>
-      </section>
+        <p id="chain-lead" class="chain-lead"></p>
+        <div id="chain-nodes" class="chain-nodes"></div>
+      </div>
     </section>
 
-    <!-- ==================== VIEW 2: 真题练习 ==================== -->
-    <section id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
-      <div class="quiz-shell">
-        <div class="quiz-topbar">
-          <div class="quiz-filters">
-            <select id="quiz-set-select" class="clean-select" aria-label="选择作业章节">
-              <option value="ALL">全部作业（134题）</option>
-            </select>
-            <div class="quiz-type-group" id="quiz-type-group" role="group" aria-label="题型筛选">
-              <button type="button" class="qtype-btn active" data-qtype="ALL">全部</button>
-              <button type="button" class="qtype-btn" data-qtype="单选题">单选</button>
-              <button type="button" class="qtype-btn" data-qtype="多选题">多选</button>
-              <button type="button" class="qtype-btn" data-qtype="判断题">判断</button>
-              <button type="button" class="qtype-btn" data-qtype="填空题">填空</button>
-              <button type="button" class="qtype-btn" data-qtype="STAR">收藏</button>
-            </div>
-          </div>
+    <!-- Main 2-Column Showroom Workspace: Left 17-Lecture Navigator + Right Mentor Stage -->
+    <section class="knowledge-workspace" aria-label="17讲名师导学与交互图解">
+      <aside class="chapter-sidebar" aria-label="课程章节目录">
+        <div class="sidebar-mobile-bar">
+          <label for="mobile-chapter-select" class="sr-only">选择讲次</label>
+          <select id="mobile-chapter-select" class="mobile-select"></select>
+        </div>
+        <div id="chapter-nav-list" class="chapter-nav-list"></div>
+      </aside>
 
-          <div class="quiz-tools">
-            <button type="button" id="memorize-toggle" class="tool-chip" aria-pressed="false">背题模式</button>
-            <button type="button" id="shuffle-toggle" class="tool-chip" aria-pressed="false">随机乱序</button>
-            <button type="button" id="open-sheet-btn" class="tool-chip">
-              <span>答题卡</span>
-              <strong id="quiz-progress-pill" class="tabular">1 / 134</strong>
-            </button>
+      <article id="chapter-stage" class="chapter-stage" tabindex="-1" aria-live="polite"></article>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- PART 2: 真题练习 (134 Uniform Questions + Confetti Cannon & Combo)  -->
+  <!-- =================================================================== -->
+  <main id="view-quiz" class="view-container" hidden tabindex="-1">
+    <section class="quiz-shell" aria-label="134道课程作业真题练习">
+      <!-- Filter & Mode Command Strip -->
+      <div class="quiz-toolbar">
+        <div class="quiz-filters">
+          <label class="filter-select-wrap">
+            <span class="sr-only">按作业筛选</span>
+            <select id="quiz-set-select" class="quiz-select" aria-label="按作业任务筛选"></select>
+          </label>
+
+          <div id="quiz-type-pills" class="type-pills" role="group" aria-label="按题型筛选">
+            <button type="button" class="type-pill active" data-qtype="ALL">全部题型</button>
+            <button type="button" class="type-pill" data-qtype="单选题">单选题</button>
+            <button type="button" class="type-pill" data-qtype="多选题">多选题</button>
+            <button type="button" class="type-pill" data-qtype="判断题">判断题</button>
+            <button type="button" class="type-pill" data-qtype="填空题">填空题</button>
           </div>
         </div>
 
-        <div id="quiz-card-mount"></div>
+        <div class="quiz-actions">
+          <div class="mode-toggle" role="group" aria-label="刷题视图模式">
+            <button type="button" class="mode-btn active" data-qmode="card">单题闯关</button>
+            <button type="button" class="mode-btn" data-qmode="list">整卷速刷</button>
+          </div>
+          <button type="button" id="btn-shuffle" class="ghost-btn">随机乱序</button>
+          <button type="button" id="btn-reset-quiz" class="ghost-btn">重置本轮</button>
+        </div>
+      </div>
+
+      <!-- Combo Celebration Banner (Appears dynamically on streak >= 2) -->
+      <div id="combo-banner" class="combo-banner" hidden aria-live="polite"></div>
+
+      <!-- Quiz Workspace: Main Question Arena + Right Question Matrix -->
+      <div class="quiz-workspace">
+        <div id="quiz-arena" class="quiz-arena" tabindex="-1"></div>
+
+        <aside class="quiz-matrix-card" aria-label="题号导航与实时统计">
+          <div class="matrix-stats">
+            <div class="m-stat">
+              <span class="m-stat-val" id="stat-answered">0</span>
+              <span class="m-stat-lbl">已作答</span>
+            </div>
+            <div class="m-stat">
+              <span class="m-stat-val ok" id="stat-accuracy">—</span>
+              <span class="m-stat-lbl">正确率</span>
+            </div>
+            <div class="m-stat">
+              <span class="m-stat-val gold" id="stat-best-combo">0</span>
+              <span class="m-stat-lbl">最高连对</span>
+            </div>
+          </div>
+          <div id="quiz-matrix-grid" class="matrix-grid"></div>
+        </aside>
       </div>
     </section>
   </main>
 
-  <!-- HD Diagram Lightbox Dialog -->
-  <dialog id="diagram-dialog" class="clean-dialog lightbox-dialog" aria-labelledby="dlg-img-title">
-    <div class="dlg-bar">
-      <span id="dlg-img-title" class="dlg-title"></span>
-      <button type="button" id="dlg-img-close" class="ghost-icon-btn" aria-label="关闭原图预览">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
-      </button>
-    </div>
-    <div class="dlg-img-stage">
-      <img id="dlg-img-el" src="" alt="">
-    </div>
-  </dialog>
-
-  <!-- Answer Sheet Drawer Dialog (Keeps main quiz view serene & uncluttered) -->
-  <dialog id="sheet-dialog" class="clean-dialog sheet-dialog" aria-labelledby="sheet-dlg-title">
-    <div class="dlg-bar">
-      <div>
-        <span id="sheet-dlg-title" class="dlg-title">答题卡</span>
-        <span id="sheet-stats-text" class="dlg-sub"></span>
-      </div>
-      <div style="display:flex;gap:8px;align-items:center;">
-        <button type="button" id="reset-quiz-btn" class="subtle-btn danger-text">清空重练</button>
-        <button type="button" id="sheet-dlg-close" class="ghost-icon-btn" aria-label="关闭答题卡">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+  <!-- Native Top-Layer Lightbox Dialog for High-Res PPT Engineering Diagrams -->
+  <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
+    <div class="lightbox-frame">
+      <div class="lightbox-bar">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图预览">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 5l10 10M15 5L5 15" />
+          </svg>
+          <span>关闭 (Esc)</span>
         </button>
       </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
     </div>
-    <div id="sheet-cells-mount" class="sheet-cells-grid"></div>
   </dialog>
 
-  <!-- Instant Global Search Dialog (Ctrl+K) -->
-  <dialog id="search-dialog" class="clean-dialog search-dialog" aria-label="全局检索考点与真题">
-    <div class="search-dlg-head">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-      </svg>
-      <input type="search" id="global-search-input" class="global-search-input" placeholder="输入关键词搜 PPT 标红考点、参数或真题（如：滑移率、IGBT、预充电容）...">
-      <button type="button" id="search-dlg-close" class="subtle-btn">关闭</button>
-    </div>
-    <div id="search-results-mount" class="search-results-list"></div>
-  </dialog>
-
-  <script src="data/knowledge.js"></script>
-  <script src="data/questions.js"></script>
-  <script src="animations.js"></script>
-  <script src="app.js"></script>
+  <script src="data/knowledge.js?v=4"></script>
+  <script src="data/questions.js?v=4"></script>
+  <script src="confetti.js?v=4"></script>
+  <script src="animations.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
