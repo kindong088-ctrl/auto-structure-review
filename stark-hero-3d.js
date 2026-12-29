@@ -529,7 +529,7 @@ function mountStarkHeroBay(container, onJumpChapter) {
     io.observe(stageEl);
   }
 
-  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduced = false;
   const projVec = new THREE.Vector3();
   let clockT = 0;
 

@@ -14,7 +14,7 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- =================================================================== -->
@@ -43,8 +43,8 @@
         <polygon points="650,0 790,0 760,210 680,210" fill="#9E101E" stroke="#2A070B" stroke-width="4" />
         <!-- Glowing Ice-Blue Iron Man Armor Eyes -->
         <g id="fp-eyes" class="fp-eyes">
-          <polygon points="455,328 625,352 608,382 470,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="2.5" />
-          <polygon points="985,328 815,352 832,382 970,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="2.5" />
+          <polygon points="455,328 625,352 608,382 470,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="3" />
+          <polygon points="985,328 815,352 832,382 970,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="3" />
         </g>
       </svg>
     </div>
@@ -56,6 +56,10 @@
         <polygon points="365,112 555,68 885,68 1075,112 975,540 465,540" fill="#C88B22" stroke="#2A070B" stroke-width="4" />
         <polygon points="575,140 865,140 825,540 615,540" fill="#7A0B16" />
       </svg>
+    </div>
+    <div id="fp-hud-status" class="fp-hud-status">
+      <span class="fp-hud-ring"></span>
+      <span class="fp-hud-txt">⬡ MARK-85 // J.A.R.V.I.S. ONLINE ⬡</span>
     </div>
   </div>
 
@@ -191,11 +195,12 @@
         </div>
 
         <!-- Replay Golden Faceplate Slam Button -->
-        <button type="button" id="btn-visor-slam" class="hud-icon-btn" aria-label="合拢战甲面甲">
+        <button type="button" id="btn-visor-slam" class="visor-slam-btn" aria-label="面甲合拢动画">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
-            <polygon points="6,3 18,3 21,9 19,20 12,22 5,20 3,9" fill="rgba(245,185,66,0.16)" />
+            <polygon points="6,3 18,3 21,9 19,20 12,22 5,20 3,9" fill="rgba(245,185,66,0.22)" />
             <path d="M7 11l3.5 1.2M17 11l-3.5 1.2M9 17h6" stroke="#7CE8FF" stroke-width="1.9" stroke-linecap="round" />
           </svg>
+          <span>面甲</span>
         </button>
 
         <!-- Repulsor Celebration Audio Mute/Unmute Toggle -->
@@ -325,12 +330,12 @@
   </dialog>
 
   <script src="assets/vendor/gsap.min.js"></script>
-  <script src="data/knowledge.js?v=9"></script>
-  <script src="data/questions.js?v=9"></script>
-  <script src="stark-audio.js?v=9"></script>
-  <script src="confetti.js?v=9"></script>
-  <script src="animations.js?v=9"></script>
-  <script src="app.js?v=9"></script>
-  <script type="module" src="stark-hero-3d.js?v=9"></script>
+  <script src="data/knowledge.js?v=10"></script>
+  <script src="data/questions.js?v=10"></script>
+  <script src="stark-audio.js?v=10"></script>
+  <script src="confetti.js?v=10"></script>
+  <script src="animations.js?v=10"></script>
+  <script src="app.js?v=10"></script>
+  <script type="module" src="stark-hero-3d.js?v=10"></script>
 </body>
 </html>

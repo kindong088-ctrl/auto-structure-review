@@ -14,8 +14,9 @@
   const KB = window.KNOWLEDGE_BASE;
   const QB = window.QUESTION_BANK || [];
   const CHAPTER_ORDER = KB.modules.flatMap((m) => m.ppts);
-  const REDUCED_MOTION =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Note: Windows "Show animations in Windows = Off" forces prefers-reduced-motion: reduce in Edge/Chrome,
+  // which previously suppressed explicit Iron Man animations. Keep animations active as requested.
+  const REDUCED_MOTION = false;
 
   const state = {
     view: 'knowledge',
@@ -73,40 +74,49 @@
   }
 
   // =========================================================================
-  // 1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT CEREMONY (0.65s GSAP)
+  // 1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT CEREMONY (1.2s GSAP)
   // =========================================================================
-  let faceplateBusy = false;
+  let faceplateTl = null;
   function playFaceplateBoot(withAudio) {
     const bootEl = document.getElementById('faceplate-boot');
     const upper = document.getElementById('fp-upper');
     const lower = document.getElementById('fp-lower');
     const eyes = document.getElementById('fp-eyes');
-    if (!bootEl || !upper || !lower || REDUCED_MOTION || !window.gsap || faceplateBusy) {
+    const hudStatus = document.getElementById('fp-hud-status');
+    if (!bootEl || !upper || !lower || !window.gsap) {
       if (bootEl) bootEl.hidden = true;
       return;
     }
 
-    faceplateBusy = true;
+    if (faceplateTl) {
+      faceplateTl.kill();
+      faceplateTl = null;
+    }
+
     bootEl.hidden = false;
     if (withAudio && window.StarkAudio) {
       window.StarkAudio.playFaceplateSlam();
     }
 
     const g = window.gsap;
-    const tl = g.timeline({
+    faceplateTl = g.timeline({
       onComplete: () => {
         bootEl.hidden = true;
-        faceplateBusy = false;
+        faceplateTl = null;
       }
     });
 
-    tl.set(upper, { yPercent: -104 })
-      .set(lower, { yPercent: 104 })
-      .set(eyes, { opacity: 0.12 })
-      .to([upper, lower], { yPercent: 0, duration: 0.21, ease: 'power4.in' })
-      .to(eyes, { opacity: 1, duration: 0.14, ease: 'power2.out' })
-      .to(upper, { yPercent: -106, duration: 0.28, ease: 'power3.inOut' }, '+=0.11')
-      .to(lower, { yPercent: 106, duration: 0.28, ease: 'power3.inOut' }, '<');
+    faceplateTl
+      .set(upper, { y: 0, yPercent: -105 })
+      .set(lower, { y: 0, yPercent: 105 })
+      .set(eyes, { opacity: 0.1 })
+      .set(hudStatus, { opacity: 0, scale: 0.86 })
+      .to([upper, lower], { y: 0, yPercent: 0, duration: 0.28, ease: 'power4.in' })
+      .to(eyes, { opacity: 1, duration: 0.16, ease: 'power2.out' })
+      .to(hudStatus, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(1.6)' }, '<')
+      .to(hudStatus, { opacity: 0, scale: 1.08, duration: 0.2, ease: 'power2.in' }, '+=0.38')
+      .to(upper, { y: 0, yPercent: -106, duration: 0.36, ease: 'power3.inOut' }, '<')
+      .to(lower, { y: 0, yPercent: 106, duration: 0.36, ease: 'power3.inOut' }, '<');
   }
 
   // =========================================================================

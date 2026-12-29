@@ -172,12 +172,12 @@ select {
 
 .fp-upper {
   top: 0;
-  transform: translateY(-104%);
+  z-index: 2;
 }
 
 .fp-lower {
   bottom: 0;
-  transform: translateY(104%);
+  z-index: 1;
 }
 
 .fp-svg {
@@ -188,7 +188,42 @@ select {
 
 .fp-eyes {
   opacity: 0.15;
-  filter: drop-shadow(0 0 18px #7CE8FF) drop-shadow(0 0 36px #7CE8FF);
+  filter: drop-shadow(0 0 20px #7CE8FF) drop-shadow(0 0 42px #7CE8FF);
+}
+
+.fp-hud-status {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+}
+
+.fp-hud-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  border: 2px dashed #7CE8FF;
+  box-shadow: 0 0 24px rgba(124, 232, 255, 0.65), inset 0 0 18px rgba(124, 232, 255, 0.45);
+}
+
+.fp-hud-txt {
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  padding: 5px 18px;
+  clip-path: var(--chamfer-hex-btn);
+  background: rgba(10, 3, 5, 0.9);
+  border: 1px solid #7CE8FF;
+  color: #E0FAFF;
+  text-shadow: 0 0 12px #7CE8FF;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -237,11 +272,9 @@ select {
   transition: transform 140ms var(--ease-mecha);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .jcur-ring {
-    transform-origin: 19px 19px;
-    animation: hudSpin 7s linear infinite;
-  }
+.jcur-ring {
+  transform-origin: 19px 19px;
+  animation: hudSpin 7s linear infinite;
 }
 
 .jarvis-cursor.is-visible {
@@ -324,6 +357,32 @@ select {
   color: var(--stark-gold-bright);
 }
 
+.visor-slam-btn {
+  height: 38px;
+  padding: 0 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  clip-path: var(--chamfer-hex-btn);
+  border: 1px solid var(--stark-gold-bright);
+  background: linear-gradient(135deg, #4A0D16, #22060B);
+  color: var(--stark-gold-bright);
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.visor-slam-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.visor-slam-btn:hover {
+  background: linear-gradient(135deg, var(--stark-red-bright), #6E0A14);
+  transform: translateY(-1px);
+}
+
 .hud-icon-btn {
   width: 38px;
   height: 38px;
@@ -354,10 +413,8 @@ select {
 }
 
 /* Repulsor Impact Flash on Struck Correct Answer Option */
-@media (prefers-reduced-motion: no-preference) {
-  .opt-btn.is-correct {
-    animation: repulsorImpact 460ms ease-out;
-  }
+.opt-btn.is-correct {
+  animation: repulsorImpact 460ms ease-out;
 }
 
 @keyframes repulsorImpact {
@@ -387,23 +444,21 @@ select {
   height: 100%;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .ring-spin-slow {
-    transform-origin: 400px 400px;
-    animation: hudSpin 60s linear infinite;
-  }
-  .ring-spin-rev {
-    transform-origin: 400px 400px;
-    animation: hudSpinRev 42s linear infinite;
-  }
-  .arc-ring-rot {
-    transform-origin: 24px 24px;
-    animation: hudSpin 14s linear infinite;
-  }
-  .pin-ring-spin {
-    transform-origin: 20px 20px;
-    animation: hudSpin 9s linear infinite;
-  }
+.ring-spin-slow {
+  transform-origin: 400px 400px;
+  animation: hudSpin 60s linear infinite;
+}
+.ring-spin-rev {
+  transform-origin: 400px 400px;
+  animation: hudSpinRev 42s linear infinite;
+}
+.arc-ring-rot {
+  transform-origin: 24px 24px;
+  animation: hudSpin 14s linear infinite;
+}
+.pin-ring-spin {
+  transform-origin: 16px 16px;
+  animation: hudSpin 9s linear infinite;
 }
 
 @keyframes hudSpin {

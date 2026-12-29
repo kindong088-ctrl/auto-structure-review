@@ -8,8 +8,7 @@
 (function () {
   'use strict';
 
-  const reducedMotion =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = false;
 
   let activeCleanups = [];
 
