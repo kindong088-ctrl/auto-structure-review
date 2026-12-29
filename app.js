@@ -1,8 +1,12 @@
 /**
- * STARK INDUSTRIES MARK-85 — Helmet Cockpit Controller, GSAP Mecha Choreography & J.A.R.V.I.S. Decoder (v6)
- * - Strictly 2 Core Modules: 知识图解与串联 (17 Mentor-Guided Lectures + 3D Cutaway Supercar + 17 Holographic Testbenches)
- *                            真题练习 (134 Uniform Questions + Repulsor Molten-Gold Fireworks & Combo Overdrive)
- * - GSAP Mechanical Armor Assembly + J.A.R.V.I.S. Character Scramble Decode · Zero Page Numbers · Offline Math Engine
+ * STARK INDUSTRIES MARK-85 — Helmet Cockpit Controller (v9)
+ * - Zero UI Explanatory/Meta Fluff
+ * - 5 Iconic Iron Man Systems:
+ *     1. 0.65s Mark-85 Golden Faceplate Slam-Down Boot Ceremony (+ Replay Button)
+ *     2. First-Person Curved Helmet Visor Peripheral HUD Frame
+ *     3. Dynamic 10-Coil Charging Arc Reactor Core (Unibeam Overdrive at 100% / Combo >= 5)
+ *     4. Repulsor Plasma Beam Strike + Web Audio Repulsor Turbine Charge & Armor Clank Celebration
+ *     5. J.A.R.V.I.S. Micro-Reticle Tactical Cursor Follower
  */
 (function () {
   'use strict';
@@ -17,6 +21,7 @@
     view: 'knowledge',
     chainId: KB.masterChains[0].id,
     chapterCode: '1-1',
+    visitedChapters: new Set(['1-1']),
     quizSet: 'ALL',
     quizType: 'ALL',
     quizMode: 'card',
@@ -30,7 +35,13 @@
 
   try {
     const saved = JSON.parse(localStorage.getItem('szpu_auto_v3_state') || '{}');
-    if (saved.chapterCode && KB.chapters[saved.chapterCode]) state.chapterCode = saved.chapterCode;
+    if (saved.chapterCode && KB.chapters[saved.chapterCode]) {
+      state.chapterCode = saved.chapterCode;
+      state.visitedChapters.add(saved.chapterCode);
+    }
+    if (Array.isArray(saved.visited)) {
+      saved.visited.forEach((c) => state.visitedChapters.add(c));
+    }
     if (saved.answers && typeof saved.answers === 'object') state.answers = saved.answers;
     if (typeof saved.bestCombo === 'number') state.bestCombo = saved.bestCombo;
   } catch (_) {}
@@ -41,6 +52,7 @@
         'szpu_auto_v3_state',
         JSON.stringify({
           chapterCode: state.chapterCode,
+          visited: Array.from(state.visitedChapters),
           answers: state.answers,
           bestCombo: state.bestCombo
         })
@@ -61,12 +73,134 @@
   }
 
   // =========================================================================
+  // 1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT CEREMONY (0.65s GSAP)
+  // =========================================================================
+  let faceplateBusy = false;
+  function playFaceplateBoot(withAudio) {
+    const bootEl = document.getElementById('faceplate-boot');
+    const upper = document.getElementById('fp-upper');
+    const lower = document.getElementById('fp-lower');
+    const eyes = document.getElementById('fp-eyes');
+    if (!bootEl || !upper || !lower || REDUCED_MOTION || !window.gsap || faceplateBusy) {
+      if (bootEl) bootEl.hidden = true;
+      return;
+    }
+
+    faceplateBusy = true;
+    bootEl.hidden = false;
+    if (withAudio && window.StarkAudio) {
+      window.StarkAudio.playFaceplateSlam();
+    }
+
+    const g = window.gsap;
+    const tl = g.timeline({
+      onComplete: () => {
+        bootEl.hidden = true;
+        faceplateBusy = false;
+      }
+    });
+
+    tl.set(upper, { yPercent: -104 })
+      .set(lower, { yPercent: 104 })
+      .set(eyes, { opacity: 0.12 })
+      .to([upper, lower], { yPercent: 0, duration: 0.21, ease: 'power4.in' })
+      .to(eyes, { opacity: 1, duration: 0.14, ease: 'power2.out' })
+      .to(upper, { yPercent: -106, duration: 0.28, ease: 'power3.inOut' }, '+=0.11')
+      .to(lower, { yPercent: 106, duration: 0.28, ease: 'power3.inOut' }, '<');
+  }
+
+  // =========================================================================
+  // 2. DYNAMIC 10-COIL ARC REACTOR CHARGING ENGINE
+  // =========================================================================
+  function updateArcReactorCharge() {
+    const reactorEl = document.getElementById('stark-reactor-core');
+    const pctEl = document.getElementById('reactor-pct');
+    const coils = document.querySelectorAll('#reactor-coils .r-coil');
+    if (!reactorEl || !pctEl || !coils.length) return;
+
+    let litCoils;
+    let overdrive = false;
+
+    if (state.view === 'quiz') {
+      if (state.combo >= 5) {
+        litCoils = 10;
+        overdrive = true;
+      } else if (state.combo > 0) {
+        litCoils = Math.min(10, 2 + state.combo * 2);
+      } else {
+        const answeredCnt = Object.keys(state.answers).length;
+        litCoils = Math.max(2, Math.min(10, Math.ceil((answeredCnt / Math.max(1, QB.length)) * 10) + 2));
+      }
+    } else {
+      const ratio = state.visitedChapters.size / CHAPTER_ORDER.length;
+      litCoils = Math.max(3, Math.min(10, Math.round(ratio * 10) + 2));
+      overdrive = litCoils >= 10;
+    }
+
+    coils.forEach((c, idx) => {
+      c.classList.toggle('is-lit', idx < litCoils);
+    });
+    reactorEl.classList.toggle('is-overdrive', overdrive);
+    pctEl.textContent = overdrive ? 'MAX' : `${litCoils * 10}%`;
+  }
+
+  // =========================================================================
+  // 3. J.A.R.V.I.S. TACTICAL RETICLE CURSOR FOLLOWER & AUDIO TOGGLE
+  // =========================================================================
+  function initHudExtras() {
+    const cur = document.getElementById('jarvis-cursor');
+    const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (cur && finePointer && !REDUCED_MOTION) {
+      document.addEventListener(
+        'pointermove',
+        (e) => {
+          const inTacticalZone = Boolean(
+            e.target && e.target.closest && e.target.closest('#stark-3d-stage, .sim-card, #view-quiz')
+          );
+          cur.classList.toggle('is-visible', inTacticalZone);
+          if (!inTacticalZone) return;
+          cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+          const onTarget = Boolean(
+            e.target.closest('button, input, select, .diag-card, .jarvis-dock')
+          );
+          cur.classList.toggle('is-locked', onTarget);
+        },
+        { passive: true }
+      );
+    }
+
+    // Faceplate replay triggers
+    document.getElementById('btn-visor-slam')?.addEventListener('click', () => playFaceplateBoot(true));
+    document.getElementById('stark-reactor-core')?.addEventListener('click', () => playFaceplateBoot(true));
+
+    // Audio Mute / Unmute Toggle
+    const audioBtn = document.getElementById('btn-audio-toggle');
+    const audioSvg = document.getElementById('audio-icon-svg');
+    function syncAudioIcon() {
+      if (!audioBtn || !audioSvg || !window.StarkAudio) return;
+      const m = window.StarkAudio.isMuted();
+      audioBtn.classList.toggle('is-muted', m);
+      audioSvg.innerHTML = m
+        ? '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/>'
+        : '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13"/>';
+    }
+    syncAudioIcon();
+    audioBtn?.addEventListener('click', () => {
+      if (window.StarkAudio) {
+        window.StarkAudio.toggleMute();
+        syncAudioIcon();
+      }
+    });
+  }
+
+  // =========================================================================
   // J.A.R.V.I.S. KINETIC CHARACTER SCRAMBLE DECODER + GSAP MECHA CHOREOGRAPHY
   // =========================================================================
   const HUD_GLYPHS = '⬡◈01ΔΣΩX79⚡';
   const activeTimers = new WeakMap();
 
-  function scrambleDecodeText(el, finalText, durationMs = 320) {
+  function scrambleDecodeText(el, finalText, durationMs = 300) {
     if (!el || !finalText) return;
     el.setAttribute('aria-label', finalText);
     if (REDUCED_MOTION) {
@@ -104,18 +238,16 @@
     if (!rootEl || REDUCED_MOTION || !window.gsap) return;
     const g = window.gsap;
 
-    // 1. Golden Laser Scanbar Sweep
     const scanbar = document.getElementById('mecha-scanbar');
     if (scanbar) {
       g.killTweensOf(scanbar);
       g.fromTo(
         scanbar,
         { y: 64, autoAlpha: 0.95 },
-        { y: Math.min(window.innerHeight, 680), autoAlpha: 0, duration: 0.48, ease: 'power2.out' }
+        { y: Math.min(window.innerHeight, 680), autoAlpha: 0, duration: 0.45, ease: 'power2.out' }
       );
     }
 
-    // 2. Mechanical Armor Plate Staggered Lock-In (capped total stagger < 260ms)
     const panels = rootEl.querySelectorAll(
       '.stage-header, .mentor-box, .red-card, .sim-card, .formula-card, .k-block, .q-card'
     );
@@ -128,8 +260,8 @@
         {
           y: 0,
           autoAlpha: 1,
-          duration: 0.32,
-          stagger: 0.026,
+          duration: 0.3,
+          stagger: 0.025,
           ease: 'power3.out',
           clearProps: 'transform,visibility,opacity'
         }
@@ -160,7 +292,7 @@
   }
 
   // =========================================================================
-  // OFFLINE TEXTBOOK MATH RENDERER (Converts LaTeX to clean semantic HTML)
+  // OFFLINE TEXTBOOK MATH RENDERER
   // =========================================================================
   const LATEX_SYMBOLS = {
     '\\varepsilon': 'ε',
@@ -255,7 +387,7 @@
         } else if (cmd === '\\quad') {
           out += '<span class="m-sep"></span>';
         } else if (cmd === '\\Big' || cmd === '\\left' || cmd === '\\right') {
-          // Next delimiter renders naturally
+          // Delimiter follows
         } else if (LATEX_SYMBOLS[cmd]) {
           out += LATEX_SYMBOLS[cmd];
         } else {
@@ -289,7 +421,7 @@
   }
 
   // =========================================================================
-  // VIEW SWITCHING (Part 1 Knowledge <-> Part 2 Quiz)
+  // VIEW SWITCHING
   // =========================================================================
   const tabKnowledge = document.getElementById('tab-knowledge');
   const tabQuiz = document.getElementById('tab-quiz');
@@ -312,10 +444,12 @@
       if (isK) {
         if (opts.chapterCode) {
           state.chapterCode = opts.chapterCode;
+          state.visitedChapters.add(opts.chapterCode);
           persist();
           renderSidebar();
           renderChapterStage();
         }
+        updateArcReactorCharge();
         playMechaStageChoreography(document.getElementById('chapter-stage'));
       } else {
         if (opts.quizSet !== undefined) {
@@ -328,6 +462,7 @@
             .querySelectorAll('[data-qtype]')
             .forEach((x) => x.classList.toggle('active', x.dataset.qtype === 'ALL'));
         }
+        updateArcReactorCharge();
         renderQuizAll();
         playMechaStageChoreography(document.getElementById('quiz-arena'));
       }
@@ -367,11 +502,11 @@
       <button type="button" class="chain-node" data-goto="${n.goto}">
         <div class="chain-node-head">
           <span class="chain-stage-pill">◈ ${esc(n.stage)}</span>
-          <span class="chain-goto-tag">MK-${esc(n.goto)} ▸</span>
+          <span class="chain-goto-tag">MK-${esc(n.goto)}</span>
         </div>
         <div class="chain-node-title">${esc(n.title)}</div>
         <div class="chain-compare-line"><strong>燃油：</strong>${esc(n.ice)}</div>
-        <div class="chain-compare-line"><strong>电动/混动：</strong>${esc(n.nev)}</div>
+        <div class="chain-compare-line"><strong>新能源：</strong>${esc(n.nev)}</div>
       </button>`
       )
       .join('');
@@ -428,7 +563,9 @@
     if (!KB.chapters[code]) return;
     const stageEl = document.getElementById('chapter-stage');
     state.chapterCode = code;
+    state.visitedChapters.add(code);
     persist();
+    updateArcReactorCharge();
     renderSidebar();
     renderChapterStage();
     playMechaStageChoreography(stageEl);
@@ -445,13 +582,12 @@
         ${diagrams
           .map(
             (d) => `
-          <figure class="diag-card" tabindex="0" role="button" data-zoom-src="${esc(d.src)}" data-zoom-cap="${esc(d.caption)}" aria-label="点击放大查看图解：${esc(d.caption)}">
+          <figure class="diag-card" tabindex="0" role="button" data-zoom-src="${esc(d.src)}" data-zoom-cap="${esc(d.caption)}" aria-label="${esc(d.caption)}">
             <div class="diag-plate">
               <img src="${esc(d.src)}" alt="${esc(d.caption)}" loading="lazy" width="${d.width}" height="${d.height}" />
             </div>
             <figcaption class="diag-cap">
               <span>${esc(d.caption)}</span>
-              <span class="diag-zoom-hint">[全息放大]</span>
             </figcaption>
           </figure>`
           )
@@ -463,7 +599,7 @@
   function renderFormulasHTML(formulas) {
     if (!formulas || !formulas.length) return '';
     return `
-      <h3 class="sec-heading"><span class="sec-dot"></span>核心工程公式反应堆与全字母物理释义</h3>
+      <h3 class="sec-heading"><span class="sec-dot"></span>核心公式</h3>
       <div class="formulas-stack">
         ${formulas
           .map(
@@ -520,11 +656,10 @@
             <circle cx="10" cy="10" r="7.2" />
             <circle cx="10" cy="10" r="2.2" fill="currentColor" />
           </svg>
-          <span>启动本讲真题靶场</span>
+          <span>本讲真题</span>
         </button>
       </header>
 
-      <!-- J.A.R.V.I.S. Engineering Pain-Point Lead-In -->
       <div class="mentor-box">
         <span class="mentor-icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -533,12 +668,11 @@
           </svg>
         </span>
         <div class="mentor-body">
-          <span class="mentor-tag">老师导学 · 工程引入</span>${esc(ch.mentorIntro)}
+          <span class="mentor-tag">导学</span>${esc(ch.mentorIntro)}
         </div>
       </div>
 
-      <!-- PPT Red Highlights -->
-      <h3 class="sec-heading"><span class="sec-dot is-red"></span>课件标红战甲核心</h3>
+      <h3 class="sec-heading"><span class="sec-dot is-red"></span>标红重点</h3>
       <div class="reds-grid">
         ${ch.reds
           .map(
@@ -556,13 +690,10 @@
           .join('')}
       </div>
 
-      <!-- Dedicated Interactive Lecture Holographic Simulator -->
       <div id="chapter-sim-container" class="chapter-sim-mount"></div>
 
-      <!-- Engineering Formulas with Every Letter's Chinese Meaning -->
       ${renderFormulasHTML(ch.formulas)}
 
-      <!-- Structured Knowledge Blocks + Teacher Pitfall Warnings + Cropped PPT Diagrams -->
       ${ch.blocks
         .map(
           (b) => `
@@ -579,7 +710,7 @@
                 </svg>
               </span>
               <div class="mentor-body">
-                <span class="mentor-tag">考场避坑点拨</span>${formatRedText(b.mentorPitfall)}
+                <span class="mentor-tag">避坑</span>${formatRedText(b.mentorPitfall)}
               </div>
             </div>`
               : ''
@@ -624,7 +755,6 @@
         )
         .join('')}
 
-      <!-- Teacher Handoff to Next Lecture -->
       <div class="mentor-box is-next">
         <span class="mentor-icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -632,24 +762,23 @@
           </svg>
         </span>
         <div class="mentor-body">
-          <span class="mentor-tag">承上启下 · 串讲衔接</span>${esc(ch.mentorNext)}
+          <span class="mentor-tag">衔接</span>${esc(ch.mentorNext)}
         </div>
       </div>
 
       <footer class="stage-footer-nav">
         <button type="button" class="nav-step-btn" ${prevCode ? `data-nav="${prevCode}"` : 'disabled'}>
-          ◂ 上一讲${prevCode ? `：${esc(prevCode)} ${esc(KB.chapters[prevCode].title)}` : ''}
+          ◂ ${prevCode ? `${esc(prevCode)} ${esc(KB.chapters[prevCode].title)}` : '已是首讲'}
         </button>
         <button type="button" class="stage-practice-btn" data-practice-set="${esc(ch.quizSet)}">
-          去刷本讲配套真题 ▸
+          本讲真题 ▸
         </button>
         <button type="button" class="nav-step-btn" ${nextCode ? `data-nav="${nextCode}"` : 'disabled'}>
-          下一讲${nextCode ? `：${esc(nextCode)} ${esc(KB.chapters[nextCode].title)}` : ''} ▸
+          ${nextCode ? `${esc(nextCode)} ${esc(KB.chapters[nextCode].title)}` : '已是末讲'} ▸
         </button>
       </footer>
     `;
 
-    // J.A.R.V.I.S. Kinetic Scramble Decode on Code & Lecture Title
     scrambleDecodeText(document.getElementById('stage-code-decode'), `MK-${ch.code}`, 240);
     scrambleDecodeText(document.getElementById('stage-title-decode'), ch.title, 340);
 
@@ -732,14 +861,14 @@
       }
 
       if (!hits.length) {
-        dd.innerHTML = `<div class="search-hit"><div class="search-hit-snip">未检索到匹配考点，请更换关键词</div></div>`;
+        dd.innerHTML = `<div class="search-hit"><div class="search-hit-snip">无匹配结果</div></div>`;
       } else {
         dd.innerHTML = hits
           .slice(0, 8)
           .map(
             (h) => `
           <button type="button" class="search-hit" data-hit="${h.code}">
-            <div class="search-hit-top"><span>${esc(h.title)}</span><span>锁定 ▸</span></div>
+            <div class="search-hit-top"><span>${esc(h.title)}</span><span>▸</span></div>
             <div class="search-hit-snip">${esc(h.snip)}…</div>
           </button>`
           )
@@ -761,7 +890,7 @@
   }
 
   // =========================================================================
-  // NATIVE TOP-LAYER LIGHTBOX (<dialog closedby="any"> + Fallback)
+  // NATIVE TOP-LAYER LIGHTBOX
   // =========================================================================
   const dialogEl = document.getElementById('lightbox-dialog');
   const dialogImg = document.getElementById('lightbox-img');
@@ -792,23 +921,22 @@
   }
 
   // =========================================================================
-  // PART 2: UNIFORM 134-QUESTION PRACTICE ENGINE + REPULSOR CONFETTI & COMBO
+  // PART 2: UNIFORM 134-QUESTION PRACTICE + REPULSOR BEAM & AUDIO CELEBRATION
   // =========================================================================
   function initQuizControls() {
     const sel = document.getElementById('quiz-set-select');
     const sets = [];
-    const counts = {};
+    const seen = new Set();
     QB.forEach((q) => {
-      if (!counts[q.set]) {
-        counts[q.set] = 0;
+      if (!seen.has(q.set)) {
+        seen.add(q.set);
         sets.push(q.set);
       }
-      counts[q.set]++;
     });
 
     sel.innerHTML =
-      `<option value="ALL">全部 13 套课程作业（共 ${QB.length} 题）</option>` +
-      sets.map((s) => `<option value="${esc(s)}">${esc(s)}（${counts[s]} 题）</option>`).join('');
+      `<option value="ALL">全部作业</option>` +
+      sets.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
     sel.addEventListener('change', () => {
       state.quizSet = sel.value;
@@ -856,6 +984,7 @@
       state.combo = 0;
       state.currentIdx = 0;
       persist();
+      updateArcReactorCharge();
       updateComboBanner();
       renderQuizAll();
     });
@@ -921,6 +1050,9 @@
     if (isCorrect) {
       state.combo += 1;
       if (state.combo > state.bestCombo) state.bestCombo = state.combo;
+      if (window.StarkAudio) {
+        window.StarkAudio.playRepulsorCelebration(state.combo);
+      }
       if (window.ConfettiFX) {
         window.ConfettiFX.burstFromElement(triggerEl, state.combo);
       }
@@ -928,6 +1060,7 @@
       state.combo = 0;
     }
     persist();
+    updateArcReactorCharge();
     updateComboBanner();
     renderQuizAll();
   }
@@ -959,8 +1092,8 @@
       const opts =
         q.type === '判断题'
           ? [
-              { key: '对', text: '正确（对）' },
-              { key: '错', text: '错误（错）' }
+              { key: '对', text: '对' },
+              { key: '错', text: '错' }
             ]
           : q.options;
 
@@ -1010,7 +1143,7 @@
         ${
           !answered
             ? `<div class="q-submit-row">
-                 <button type="button" class="primary-btn" data-msubmit="${q.id}">锁定提交多选答案</button>
+                 <button type="button" class="primary-btn" data-msubmit="${q.id}">提交</button>
                </div>`
             : ''
         }`;
@@ -1023,10 +1156,10 @@
             .map(
               (_, bIdx) => `
             <div class="fill-row">
-              <span class="fill-lbl">第 ${bIdx + 1} 空</span>
+              <span class="fill-lbl">空 ${bIdx + 1}</span>
               <input type="text" class="fill-input" data-fill-qid="${q.id}" data-fill-idx="${bIdx}"
                      value="${answered ? esc(rec.userVal[bIdx] || '') : ''}"
-                     placeholder="输入标准术语答案" ${answered ? 'disabled' : ''} />
+                     placeholder="填写答案" ${answered ? 'disabled' : ''} />
             </div>`
             )
             .join('')}
@@ -1034,7 +1167,7 @@
         ${
           !answered
             ? `<div class="q-submit-row">
-                 <button type="button" class="primary-btn" data-fsubmit="${q.id}">锁定提交填空答案</button>
+                 <button type="button" class="primary-btn" data-fsubmit="${q.id}">提交</button>
                </div>`
             : ''
         }`;
@@ -1045,10 +1178,10 @@
       <div class="q-explain ${rec.isCorrect ? '' : 'is-wrong'}">
         <div class="exp-head">
           <span class="exp-verdict">
-            ${rec.isCorrect ? '⬡ TARGET HIT · 回答正确' : `⚠ 偏差校准 · 标准答案：${esc(formatStandardAnswer(q))}`}
+            ${rec.isCorrect ? '⬡ 正确' : `⚠ 标准答案：${esc(formatStandardAnswer(q))}`}
           </span>
           <button type="button" class="exp-jump-btn" data-jump-lec="${esc(q.lectureCode)}">
-            调出 ${esc(q.lectureTitle)} 全息动画 ▸
+            MK-${esc(q.lectureCode)} ▸
           </button>
         </div>
         <p class="exp-text">${esc(q.explanation)}</p>
@@ -1073,7 +1206,7 @@
             <span class="q-type-tag">${esc(q.type)}</span>
             <span class="q-set-tag">${esc(q.set)}</span>
           </div>
-          <span class="q-index-tag">TARGET ${idx + 1} / ${total}</span>
+          <span class="q-index-tag">${idx + 1} / ${total}</span>
         </div>
         <h2 class="q-stem">${esc(q.stem)}</h2>
         ${bodyHTML}
@@ -1097,7 +1230,7 @@
     document.getElementById('stat-best-combo').textContent = String(state.bestCombo);
 
     if (!list.length) {
-      arena.innerHTML = `<div class="q-card"><p class="exp-text">当前筛选条件下暂无题目，请切换题型或作业范围。</p></div>`;
+      arena.innerHTML = `<div class="q-card"><p class="exp-text">无匹配题目</p></div>`;
       matrixGrid.innerHTML = '';
       return;
     }
@@ -1220,7 +1353,7 @@
   }
 
   // =========================================================================
-  // BOOTSTRAP & 3D HERO MOUNT HANDSHAKE
+  // BOOTSTRAP
   // =========================================================================
   function mountHeroBay() {
     const heroEl = document.getElementById('vehicle-blueprint-mount');
@@ -1237,11 +1370,14 @@
     } else {
       window.addEventListener('stark-hero-ready', mountHeroBay, { once: true });
     }
+    initHudExtras();
     renderChains();
     renderSidebar();
     renderChapterStage();
     initSearch();
     initQuizControls();
+    updateArcReactorCharge();
+    playFaceplateBoot(false);
     playMechaStageChoreography(document.getElementById('chapter-stage'));
   }
 

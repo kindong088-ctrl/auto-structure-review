@@ -151,6 +151,226 @@ select {
   transform: translateY(0);
 }
 
+/* ==========================================================================
+   1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT OVERLAY
+   ========================================================================== */
+.faceplate-boot {
+  position: fixed;
+  inset: 0;
+  z-index: 9600;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fp-half {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 58%;
+  will-change: transform;
+}
+
+.fp-upper {
+  top: 0;
+  transform: translateY(-104%);
+}
+
+.fp-lower {
+  bottom: 0;
+  transform: translateY(104%);
+}
+
+.fp-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fp-eyes {
+  opacity: 0.15;
+  filter: drop-shadow(0 0 18px #7CE8FF) drop-shadow(0 0 36px #7CE8FF);
+}
+
+/* ==========================================================================
+   2. FIRST-PERSON HELMET VISOR CURVED PERIPHERAL HUD OVERLAY
+   ========================================================================== */
+.helmet-visor-hud {
+  position: fixed;
+  inset: 0;
+  z-index: 195;
+  pointer-events: none;
+}
+
+.helmet-visor-hud svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@media (max-width: 1020px) {
+  .helmet-visor-hud {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   3. J.A.R.V.I.S. TACTICAL MICRO-RETICLE CURSOR FOLLOWER
+   ========================================================================== */
+.jarvis-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 38px;
+  height: 38px;
+  margin-left: -19px;
+  margin-top: -19px;
+  pointer-events: none;
+  z-index: 9350;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  will-change: transform;
+}
+
+.jarvis-cursor svg {
+  width: 38px;
+  height: 38px;
+  transition: transform 140ms var(--ease-mecha);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .jcur-ring {
+    transform-origin: 19px 19px;
+    animation: hudSpin 7s linear infinite;
+  }
+}
+
+.jarvis-cursor.is-visible {
+  opacity: 1;
+}
+
+.jarvis-cursor.is-locked svg {
+  transform: scale(0.78) rotate(45deg);
+}
+
+.jarvis-cursor.is-locked .jcur-core {
+  stroke: #FF2E40;
+  fill: rgba(124, 232, 255, 0.35);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .jarvis-cursor {
+    display: none !important;
+  }
+}
+
+/* ==========================================================================
+   4. DYNAMIC 10-COIL CHARGING ARC REACTOR CORE + HUD ICON BUTTONS
+   ========================================================================== */
+.reactor-widget {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 8px 2px 2px;
+  border: 1px solid rgba(245, 185, 66, 0.42);
+  clip-path: var(--chamfer-md);
+  background: rgba(20, 5, 8, 0.92);
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease;
+}
+
+.reactor-widget:hover {
+  border-color: var(--arc-cyan);
+  transform: scale(1.03);
+}
+
+.reactor-svg {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+
+.r-coil {
+  fill: #2B1317;
+  stroke: #6A4414;
+  stroke-width: 0.7;
+  transition: fill 220ms ease, filter 220ms ease;
+}
+
+.r-coil.is-lit {
+  fill: #7CE8FF;
+  stroke: #FFE38E;
+}
+
+.reactor-pct {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 900;
+  color: var(--arc-cyan);
+  min-width: 34px;
+}
+
+.reactor-widget.is-overdrive {
+  border-color: var(--arc-cyan);
+  box-shadow: 0 0 18px rgba(124, 232, 255, 0.45);
+}
+
+.reactor-widget.is-overdrive .r-coil.is-lit {
+  fill: #FFE38E;
+  stroke: #FFFFFF;
+}
+
+.reactor-widget.is-overdrive .reactor-pct {
+  color: var(--stark-gold-bright);
+}
+
+.hud-icon-btn {
+  width: 38px;
+  height: 38px;
+  padding: 7px;
+  display: grid;
+  place-items: center;
+  clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  border: none;
+  background: #2C0A11;
+  color: var(--stark-gold-bright);
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.hud-icon-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.hud-icon-btn:hover {
+  background: var(--stark-red-bright);
+  transform: scale(1.06);
+}
+
+.hud-icon-btn.is-muted {
+  opacity: 0.52;
+  color: var(--text-muted);
+}
+
+/* Repulsor Impact Flash on Struck Correct Answer Option */
+@media (prefers-reduced-motion: no-preference) {
+  .opt-btn.is-correct {
+    animation: repulsorImpact 460ms ease-out;
+  }
+}
+
+@keyframes repulsorImpact {
+  0% {
+    box-shadow: 0 0 0 2px #FFFFFF, 0 0 32px #7CE8FF;
+    filter: brightness(1.45);
+  }
+  100% {
+    box-shadow: none;
+    filter: brightness(1);
+  }
+}
+
 /* Ambient J.A.R.V.I.S. Peripheral HUD Rings */
 .hud-backdrop {
   position: fixed;

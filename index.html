@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
   <meta name="theme-color" content="#090304" />
-  <title>汽车构造与原理 · STARK MK-85 红金机甲驾驶舱</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,10 33,26 18,34 3,26 3,10' fill='%2328080D' stroke='%23FFE082' stroke-width='2.2'/%3E%3Cpolygon points='11,9 25,9 28,16 23,28 13,28 8,16' fill='%23D91829' stroke='%23F5B942' stroke-width='1.4'/%3E%3Cpolygon points='11.5,15.5 16,17.2 12,19' fill='%237CE8FF'/%3E%3Cpolygon points='24.5,15.5 20,17.2 24,19' fill='%237CE8FF'/%3E%3C/svg%3E" />
+  <title>汽车构造与原理 · MK-85</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,10 33,26 18,34 3,26 3,10' fill='%2328080D' stroke='%23FFE38E' stroke-width='2.2'/%3E%3Cpolygon points='11,9 25,9 28,16 23,28 13,28 8,16' fill='%23D91829' stroke='%23F5B942' stroke-width='1.4'/%3E%3Cpolygon points='11.5,15.5 16,17.2 12,19' fill='%237CE8FF'/%3E%3Cpolygon points='24.5,15.5 20,17.2 24,19' fill='%237CE8FF'/%3E%3C/svg%3E" />
   <script type="importmap">
   {
     "imports": {
@@ -14,62 +14,149 @@
     }
   }
   </script>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
-  <!-- Ambient J.A.R.V.I.S. Helmet Peripheral Reticles -->
+  <!-- =================================================================== -->
+  <!-- 1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT SEQUENCE (0.65s)         -->
+  <!-- =================================================================== -->
+  <div id="faceplate-boot" class="faceplate-boot" aria-hidden="true">
+    <div id="fp-upper" class="fp-half fp-upper">
+      <svg viewBox="0 0 1440 540" preserveAspectRatio="none" class="fp-svg">
+        <defs>
+          <linearGradient id="fpGoldGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#BA801E" />
+            <stop offset="35%" stop-color="#FFE38E" />
+            <stop offset="68%" stop-color="#D99826" />
+            <stop offset="100%" stop-color="#7D500D" />
+          </linearGradient>
+          <linearGradient id="fpCrimsonGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#8C0C18" />
+            <stop offset="100%" stop-color="#3A060B" />
+          </linearGradient>
+        </defs>
+        <!-- Crimson Outer Helmet Crown & Cheeks -->
+        <polygon points="0,0 1440,0 1440,460 1120,525 940,455 500,455 320,525 0,460" fill="url(#fpCrimsonGrad)" />
+        <!-- Iconic Brushed-Gold Sculpted Iron Man Faceplate -->
+        <polygon points="290,0 1150,0 1075,478 885,435 555,435 365,478" fill="url(#fpGoldGrad)" stroke="#2A070B" stroke-width="5" />
+        <!-- Forehead Center Crest -->
+        <polygon points="650,0 790,0 760,210 680,210" fill="#9E101E" stroke="#2A070B" stroke-width="4" />
+        <!-- Glowing Ice-Blue Iron Man Armor Eyes -->
+        <g id="fp-eyes" class="fp-eyes">
+          <polygon points="455,328 625,352 608,382 470,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="2.5" />
+          <polygon points="985,328 815,352 832,382 970,362" fill="#7CE8FF" stroke="#FFFFFF" stroke-width="2.5" />
+        </g>
+      </svg>
+    </div>
+    <div id="fp-lower" class="fp-half fp-lower">
+      <svg viewBox="0 0 1440 540" preserveAspectRatio="none" class="fp-svg">
+        <!-- Lower Crimson Chin & Neck Armor -->
+        <polygon points="0,85 320,150 500,80 940,80 1120,150 1440,85 1440,540 0,540" fill="#46070D" stroke="#F5B942" stroke-width="3" />
+        <!-- Golden Jaw Guard -->
+        <polygon points="365,112 555,68 885,68 1075,112 975,540 465,540" fill="#C88B22" stroke="#2A070B" stroke-width="4" />
+        <polygon points="575,140 865,140 825,540 615,540" fill="#7A0B16" />
+      </svg>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 2. FIRST-PERSON HELMET VISOR CURVED PERIPHERAL HUD OVERLAY          -->
+  <!-- =================================================================== -->
+  <div class="helmet-visor-hud" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+      <!-- Subtle Curved Visor Brow & Cheek Rim Lines -->
+      <path d="M 18,118 Q 22,26 135,18" fill="none" stroke="#F5B942" stroke-opacity="0.32" stroke-width="1.6" />
+      <path d="M 1422,118 Q 1418,26 1305,18" fill="none" stroke="#F5B942" stroke-opacity="0.32" stroke-width="1.6" />
+      <path d="M 18,782 Q 22,874 145,882" fill="none" stroke="#E11D2E" stroke-opacity="0.36" stroke-width="1.8" />
+      <path d="M 1422,782 Q 1418,874 1295,882" fill="none" stroke="#E11D2E" stroke-opacity="0.36" stroke-width="1.8" />
+
+      <!-- Left Curved Visor Thrust & Altitude Arc Gauge -->
+      <path d="M 32,230 A 560,560 0 0,0 32,670" fill="none" stroke="#F5B942" stroke-opacity="0.22" stroke-width="1.5" />
+      <path d="M 38,270 A 520,520 0 0,0 38,630" fill="none" stroke="#7CE8FF" stroke-opacity="0.28" stroke-width="2.5" stroke-dasharray="10 14" />
+      <text x="20" y="218" fill="#F5B942" fill-opacity="0.45" font-size="9" font-family="monospace">THRUST // 98%</text>
+      <text x="20" y="690" fill="#7CE8FF" fill-opacity="0.45" font-size="9" font-family="monospace">ALT // +0420M</text>
+
+      <!-- Right Curved Visor Armor Integrity Arc Gauge -->
+      <path d="M 1408,230 A 560,560 0 0,1 1408,670" fill="none" stroke="#F5B942" stroke-opacity="0.22" stroke-width="1.5" />
+      <path d="M 1402,270 A 520,520 0 0,1 1402,630" fill="none" stroke="#FF2E40" stroke-opacity="0.32" stroke-width="2.5" stroke-dasharray="16 10" />
+      <text x="1420" y="218" text-anchor="end" fill="#F5B942" fill-opacity="0.45" font-size="9" font-family="monospace">ARMOR // 100%</text>
+      <text x="1420" y="690" text-anchor="end" fill="#FF2E40" fill-opacity="0.48" font-size="9" font-family="monospace">REPULSOR // READY</text>
+    </svg>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 3. J.A.R.V.I.S. TACTICAL RETICLE CURSOR FOLLOWER                    -->
+  <!-- =================================================================== -->
+  <div id="jarvis-cursor" class="jarvis-cursor" aria-hidden="true">
+    <svg viewBox="0 0 38 38" fill="none">
+      <circle cx="19" cy="19" r="15" stroke="#FFE38E" stroke-opacity="0.72" stroke-width="1.1" stroke-dasharray="5 4" class="jcur-ring" />
+      <path d="M19 1v5M19 32v5M1 19h5M32 19h5" stroke="#F5B942" stroke-width="1.2" />
+      <polygon points="19,14 24,19 19,24 14,19" stroke="#7CE8FF" stroke-width="1.2" class="jcur-core" />
+    </svg>
+  </div>
+
+  <!-- Ambient Peripheral Rings -->
   <div class="hud-backdrop" aria-hidden="true">
     <svg class="hud-rings-svg" viewBox="0 0 800 800" fill="none">
       <circle cx="400" cy="400" r="350" stroke="#F5B942" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="16 8 3 8" class="ring-spin-slow" />
       <circle cx="400" cy="400" r="275" stroke="#E11D2E" stroke-opacity="0.13" stroke-width="1.6" stroke-dasharray="44 18" class="ring-spin-rev" />
-      <circle cx="400" cy="400" r="195" stroke="#FFE082" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 10" />
     </svg>
   </div>
 
-  <!-- GSAP Mechanical Laser Scan Sweep Bar -->
   <div id="mecha-scanbar" class="mecha-scanbar" aria-hidden="true"></div>
 
   <!-- =================================================================== -->
-  <!-- STARK MARK-85 HELMET VISOR TOP HUD RIM & ARC-REACTOR COMMAND DECK   -->
+  <!-- STARK MARK-85 HELMET COMMAND DECK (Zero Verbose Subtitle Fluff!)    -->
   <!-- =================================================================== -->
   <header class="topbar">
-    <!-- Fighter-Helmet Azimuth Compass Strip -->
     <div class="visor-compass-bar" aria-hidden="true">
       <span>-045° ─── -030° ─── -015°</span>
-      <span class="visor-center-code">⬡ STARK INDUSTRIES // MK-85 AUTOMOTIVE VISOR // ARC CORE: 3.2 GJ/s ⬡</span>
+      <span class="visor-center-code">⬡ STARK INDUSTRIES // MK-85 VISOR // J.A.R.V.I.S. ONLINE ⬡</span>
       <span>+015° ─── +030° ─── +045°</span>
     </div>
 
     <div class="topbar-inner">
       <div class="brand">
-        <!-- Multi-Coil Rotating Mark-85 Chest Arc-Reactor -->
-        <span class="arc-emblem" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none">
-            <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#22070B" stroke="#F5B942" stroke-width="2" />
-            <circle cx="24" cy="24" r="15.5" stroke="#FFE082" stroke-opacity="0.7" stroke-width="2.2" stroke-dasharray="5 3.2" class="arc-ring-rot" />
-            <polygon points="24,11 35,30 13,30" fill="rgba(124,232,255,0.16)" stroke="#7CE8FF" stroke-width="1.4" />
-            <circle cx="24" cy="24" r="5.5" fill="#7CE8FF" fill-opacity="0.35" />
-            <circle cx="24" cy="24" r="3.2" fill="#E0FAFF" />
+        <!-- 4. DYNAMIC 10-COIL CHARGING ARC REACTOR CORE -->
+        <button type="button" id="stark-reactor-core" class="reactor-widget" aria-label="方舟反应堆能量核心（点击重播面甲合拢）" title="MK-85 方舟反应堆">
+          <svg viewBox="0 0 56 56" fill="none" class="reactor-svg">
+            <circle cx="28" cy="28" r="26" fill="#160508" stroke="#F5B942" stroke-width="1.6" />
+            <circle cx="28" cy="28" r="21.5" stroke="#FFE38E" stroke-opacity="0.3" stroke-width="1" />
+            <!-- 10 Palladium Charging Coils -->
+            <g id="reactor-coils">
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil is-lit" transform="rotate(0 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil is-lit" transform="rotate(36 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil is-lit" transform="rotate(72 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(108 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(144 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(180 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(216 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(252 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(288 28 28)" />
+              <rect x="25.5" y="4.5" width="5" height="7" rx="1" class="r-coil" transform="rotate(324 28 28)" />
+            </g>
+            <!-- Mark-VI / Mark-85 Triangular Vibranium Core -->
+            <polygon points="28,15 40,35 16,35" fill="rgba(124,232,255,0.22)" stroke="#7CE8FF" stroke-width="1.6" />
+            <circle cx="28" cy="28" r="5.5" fill="#7CE8FF" class="r-core-glow" />
+            <circle cx="28" cy="28" r="2.6" fill="#FFFFFF" />
           </svg>
-        </span>
-        <div class="brand-copy">
-          <div class="brand-title-row">
-            <span class="brand-title" id="brand-main-title">汽车构造与原理</span>
-            <span class="stark-mark-tag">MARK-85</span>
-          </div>
-          <span class="brand-meta">17讲红金机甲串讲 · 18套全息实验舱 · 134道真题靶场</span>
+          <span id="reactor-pct" class="reactor-pct">30%</span>
+        </button>
+
+        <div class="brand-title-row">
+          <span class="brand-title">汽车构造与原理</span>
+          <span class="stark-mark-tag">MK-85</span>
         </div>
       </div>
 
-      <!-- Strictly Two Core Modules — Interlocking Candy-Red & Titanium-Gold Wing Blades -->
-      <nav class="main-switch" aria-label="两大核心模块切换">
+      <!-- Pure Dual-Module Armor Wing-Blades (Zero Count Badges!) -->
+      <nav class="main-switch" aria-label="核心模块切换">
         <button type="button" id="tab-knowledge" class="switch-btn active" data-view="knowledge">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <polygon points="10,1.8 17.8,6.2 17.8,13.8 10,18.2 2.2,13.8 2.2,6.2" />
             <circle cx="10" cy="10" r="2.8" />
           </svg>
           <span>知识图解与串联</span>
-          <span class="switch-badge">17讲</span>
         </button>
         <button type="button" id="tab-quiz" class="switch-btn" data-view="quiz">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -78,11 +165,10 @@
             <circle cx="10" cy="10" r="2" fill="currentColor" />
           </svg>
           <span>真题练习</span>
-          <span class="switch-badge">134题</span>
         </button>
       </nav>
 
-      <!-- J.A.R.V.I.S. Tactical Search & Combat Combo Telemetry -->
+      <!-- Right Tools: Search + Combat Telemetry + Helmet Visor Replay & Repulsor Audio Switch -->
       <div class="topbar-tools">
         <div id="knowledge-search-box" class="search-wrap">
           <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -92,9 +178,9 @@
           <input
             type="search"
             id="global-search"
-            placeholder="检索考点 / 标红词 / 公式 [/]"
+            placeholder="搜索"
             autocomplete="off"
-            aria-label="搜索课程知识点与公式"
+            aria-label="搜索知识点"
           />
           <div id="search-dropdown" class="search-dropdown" hidden></div>
         </div>
@@ -103,41 +189,54 @@
           <span id="hud-combo" class="hud-combo">COMBO ×0</span>
           <span id="hud-score" class="hud-score">0 / 134</span>
         </div>
+
+        <!-- Replay Golden Faceplate Slam Button -->
+        <button type="button" id="btn-visor-slam" class="hud-icon-btn" aria-label="合拢战甲面甲">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round">
+            <polygon points="6,3 18,3 21,9 19,20 12,22 5,20 3,9" fill="rgba(245,185,66,0.16)" />
+            <path d="M7 11l3.5 1.2M17 11l-3.5 1.2M9 17h6" stroke="#7CE8FF" stroke-width="1.9" stroke-linecap="round" />
+          </svg>
+        </button>
+
+        <!-- Repulsor Celebration Audio Mute/Unmute Toggle -->
+        <button type="button" id="btn-audio-toggle" class="hud-icon-btn is-on" aria-label="切换掌心炮音效">
+          <svg id="audio-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5.5a9 9 0 0 1 0 13" />
+          </svg>
+        </button>
       </div>
     </div>
     <div class="topbar-gold-trim" aria-hidden="true"></div>
   </header>
 
   <!-- =================================================================== -->
-  <!-- PART 1: 知识图解与串联 (3D Cutaway Supercar + Hexagonal Cockpit)    -->
+  <!-- PART 1: 知识图解与串联                                              -->
   <!-- =================================================================== -->
   <main id="view-knowledge" class="view-container active" tabindex="-1">
-    <section class="stark-holo-deck" aria-label="3D红金机甲半剖跑车与四大跨章主线">
-      <!-- Real-Time PBR 3D Metallic Red-Gold Cutaway Supercar + J.A.R.V.I.S. Radar Pins -->
+    <section class="stark-holo-deck" aria-label="3D红金半剖跑车与四大主线">
       <div id="vehicle-blueprint-mount" class="holo-bay-wrap"></div>
 
-      <!-- Horizontal 4-Stage Interlocking Armor Chevron Conduits -->
       <div class="chains-panel armor-plate">
         <span class="hud-corner tl" aria-hidden="true"></span>
         <span class="hud-corner tr" aria-hidden="true"></span>
         <div class="chains-bar">
           <div class="chains-title-group">
             <span class="gold-diamond" aria-hidden="true"></span>
-            <h2 class="chains-heading">全书跨章节四大动力与控制主线</h2>
+            <h2 class="chains-heading">四大串联主线</h2>
           </div>
-          <div id="chain-tabs" class="chain-tabs" role="tablist" aria-label="四大知识串联主线"></div>
+          <div id="chain-tabs" class="chain-tabs" role="tablist" aria-label="四大主线"></div>
         </div>
         <p id="chain-lead" class="chain-lead"></p>
         <div id="chain-nodes" class="chain-nodes"></div>
       </div>
     </section>
 
-    <!-- Main Cockpit Workspace: Left Hexagonal Suit-Pod Armory + Right Cut-Corner Main Screen -->
-    <section class="knowledge-workspace" aria-label="17讲名师导学与交互图解">
-      <aside class="chapter-sidebar armor-plate" aria-label="六边形战甲舱位章节导航">
+    <section class="knowledge-workspace" aria-label="章节与图解">
+      <aside class="chapter-sidebar armor-plate" aria-label="章节舱位">
         <div class="armory-rail-head" aria-hidden="true">
           <span class="armory-rail-dot"></span>
-          <span>HALL OF ARMOR // 17 PODS</span>
+          <span>STARK ARMORY</span>
         </div>
         <div class="sidebar-mobile-bar">
           <label for="mobile-chapter-select" class="sr-only">选择讲次</label>
@@ -151,10 +250,10 @@
   </main>
 
   <!-- =================================================================== -->
-  <!-- PART 2: 真题练习 (134 Uniform Questions + Repulsor Gold Fireworks)  -->
+  <!-- PART 2: 真题练习                                                    -->
   <!-- =================================================================== -->
   <main id="view-quiz" class="view-container" hidden tabindex="-1">
-    <section class="quiz-shell" aria-label="134道课程作业真题靶场">
+    <section class="quiz-shell" aria-label="真题练习">
       <div class="quiz-toolbar armor-plate">
         <div class="quiz-filters">
           <label class="filter-select-wrap">
@@ -163,39 +262,38 @@
           </label>
 
           <div id="quiz-type-pills" class="type-pills" role="group" aria-label="按题型筛选">
-            <button type="button" class="type-pill active" data-qtype="ALL">全部题型</button>
-            <button type="button" class="type-pill" data-qtype="单选题">单选题</button>
-            <button type="button" class="type-pill" data-qtype="多选题">多选题</button>
-            <button type="button" class="type-pill" data-qtype="判断题">判断题</button>
-            <button type="button" class="type-pill" data-qtype="填空题">填空题</button>
+            <button type="button" class="type-pill active" data-qtype="ALL">全部</button>
+            <button type="button" class="type-pill" data-qtype="单选题">单选</button>
+            <button type="button" class="type-pill" data-qtype="多选题">多选</button>
+            <button type="button" class="type-pill" data-qtype="判断题">判断</button>
+            <button type="button" class="type-pill" data-qtype="填空题">填空</button>
           </div>
         </div>
 
         <div class="quiz-actions">
-          <div class="mode-toggle" role="group" aria-label="刷题视图模式">
-            <button type="button" class="mode-btn active" data-qmode="card">单题闯关</button>
-            <button type="button" class="mode-btn" data-qmode="list">整卷速刷</button>
+          <div class="mode-toggle" role="group" aria-label="刷题模式">
+            <button type="button" class="mode-btn active" data-qmode="card">单题</button>
+            <button type="button" class="mode-btn" data-qmode="list">整卷</button>
           </div>
-          <button type="button" id="btn-shuffle" class="ghost-btn">随机乱序</button>
-          <button type="button" id="btn-reset-quiz" class="ghost-btn">重置本轮</button>
+          <button type="button" id="btn-shuffle" class="ghost-btn">乱序</button>
+          <button type="button" id="btn-reset-quiz" class="ghost-btn">重置</button>
         </div>
       </div>
 
-      <!-- Mark-85 Repulsor Combo Overdrive Banner -->
       <div id="combo-banner" class="combo-banner armor-plate" hidden aria-live="polite"></div>
 
       <div class="quiz-workspace">
         <div id="quiz-arena" class="quiz-arena" tabindex="-1"></div>
 
-        <aside class="quiz-matrix-card armor-plate" aria-label="题号矩阵与战绩遥测">
+        <aside class="quiz-matrix-card armor-plate" aria-label="题号矩阵">
           <div class="matrix-stats">
             <div class="m-stat">
               <span class="m-stat-val" id="stat-answered">0</span>
-              <span class="m-stat-lbl">已作答</span>
+              <span class="m-stat-lbl">已答</span>
             </div>
             <div class="m-stat">
               <span class="m-stat-val ok" id="stat-accuracy">—</span>
-              <span class="m-stat-lbl">命中率</span>
+              <span class="m-stat-lbl">正确率</span>
             </div>
             <div class="m-stat">
               <span class="m-stat-val gold" id="stat-best-combo">0</span>
@@ -208,16 +306,16 @@
     </section>
   </main>
 
-  <!-- Native Top-Layer Lightbox Dialog for High-Res PPT Engineering Diagrams -->
+  <!-- Native Top-Layer Lightbox Dialog -->
   <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
     <div class="lightbox-frame armor-plate">
       <div class="lightbox-bar">
         <p id="lightbox-caption" class="lightbox-caption"></p>
-        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图预览">
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M5 5l10 10M15 5L5 15" />
           </svg>
-          <span>关闭 [ESC]</span>
+          <span>ESC</span>
         </button>
       </div>
       <div class="lightbox-img-wrap">
@@ -227,11 +325,12 @@
   </dialog>
 
   <script src="assets/vendor/gsap.min.js"></script>
-  <script src="data/knowledge.js?v=8"></script>
-  <script src="data/questions.js?v=8"></script>
-  <script src="confetti.js?v=8"></script>
-  <script src="animations.js?v=8"></script>
-  <script src="app.js?v=8"></script>
-  <script type="module" src="stark-hero-3d.js?v=8"></script>
+  <script src="data/knowledge.js?v=9"></script>
+  <script src="data/questions.js?v=9"></script>
+  <script src="stark-audio.js?v=9"></script>
+  <script src="confetti.js?v=9"></script>
+  <script src="animations.js?v=9"></script>
+  <script src="app.js?v=9"></script>
+  <script type="module" src="stark-hero-3d.js?v=9"></script>
 </body>
 </html>

@@ -64,8 +64,8 @@ function mountStarkHeroBay(container, onJumpChapter) {
 
       <div class="bay-topbar">
         <div class="bay-title-cluster">
-          <span class="bay-wing-tag">STARK CHASSIS HOLOGRAM</span>
-          <h2 class="bay-heading">MK-85 红金机甲半剖透视总装舱</h2>
+          <span class="bay-wing-tag">MK-85</span>
+          <h2 class="bay-heading">整车动力透视舱</h2>
           <span id="bay-mode-code" class="bay-code-chip">DM-i / THS 80%</span>
         </div>
 
@@ -115,7 +115,6 @@ function mountStarkHeroBay(container, onJumpChapter) {
 
       <div class="bay-footer">
         <p id="bay-mode-desc" class="bay-desc">${MODES[currentMode].desc}</p>
-        <span class="bay-hint">移动鼠标微调全息视角 · 点击周边金色贾维斯模块卡直达对应讲次</span>
       </div>
     </div>
   `;

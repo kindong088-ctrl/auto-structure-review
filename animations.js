@@ -246,7 +246,7 @@
 
           <div class="bp-foot">
             <p class="bp-desc">${m.desc}</p>
-            <span class="bp-tip">点击底盘总成模块直达对应讲次</span>
+            
           </div>
         </div>
       `;
@@ -306,7 +306,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">交互实验台 · 1-1</span>
+              <span class="sim-pill">MK-1-1</span>
               <h4>${tab === 'adas' ? 'GB/T 40429-2021 驾驶自动化 L0–L5 边界测试仪' : '世界汽车工业四次变革中心转移图谱'}</h4>
             </div>
             <div class="sim-tabs">
@@ -475,7 +475,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">交互透视台 · 1-2</span>
+              <span class="sim-pill">MK-1-2</span>
               <h4>燃油四大组成 vs 纯电“驱动三合一”总成X光拆解</h4>
             </div>
             <div class="sim-tabs">
@@ -568,7 +568,7 @@
       <div class="sim-card">
         <div class="sim-top">
           <div class="sim-title-row">
-            <span class="sim-pill">动态剖面台 · 2-1</span>
+            <span class="sim-pill">MK-2-1</span>
             <h4>四冲程 720° 曲柄连杆运转 & VVT 气门重叠角调参器</h4>
           </div>
           <button type="button" class="sim-play-btn" data-action="toggle">${reducedMotion ? '播放动画' : '暂停动画'}</button>
@@ -798,7 +798,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">分步电控台 · 2-2</span>
+              <span class="sim-pill">MK-2-2</span>
               <h4>${tab === 'starter' ? '起动机吸拉/保持双线圈 1→2→3 切换电路' : '过量空气系数 λ 与三元催化转化效率实验'}</h4>
             </div>
             <div class="sim-tabs">
@@ -879,7 +879,7 @@
             </div>
             <div class="sim-controls">
               <label class="sim-slider">
-                <span>拖动过量空气系数 λ：<strong class="${Math.abs(lambda - 1) < 0.04 ? 'ok-txt' : 'warn-txt'}">${lambda.toFixed(2)}</strong>（${mixType}）</span>
+                <span>过量空气系数 λ：<strong class="${Math.abs(lambda - 1) < 0.04 ? 'ok-txt' : 'warn-txt'}">${lambda.toFixed(2)}</strong>（${mixType}）</span>
                 <input type="range" min="0.80" max="1.20" step="0.01" value="${lambda}" data-in="lam"/>
               </label>
             </div>
@@ -937,7 +937,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">微观电化学台 · 3-1</span>
+              <span class="sim-pill">MK-3-1</span>
               <h4>“摇椅电池” Li⁺ 穿隔膜机理 & BMS 水冷热管理沙盘</h4>
             </div>
             <div class="sim-tabs">
@@ -1024,7 +1024,7 @@
       <div class="sim-card">
         <div class="sim-top">
           <div class="sim-title-row">
-            <span class="sim-pill">电驱测控台 · 3-2</span>
+            <span class="sim-pill">MK-3-2</span>
             <h4>永磁同步电机旋转磁场 (n₀=60f/p) & 超温停机红线实测</h4>
           </div>
           <div class="sim-tabs">
@@ -1091,7 +1091,7 @@
           </div>
         </div>
         <div class="sim-mentor" id="s32-mentor">
-          <strong>老师同步解说：</strong>试着把电机温度拖到 80℃ 看看——80℃ 只是风扇高速散热，绝不会停机！真正降功率至0停机保护的红线是【驱动电机 ≥140℃】或【控制器散热基板 ≥85℃】（秒杀作业3-3原题）！
+          <strong>老师同步解说：</strong>80℃ 仅启动冷却风扇高速散热，绝不会停机！真正降功率至0停机保护的红线是【驱动电机 ≥140℃】或【控制器散热基板 ≥85℃】（秒杀作业3-3原题）！
         </div>
       </div>
     `;
@@ -1213,7 +1213,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">总线示波台 · 4-1</span>
+              <span class="sim-pill">MK-4-1</span>
               <h4>中央网关（Gateway）跨协议路由 & CAN差分 / LIN单线波形对比</h4>
             </div>
             <div class="sim-tabs">
@@ -1287,7 +1287,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">低压电器台 · 4-2</span>
+              <span class="sim-pill">MK-4-2</span>
               <h4>${tab === 'ac' ? 'R134a 空调制冷循环（冷凝散热 vs 蒸发吸热）' : '远近光防眩目百米照明 & 尾灯/制动灯增亮实测'}</h4>
             </div>
             <div class="sim-tabs">
@@ -1426,7 +1426,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">高压安全台 · 4-3</span>
+              <span class="sim-pill">MK-4-3</span>
               <h4>四步预充上电时序 & 12V 高压互锁（HVIL）/ MSD 故障注入实验</h4>
             </div>
             <div class="sim-tabs">
@@ -1532,7 +1532,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">机械传动台 · 5-1</span>
+              <span class="sim-pill">MK-5-1</span>
               <h4>DCT 双离合无缝换挡 & 差速器转弯内外轮转速方程 (n左+n右=2n壳)</h4>
             </div>
             <div class="sim-tabs">
@@ -1652,7 +1652,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">混联功率流台 · 5-2</span>
+              <span class="sim-pill">MK-5-2</span>
               <h4>混联电混（DM-i 5.0）四大工作模式离合器与油电耦合演示</h4>
             </div>
           </div>
@@ -1734,7 +1734,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">碰撞安全台 · 6-1</span>
+              <span class="sim-pill">MK-6-1</span>
               <h4>三段式安全车身 A段溃缩吸能 vs B段高强钢乘员舱防护仿真</h4>
             </div>
             <div class="sim-tabs">
@@ -1780,7 +1780,7 @@
 
           <div class="sim-controls">
             <label class="sim-slider">
-              <span>正面碰撞溃缩进程：<strong>${impact}%</strong>（拖动慢动作观察吸能）</span>
+              <span>正面碰撞溃缩进程：<strong>${impact}%</strong></span>
               <input type="range" min="0" max="100" step="2" value="${impact}" data-in="imp"/>
             </label>
           </div>
@@ -1843,7 +1843,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">底盘几何台 · 6-2</span>
+              <span class="sim-pill">MK-6-2</span>
               <h4>四轮定位四大几何参数投影 & 横向稳定杆过弯防侧倾对比</h4>
             </div>
             <button type="button" class="sim-tab ${hasBar ? 'active' : 'danger'}" data-bar="toggle">
@@ -1941,7 +1941,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">转向操控台 · 7-1</span>
+              <span class="sim-pill">MK-7-1</span>
               <h4>EPS 随车速可变助力曲线 & 线控四轮转向（SBW + 4WS）轨迹对比</h4>
             </div>
             <div class="sim-tabs">
@@ -2028,7 +2028,7 @@
       <div class="sim-card">
         <div class="sim-top">
           <div class="sim-title-row">
-            <span class="sim-pill">制动王牌台 · 7-2</span>
+            <span class="sim-pill">MK-7-2</span>
             <h4>车轮滑移率 S 附着系数曲线 & 双车紧急制动打方向避障实测</h4>
           </div>
           <button type="button" class="sim-play-btn" data-action="race">重播紧急制动避障实测</button>
@@ -2081,7 +2081,7 @@
 
         <div class="sim-controls">
           <label class="sim-slider">
-            <span>拖动滑移率 S = <strong id="s72-s-v">20%</strong> · 纵向制动力系数 φb=<strong id="s72-pb">0.92</strong> · 横向转向系数 φs=<strong id="s72-ps">0.78</strong></span>
+            <span>滑移率 S = <strong id="s72-s-v">20%</strong> · 纵向制动力系数 φb=<strong id="s72-pb">0.92</strong> · 横向转向系数 φs=<strong id="s72-ps">0.78</strong></span>
             <input type="range" min="0" max="100" step="1" value="20" data-in="slip"/>
           </label>
         </div>
@@ -2174,7 +2174,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">整车测功台 · 8-1</span>
+              <span class="sim-pill">MK-8-1</span>
               <h4>驱动力 Ft 与四大阻力平衡 (Ff+Fw+Fi+Fj) & 路面附着力上限测试</h4>
             </div>
             <div class="sim-tabs">
@@ -2223,7 +2223,7 @@
             </div>
           </div>
           <div class="sim-mentor">
-            <strong>老师同步解说：</strong>切换“冰雪路 φ=0.20”或拉高车速看看：空气阻力 Fw 随车速平方暴增，且【滚动阻力 Ff 与空气阻力 Fw 在任何行驶工况永远存在】；无论发动机马力多大，前进推力永远超不过地面附着力 FZ·φ！
+            <strong>老师同步解说：</strong>空气阻力 Fw 随车速平方暴增，且【滚动阻力 Ff 与空气阻力 Fw 在任何行驶工况永远存在】；无论发动机马力多大，前进推力永远超不过地面附着力 FZ·φ！
           </div>
         </div>
       `;
@@ -2273,7 +2273,7 @@
         <div class="sim-card">
           <div class="sim-top">
             <div class="sim-title-row">
-              <span class="sim-pill">操稳与平顺台 · 8-2</span>
+              <span class="sim-pill">MK-8-2</span>
               <h4>${tab === 'steer' ? '三种稳态转向特性 & ESP 单轮点刹防甩尾纠偏轨迹' : '人体全身振动敏感频率谱 (水平0.5–2Hz / 垂直4–12.5Hz)'}</h4>
             </div>
             <div class="sim-tabs">

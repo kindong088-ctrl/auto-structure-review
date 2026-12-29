@@ -1,15 +1,14 @@
 /**
- * STARK MARK-85 REPULSOR & MOLTEN GOLD FIREWORK ENGINE (60fps Canvas, Zero Dependencies)
- * - Fires molten titanium-gold sparks, candy-crimson armor shards & Arc-Reactor plasma cores
- *   with a J.A.R.V.I.S. concentric HUD reticle shockwave right from the answered option
- * - Upgrades to dual shoulder-pod cannons (Combo x3) & aerial chrysanthemum bursts (Combo x5/x10)
+ * STARK MARK-85 REPULSOR ENERGY BEAM STRIKE & MOLTEN GOLD FIREWORK ENGINE (60fps Canvas)
+ * - Fires high-energy Ice-Blue + Molten-Gold Repulsor Plasma Beam(s) directly piercing the answered option
+ * - Spawns armor shards, sparks, J.A.R.V.I.S. concentric reticle shockwaves & Combo aerial fireworks
  */
 (function () {
   const PALETTE = [
-    '#FFE082', // Bright Champagne Gold
+    '#FFE38E', // Bright Champagne Gold
     '#F5B942', // Brushed Titanium Gold
-    '#FF2A3C', // Mark-85 Hot-Rod Crimson
-    '#E11D2E', // Stark Armor Red
+    '#FF2E40', // Mark-85 Hot-Rod Crimson
+    '#D91829', // Stark Armor Red
     '#7CE8FF', // Arc-Reactor Ice Blue Plasma
     '#FFFDF7'  // Incandescent Core White
   ];
@@ -21,6 +20,7 @@
   const particles = [];
   const rings = [];
   const shells = [];
+  const beams = [];
 
   function prefersReducedMotion() {
     return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -47,29 +47,51 @@
     if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  function spawnRepulsorBeam(x1, y1, x2, y2) {
+    // Generate jagged lightning arc nodes along the beam path
+    const bolts = [];
+    const steps = 9;
+    for (let s = 0; s <= steps; s++) {
+      const t = s / steps;
+      const jitter = s === 0 || s === steps ? 0 : (Math.random() - 0.5) * 26;
+      bolts.push({
+        x: x1 + (x2 - x1) * t + jitter,
+        y: y1 + (y2 - y1) * t - jitter * 0.5
+      });
+    }
+    beams.push({
+      x1,
+      y1,
+      x2,
+      y2,
+      bolts,
+      life: 1.0,
+      decay: 0.045
+    });
+  }
+
   function spawnBurst(x, y, count, opts = {}) {
-    const spread = opts.spread ?? Math.PI * 0.88;
+    const spread = opts.spread ?? Math.PI * 0.9;
     const baseAngle = opts.baseAngle ?? -Math.PI / 2;
-    const speedMin = opts.speedMin ?? 6;
-    const speedMax = opts.speedMax ?? 15;
+    const speedMin = opts.speedMin ?? 6.2;
+    const speedMax = opts.speedMax ?? 15.5;
     const gravity = opts.gravity ?? 0.24;
 
-    // Concentric J.A.R.V.I.S. HUD reticle shockwave
     rings.push({
       x,
       y,
       r: 8,
-      maxR: opts.ringRadius ?? 96,
-      alpha: 0.88,
+      maxR: opts.ringRadius ?? 108,
+      alpha: 0.92,
       rot: Math.random() * Math.PI,
-      color: opts.ringColor || '#FFE082'
+      color: opts.ringColor || '#FFE38E'
     });
 
     for (let i = 0; i < count; i++) {
       const angle = baseAngle + (Math.random() - 0.5) * spread;
       const speed = speedMin + Math.random() * (speedMax - speedMin);
       const roll = Math.random();
-      const kind = roll < 0.5 ? 'shard' : roll < 0.82 ? 'spark' : 'star';
+      const kind = roll < 0.48 ? 'shard' : roll < 0.82 ? 'spark' : 'star';
       particles.push({
         x: x + (Math.random() - 0.5) * 28,
         y: y + (Math.random() - 0.5) * 14,
@@ -98,7 +120,7 @@
       vx: (Math.random() - 0.5) * 2.2,
       vy: -(12 + Math.random() * 3.5),
       targetY,
-      color: color || '#FFE082',
+      color: color || '#FFE38E',
       trail: []
     });
   }
@@ -108,7 +130,7 @@
       x: sh.x,
       y: sh.y,
       r: 8,
-      maxR: 132,
+      maxR: 136,
       alpha: 0.92,
       rot: 0,
       color: sh.color
@@ -130,7 +152,7 @@
         vRot: 0.12,
         tilt: 0,
         vTilt: 0.2,
-        color: i % 3 === 0 ? '#FFE082' : i % 5 === 0 ? '#7CE8FF' : sh.color,
+        color: i % 3 === 0 ? '#FFE38E' : i % 5 === 0 ? '#7CE8FF' : sh.color,
         alpha: 1,
         decay: 0.013 + Math.random() * 0.008,
         kind: i % 4 === 0 ? 'star' : 'spark'
@@ -159,12 +181,76 @@
     if (!ctx || !canvas) return;
     ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-    // J.A.R.V.I.S.Segmented HUD Reticle Shockwaves
+    // 1. Repulsor Energy Beams Piercing Target Option
+    for (let i = beams.length - 1; i >= 0; i--) {
+      const bm = beams[i];
+      bm.life -= bm.decay;
+      if (bm.life <= 0.01) {
+        beams.splice(i, 1);
+        continue;
+      }
+
+      ctx.save();
+      ctx.lineCap = 'round';
+
+      // Outer Molten-Gold Plasma Sheath
+      ctx.globalAlpha = bm.life * 0.42;
+      ctx.strokeStyle = '#F5B942';
+      ctx.lineWidth = 22 * bm.life;
+      ctx.beginPath();
+      ctx.moveTo(bm.x1, bm.y1);
+      ctx.lineTo(bm.x2, bm.y2);
+      ctx.stroke();
+
+      // Mid Ice-Blue Arc-Reactor Beam
+      ctx.globalAlpha = bm.life * 0.85;
+      ctx.strokeStyle = '#7CE8FF';
+      ctx.lineWidth = 9 * bm.life;
+      ctx.beginPath();
+      ctx.moveTo(bm.x1, bm.y1);
+      ctx.lineTo(bm.x2, bm.y2);
+      ctx.stroke();
+
+      // White-Hot Core Laser
+      ctx.globalAlpha = bm.life;
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 3.5 * bm.life;
+      ctx.beginPath();
+      ctx.moveTo(bm.x1, bm.y1);
+      ctx.lineTo(bm.x2, bm.y2);
+      ctx.stroke();
+
+      // Crackling Golden Lightning Tendril
+      ctx.globalAlpha = bm.life * 0.9;
+      ctx.strokeStyle = '#FFE38E';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      bm.bolts.forEach((pt, idx) => {
+        if (idx === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      });
+      ctx.stroke();
+
+      // Impact Plasma Flare at Target Option
+      const grad = ctx.createRadialGradient(bm.x2, bm.y2, 2, bm.x2, bm.y2, 56 * bm.life);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.35, '#7CE8FF');
+      grad.addColorStop(0.7, 'rgba(245, 185, 66, 0.55)');
+      grad.addColorStop(1, 'rgba(255, 46, 64, 0)');
+      ctx.globalAlpha = bm.life;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(bm.x2, bm.y2, 56 * bm.life, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // 2. J.A.R.V.I.S. Concentric HUD Reticle Shockwaves
     for (let i = rings.length - 1; i >= 0; i--) {
       const rg = rings[i];
       rg.r += (rg.maxR - rg.r) * 0.16;
-      rg.rot += 0.04;
-      rg.alpha -= 0.038;
+      rg.rot += 0.045;
+      rg.alpha -= 0.036;
       if (rg.alpha <= 0.01) {
         rings.splice(i, 1);
         continue;
@@ -174,21 +260,21 @@
       ctx.rotate(rg.rot);
       ctx.globalAlpha = rg.alpha;
       ctx.strokeStyle = rg.color;
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 2.2;
       ctx.setLineDash([14, 8]);
       ctx.beginPath();
       ctx.arc(0, 0, rg.r, 0, Math.PI * 2);
       ctx.stroke();
       ctx.setLineDash([]);
-      ctx.lineWidth = 1;
-      ctx.globalAlpha = rg.alpha * 0.6;
+      ctx.lineWidth = 1.1;
+      ctx.globalAlpha = rg.alpha * 0.65;
       ctx.beginPath();
-      ctx.arc(0, 0, rg.r * 0.68, 0, Math.PI * 2);
+      ctx.arc(0, 0, rg.r * 0.66, 0, Math.PI * 2);
       ctx.stroke();
       ctx.restore();
     }
 
-    // Rising Repulsor Shells
+    // 3. Rising Repulsor Firework Shells
     for (let i = shells.length - 1; i >= 0; i--) {
       const sh = shells[i];
       sh.trail.push({ x: sh.x, y: sh.y });
@@ -219,7 +305,7 @@
       }
     }
 
-    // Armor Shards & Molten Sparks
+    // 4. Armor Shards & Molten Gold Sparks
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.vx *= p.drag;
@@ -249,7 +335,6 @@
         ctx.stroke();
         ctx.restore();
       } else {
-        // Angled parallelogram armor shard
         ctx.save();
         ctx.translate(p.x, p.y);
         ctx.rotate(p.rot);
@@ -267,7 +352,7 @@
       }
     }
 
-    if (particles.length > 0 || rings.length > 0 || shells.length > 0) {
+    if (particles.length > 0 || rings.length > 0 || shells.length > 0 || beams.length > 0) {
       rafId = requestAnimationFrame(tick);
     } else {
       rafId = null;
@@ -284,22 +369,36 @@
     const rect = el
       ? el.getBoundingClientRect()
       : { left: window.innerWidth / 2 - 40, top: window.innerHeight / 2, width: 80, height: 32 };
-    const cx = rect.left + Math.min(rect.width * 0.35, 170);
+    const cx = rect.left + Math.min(rect.width * 0.38, 190);
     const cy = rect.top + rect.height * 0.5;
 
     if (prefersReducedMotion()) {
-      rings.push({ x: cx, y: cy, r: 10, maxR: 58, alpha: 0.75, rot: 0, color: '#FFE082' });
+      rings.push({ x: cx, y: cy, r: 10, maxR: 58, alpha: 0.75, rot: 0, color: '#FFE38E' });
       startLoop();
       return;
     }
 
-    const baseCount = streak >= 5 ? 78 : streak >= 3 ? 62 : 48;
+    // Launch Repulsor Energy Beam from the Dynamic Arc Reactor widget (or top-right gauntlet) straight into the answered option!
+    const reactorEl = document.getElementById('stark-reactor-core');
+    if (reactorEl) {
+      const rBox = reactorEl.getBoundingClientRect();
+      spawnRepulsorBeam(rBox.left + rBox.width / 2, rBox.top + rBox.height / 2, cx, cy);
+    } else {
+      spawnRepulsorBeam(window.innerWidth * 0.85, 42, cx, cy);
+    }
+
+    // On Combo >= 3, fire a second synchronized Left-Palm Repulsor Beam!
+    if (streak >= 3) {
+      spawnRepulsorBeam(24, window.innerHeight * 0.72, cx, cy);
+    }
+
+    const baseCount = streak >= 5 ? 82 : streak >= 3 ? 64 : 50;
     spawnBurst(cx, cy, baseCount, {
       spread: Math.PI * 0.96,
       baseAngle: -Math.PI * 0.5,
-      speedMin: 6,
-      speedMax: 14.5,
-      ringColor: streak >= 3 ? '#7CE8FF' : '#FFE082'
+      speedMin: 6.2,
+      speedMax: 15,
+      ringColor: '#7CE8FF'
     });
 
     if (streak === 3 || streak === 5 || (streak >= 10 && streak % 5 === 0)) {
@@ -311,7 +410,7 @@
         speedMin: 10.5,
         speedMax: 19,
         gravity: 0.22,
-        ringColor: '#FF2A3C'
+        ringColor: '#FF2E40'
       });
       spawnBurst(w - 36, h - 28, 42, {
         baseAngle: -Math.PI * 0.68,
@@ -319,15 +418,15 @@
         speedMin: 10.5,
         speedMax: 19,
         gravity: 0.22,
-        ringColor: '#FFE082'
+        ringColor: '#FFE38E'
       });
     }
 
     if (streak === 5 || (streak >= 10 && streak % 5 === 0)) {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      spawnAerialShell(w * 0.28, h * 0.23, '#FFE082');
-      spawnAerialShell(w * 0.72, h * 0.21, '#FF2A3C');
+      spawnAerialShell(w * 0.28, h * 0.23, '#FFE38E');
+      spawnAerialShell(w * 0.72, h * 0.21, '#FF2E40');
       if (streak >= 10) {
         spawnAerialShell(w * 0.5, h * 0.17, '#7CE8FF');
       }
@@ -337,11 +436,11 @@
   }
 
   function getComboMeta(streak) {
-    if (streak >= 10) return { level: 'legend', label: `MK-85 COMBO ×${streak}`, tag: '斯塔克首席总工 · 方舟反应堆全功率礼花齐射' };
-    if (streak >= 5) return { level: 'epic', label: `MK-85 COMBO ×${streak}`, tag: '掌心集束炮全开 · 空中红金礼花弹已解锁' };
-    if (streak >= 3) return { level: 'hot', label: `MK-85 COMBO ×${streak}`, tag: '火力锁定 · 双肩微型彩炮齐鸣' };
-    if (streak === 2) return { level: 'warm', label: `COMBO ×2`, tag: '反应堆充能中 · 再对 1 题触发双肩彩炮' };
-    return { level: 'hit', label: 'TARGET HIT', tag: '精准命中核心考点' };
+    if (streak >= 10) return { level: 'legend', label: `UNIBEAM ×${streak}`, tag: '方舟反应堆超载满贯' };
+    if (streak >= 5) return { level: 'epic', label: `UNIBEAM ×${streak}`, tag: '胸口集束炮已解锁' };
+    if (streak >= 3) return { level: 'hot', label: `COMBO ×${streak}`, tag: '双掌集束齐射' };
+    if (streak === 2) return { level: 'warm', label: `COMBO ×2`, tag: '反应堆充能中' };
+    return { level: 'hit', label: 'DIRECT HIT', tag: '命中' };
   }
 
   window.ConfettiFX = {
