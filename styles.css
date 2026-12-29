@@ -152,7 +152,7 @@ select {
 }
 
 /* ==========================================================================
-   1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT OVERLAY
+   1. ROG / GUNDAM-GRADE 2.35s FULL-SCREEN IRON MAN MECHA ASSEMBLY OVERLAY
    ========================================================================== */
 .faceplate-boot {
   position: fixed;
@@ -162,68 +162,40 @@ select {
   overflow: hidden;
 }
 
-.fp-half {
+.fp-backdrop {
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 58%;
+  inset: 0;
+  background: radial-gradient(820px 560px at 50% 46%, #180509 0%, #040102 82%);
+}
+
+.fp-shake-stage {
+  position: absolute;
+  inset: -24px;
   will-change: transform;
 }
 
-.fp-upper {
-  top: 0;
-  z-index: 2;
-}
-
-.fp-lower {
-  bottom: 0;
-  z-index: 1;
-}
-
-.fp-svg {
+.fp-master-svg {
   width: 100%;
   height: 100%;
   display: block;
 }
 
+html.boot-lock,
+html.boot-lock body {
+  overflow: hidden !important;
+}
+
+.cad-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.fp-cad-layer {
+  filter: drop-shadow(0 0 6px rgba(245, 185, 66, 0.55));
+}
+
 .fp-eyes {
-  opacity: 0.15;
-  filter: drop-shadow(0 0 20px #7CE8FF) drop-shadow(0 0 42px #7CE8FF);
-}
-
-.fp-hud-status {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  transform: translate(-50%, -50%);
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  opacity: 0;
-}
-
-.fp-hud-ring {
-  width: 84px;
-  height: 84px;
-  border-radius: 50%;
-  border: 2px dashed #7CE8FF;
-  box-shadow: 0 0 24px rgba(124, 232, 255, 0.65), inset 0 0 18px rgba(124, 232, 255, 0.45);
-}
-
-.fp-hud-txt {
-  font-family: var(--font-mono);
-  font-size: 0.92rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  padding: 5px 18px;
-  clip-path: var(--chamfer-hex-btn);
-  background: rgba(10, 3, 5, 0.9);
-  border: 1px solid #7CE8FF;
-  color: #E0FAFF;
-  text-shadow: 0 0 12px #7CE8FF;
-  white-space: nowrap;
+  filter: drop-shadow(0 0 18px #7CE8FF) drop-shadow(0 0 40px #00A8FF);
 }
 
 /* ==========================================================================

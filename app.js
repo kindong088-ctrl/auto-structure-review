@@ -74,16 +74,25 @@
   }
 
   // =========================================================================
-  // 1. MARK-85 GOLDEN FACEPLATE SLAM-DOWN BOOT CEREMONY (1.2s GSAP)
+  // 1. ROG / GUNDAM-GRADE 2.35s FULL-SCREEN IRON MAN MECHA ASSEMBLY SEQUENCE
   // =========================================================================
   let faceplateTl = null;
   function playFaceplateBoot(withAudio) {
     const bootEl = document.getElementById('faceplate-boot');
-    const upper = document.getElementById('fp-upper');
-    const lower = document.getElementById('fp-lower');
+    const backdrop = document.getElementById('fp-backdrop');
+    const shakeStage = document.getElementById('fp-shake-stage');
+    const cadLines = bootEl ? bootEl.querySelectorAll('.cad-line') : [];
+    const pieces = bootEl ? bootEl.querySelectorAll('.fp-piece') : [];
     const eyes = document.getElementById('fp-eyes');
-    const hudStatus = document.getElementById('fp-hud-status');
-    if (!bootEl || !upper || !lower || !window.gsap) {
+    const anamorphic = document.getElementById('fp-anamorphic');
+    const shockRing = document.getElementById('fp-shock-ring');
+    const sparks = document.getElementById('fp-sparks');
+    const exitTop = document.getElementById('fp-exit-top');
+    const exitBot = document.getElementById('fp-exit-bottom');
+    const exitLeft = document.getElementById('fp-exit-left');
+    const exitRight = document.getElementById('fp-exit-right');
+
+    if (!bootEl || !pieces.length || !window.gsap) {
       if (bootEl) bootEl.hidden = true;
       return;
     }
@@ -94,29 +103,123 @@
     }
 
     bootEl.hidden = false;
+    document.documentElement.classList.add('boot-lock');
     if (withAudio && window.StarkAudio) {
-      window.StarkAudio.playFaceplateSlam();
+      window.StarkAudio.unlockAndPlayBootIfRunning();
+      window.StarkAudio.playMechaAssemblySequence();
+    } else if (window.StarkAudio) {
+      // Plays automatically if browser AudioContext is already unlocked
+      window.StarkAudio.playMechaAssemblySequence();
     }
 
     const g = window.gsap;
+    const seekParam = new URLSearchParams(window.location.search).get('bootT');
+
     faceplateTl = g.timeline({
       onComplete: () => {
-        bootEl.hidden = true;
-        faceplateTl = null;
+        if (seekParam === null) {
+          bootEl.hidden = true;
+          document.documentElement.classList.remove('boot-lock');
+          faceplateTl = null;
+        }
       }
     });
 
+    // Reset all mechanical rails, CAD paths, and sub-assemblies
     faceplateTl
-      .set(upper, { y: 0, yPercent: -105 })
-      .set(lower, { y: 0, yPercent: 105 })
-      .set(eyes, { opacity: 0.1 })
-      .set(hudStatus, { opacity: 0, scale: 0.86 })
-      .to([upper, lower], { y: 0, yPercent: 0, duration: 0.28, ease: 'power4.in' })
-      .to(eyes, { opacity: 1, duration: 0.16, ease: 'power2.out' })
-      .to(hudStatus, { opacity: 1, scale: 1, duration: 0.2, ease: 'back.out(1.6)' }, '<')
-      .to(hudStatus, { opacity: 0, scale: 1.08, duration: 0.2, ease: 'power2.in' }, '+=0.38')
-      .to(upper, { y: 0, yPercent: -106, duration: 0.36, ease: 'power3.inOut' }, '<')
-      .to(lower, { y: 0, yPercent: 106, duration: 0.36, ease: 'power3.inOut' }, '<');
+      .set(backdrop, { autoAlpha: 1 })
+      .set(shakeStage, { x: 0, y: 0 })
+      .set([exitTop, exitBot, exitLeft, exitRight], { x: 0, y: 0, autoAlpha: 1 })
+      .set(cadLines, { strokeDashoffset: 1, autoAlpha: 1 })
+      .set(eyes, { autoAlpha: 0.04 })
+      .set(anamorphic, { autoAlpha: 0, scaleX: 0.06, scaleY: 1, svgOrigin: '720 410' })
+      .set(shockRing, { autoAlpha: 0, attr: { r: 36, 'stroke-width': 14 } })
+      .set(sparks, { autoAlpha: 0, scale: 0.48, svgOrigin: '720 445' });
+
+    pieces.forEach((p) => {
+      g.set(p, {
+        x: Number(p.dataset.fx || 0),
+        y: Number(p.dataset.fy || 0),
+        rotation: Number(p.dataset.fr || 0),
+        svgOrigin: '720 450',
+        autoAlpha: 0
+      });
+    });
+
+    // PHASE 1 (0.00s -> 0.84s): 56 High-Speed Golden & Crimson CAD Laser Lines Draw-On
+    faceplateTl.to(
+      cadLines,
+      {
+        strokeDashoffset: 0,
+        duration: 0.52,
+        stagger: { amount: 0.34, from: 'center' },
+        ease: 'power2.inOut'
+      },
+      0
+    );
+
+    // PHASE 2 (0.60s -> 0.98s): 14 Multi-Plane 3D Armor Sub-Assemblies High-Velocity Inbound Fly-In
+    faceplateTl.to(pieces, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 0.60);
+    faceplateTl.to(
+      pieces,
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        duration: 0.38,
+        stagger: { amount: 0.06, from: 'edges' },
+        ease: 'power4.in'
+      },
+      0.60
+    );
+
+    // PHASE 3 (0.98s -> 1.24s): "砰——铿！！" Heavy Camera Shake + Seam Shockwave + 28 Radial Sparks
+    faceplateTl
+      .to(shakeStage, { x: -16, y: 12, duration: 0.038, ease: 'power2.out' }, 0.98)
+      .to(shakeStage, { x: 14, y: -10, duration: 0.042, ease: 'none' }, 1.018)
+      .to(shakeStage, { x: -9, y: 7, duration: 0.042, ease: 'none' }, 1.06)
+      .to(shakeStage, { x: 6, y: -4, duration: 0.045, ease: 'none' }, 1.102)
+      .to(shakeStage, { x: 0, y: 0, duration: 0.06, ease: 'power2.out' }, 1.147)
+      .to(
+        shockRing,
+        {
+          autoAlpha: 0.95,
+          duration: 0.03
+        },
+        0.98
+      )
+      .to(
+        shockRing,
+        {
+          autoAlpha: 0,
+          attr: { r: 790, 'stroke-width': 1.2 },
+          duration: 0.42,
+          ease: 'power2.out'
+        },
+        1.01
+      )
+      .to(sparks, { autoAlpha: 1, duration: 0.02 }, 0.98)
+      .to(sparks, { autoAlpha: 0, scale: 1.58, duration: 0.38, ease: 'power3.out' }, 1.0)
+      .to(cadLines, { autoAlpha: 0.14, duration: 0.22 }, 1.02);
+
+    // PHASE 4 (1.24s -> 1.84s): High-Voltage Optic Ignition & Marvel Horizontal Anamorphic Flare
+    faceplateTl
+      .to(eyes, { autoAlpha: 1, duration: 0.14, ease: 'power3.out' }, 1.24)
+      .to(anamorphic, { autoAlpha: 1, scaleX: 1, duration: 0.24, ease: 'expo.out' }, 1.27);
+
+    // PHASE 5 (1.84s -> 2.34s): 4-Way Mechanical Armor Rail Parting into Cockpit
+    faceplateTl
+      .to(anamorphic, { autoAlpha: 0, scaleY: 0.15, duration: 0.16, ease: 'power2.in' }, 1.82)
+      .to(cadLines, { autoAlpha: 0, duration: 0.14 }, 1.82)
+      .to(exitTop, { y: -560, duration: 0.48, ease: 'power3.inOut' }, 1.84)
+      .to(exitBot, { y: 520, duration: 0.48, ease: 'power3.inOut' }, 1.84)
+      .to(exitLeft, { x: -780, duration: 0.48, ease: 'power3.inOut' }, 1.86)
+      .to(exitRight, { x: 780, duration: 0.48, ease: 'power3.inOut' }, 1.86)
+      .to(backdrop, { autoAlpha: 0, duration: 0.36, ease: 'power2.inOut' }, 1.96);
+
+    if (seekParam !== null && !Number.isNaN(parseFloat(seekParam))) {
+      faceplateTl.pause(parseFloat(seekParam));
+    }
   }
 
   // =========================================================================
