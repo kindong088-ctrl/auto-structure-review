@@ -1,8 +1,8 @@
 /**
- * Auto Structure & Principles Review — Showroom Application Controller (v3)
- * - Strictly 2 Modules: 知识图解与串联 (17 Mentor-Guided Lectures + 18 Interactive Animations + Annotated Formulas)
- *                       真题练习 (134 Uniform Questions + Option-Origin Confetti Cannon & Combo Streak)
- * - Zero page numbers · Offline LaTeX-to-HTML Math Renderer · View Transitions + Focus Routing
+ * STARK INDUSTRIES MARK-85 — Helmet Cockpit Controller, GSAP Mecha Choreography & J.A.R.V.I.S. Decoder (v6)
+ * - Strictly 2 Core Modules: 知识图解与串联 (17 Mentor-Guided Lectures + 3D Cutaway Supercar + 17 Holographic Testbenches)
+ *                            真题练习 (134 Uniform Questions + Repulsor Molten-Gold Fireworks & Combo Overdrive)
+ * - GSAP Mechanical Armor Assembly + J.A.R.V.I.S. Character Scramble Decode · Zero Page Numbers · Offline Math Engine
  */
 (function () {
   'use strict';
@@ -10,18 +10,20 @@
   const KB = window.KNOWLEDGE_BASE;
   const QB = window.QUESTION_BANK || [];
   const CHAPTER_ORDER = KB.modules.flatMap((m) => m.ppts);
+  const REDUCED_MOTION =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const state = {
-    view: 'knowledge', // 'knowledge' | 'quiz'
+    view: 'knowledge',
     chainId: KB.masterChains[0].id,
     chapterCode: '1-1',
     quizSet: 'ALL',
     quizType: 'ALL',
-    quizMode: 'card', // 'card' | 'list'
+    quizMode: 'card',
     shuffledIds: null,
     currentIdx: 0,
-    answers: {}, // { [qId]: { userVal, isCorrect } }
-    multiDraft: {}, // { [qId]: Set<string> }
+    answers: {},
+    multiDraft: {},
     combo: 0,
     bestCombo: 0
   };
@@ -54,17 +56,94 @@
       .replace(/"/g, '&quot;');
   }
 
-  /** Highlights 【...】 PPT red-highlighted phrases in Porsche Guards Red */
   function formatRedText(str) {
     return esc(str).replace(/【([^】]+)】/g, '<span class="hl-red">$1</span>');
   }
 
-  /** Smooth SPA View Transition wrapper with concurrency safety & programmatic focus routing */
+  // =========================================================================
+  // J.A.R.V.I.S. KINETIC CHARACTER SCRAMBLE DECODER + GSAP MECHA CHOREOGRAPHY
+  // =========================================================================
+  const HUD_GLYPHS = '⬡◈01ΔΣΩX79⚡';
+  const activeTimers = new WeakMap();
+
+  function scrambleDecodeText(el, finalText, durationMs = 320) {
+    if (!el || !finalText) return;
+    el.setAttribute('aria-label', finalText);
+    if (REDUCED_MOTION) {
+      el.textContent = finalText;
+      return;
+    }
+    const prev = activeTimers.get(el);
+    if (prev) cancelAnimationFrame(prev);
+
+    const chars = Array.from(finalText);
+    const start = performance.now();
+
+    function frame(now) {
+      const p = Math.min(1, (now - start) / durationMs);
+      const lockedCount = Math.floor(p * chars.length);
+      let buf = '';
+      for (let i = 0; i < chars.length; i++) {
+        if (chars[i] === ' ' || i < lockedCount) {
+          buf += chars[i];
+        } else {
+          buf += HUD_GLYPHS[(i + Math.floor(now / 28)) % HUD_GLYPHS.length];
+        }
+      }
+      el.textContent = buf;
+      if (p < 1) {
+        activeTimers.set(el, requestAnimationFrame(frame));
+      } else {
+        el.textContent = finalText;
+      }
+    }
+    activeTimers.set(el, requestAnimationFrame(frame));
+  }
+
+  function playMechaStageChoreography(rootEl) {
+    if (!rootEl || REDUCED_MOTION || !window.gsap) return;
+    const g = window.gsap;
+
+    // 1. Golden Laser Scanbar Sweep
+    const scanbar = document.getElementById('mecha-scanbar');
+    if (scanbar) {
+      g.killTweensOf(scanbar);
+      g.fromTo(
+        scanbar,
+        { y: 64, autoAlpha: 0.95 },
+        { y: Math.min(window.innerHeight, 680), autoAlpha: 0, duration: 0.48, ease: 'power2.out' }
+      );
+    }
+
+    // 2. Mechanical Armor Plate Staggered Lock-In (capped total stagger < 260ms)
+    const panels = rootEl.querySelectorAll(
+      '.stage-header, .mentor-box, .red-card, .sim-card, .formula-card, .k-block, .q-card'
+    );
+    if (panels.length) {
+      const subset = Array.from(panels).slice(0, 10);
+      g.killTweensOf(subset);
+      g.fromTo(
+        subset,
+        { y: 12, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.32,
+          stagger: 0.026,
+          ease: 'power3.out',
+          clearProps: 'transform,visibility,opacity'
+        }
+      );
+    }
+  }
+
   let activeVT = null;
   function runTransition(updateFn, focusEl) {
-    if (document.startViewTransition) {
+    if (document.startViewTransition && !REDUCED_MOTION) {
       if (activeVT && typeof activeVT.skipTransition === 'function') {
-        try { activeVT.skipTransition(); } catch (_) {}
+        try {
+          activeVT.skipTransition();
+        } catch (_) {}
       }
       const vt = document.startViewTransition(() => {
         updateFn();
@@ -176,7 +255,7 @@
         } else if (cmd === '\\quad') {
           out += '<span class="m-sep"></span>';
         } else if (cmd === '\\Big' || cmd === '\\left' || cmd === '\\right') {
-          // Next delimiter char renders naturally
+          // Next delimiter renders naturally
         } else if (LATEX_SYMBOLS[cmd]) {
           out += LATEX_SYMBOLS[cmd];
         } else {
@@ -231,7 +310,13 @@
       quizHudPill.hidden = isK;
 
       if (isK) {
-        if (opts.chapterCode) selectChapter(opts.chapterCode, false);
+        if (opts.chapterCode) {
+          state.chapterCode = opts.chapterCode;
+          persist();
+          renderSidebar();
+          renderChapterStage();
+        }
+        playMechaStageChoreography(document.getElementById('chapter-stage'));
       } else {
         if (opts.quizSet !== undefined) {
           state.quizSet = opts.quizSet;
@@ -239,11 +324,12 @@
           state.shuffledIds = null;
           state.currentIdx = 0;
           document.getElementById('quiz-set-select').value = state.quizSet;
-          document.querySelectorAll('[data-qtype]').forEach((x) =>
-            x.classList.toggle('active', x.dataset.qtype === 'ALL')
-          );
+          document
+            .querySelectorAll('[data-qtype]')
+            .forEach((x) => x.classList.toggle('active', x.dataset.qtype === 'ALL'));
         }
         renderQuizAll();
+        playMechaStageChoreography(document.getElementById('quiz-arena'));
       }
       window.scrollTo({ top: 0, behavior: 'instant' });
     };
@@ -255,7 +341,7 @@
   tabQuiz.addEventListener('click', () => switchView('quiz'));
 
   // =========================================================================
-  // PART 1: KNOWLEDGE CHAINS, SIDEBAR & MENTOR-GUIDED LECTURE STAGE
+  // PART 1: CHAINS, HEXAGONAL SUIT-POD ARMORY & COCKPIT LECTURE STAGE
   // =========================================================================
   function renderChains() {
     const tabsEl = document.getElementById('chain-tabs');
@@ -280,8 +366,8 @@
         (n) => `
       <button type="button" class="chain-node" data-goto="${n.goto}">
         <div class="chain-node-head">
-          <span class="chain-stage-pill">${esc(n.stage)}</span>
-          <span class="chain-goto-tag">直达 ${esc(n.goto)} →</span>
+          <span class="chain-stage-pill">◈ ${esc(n.stage)}</span>
+          <span class="chain-goto-tag">MK-${esc(n.goto)} ▸</span>
         </div>
         <div class="chain-node-title">${esc(n.title)}</div>
         <div class="chain-compare-line"><strong>燃油：</strong>${esc(n.ice)}</div>
@@ -307,15 +393,18 @@
 
     listEl.innerHTML = KB.modules
       .map(
-        (m) => `
+        (m, mIdx) => `
       <div class="mod-group">
-        <p class="mod-group-title">${esc(m.name)}</p>
+        <p class="mod-group-title">BAY 0${mIdx + 1} // ${esc(m.name)}</p>
         ${m.ppts
           .map((code) => {
             const ch = KB.chapters[code];
             return `
           <button type="button" class="chap-btn ${code === state.chapterCode ? 'active' : ''}" data-code="${code}">
-            <span class="chap-code">${esc(code)}</span>
+            <svg class="hex-pod-svg" viewBox="0 0 42 36" aria-hidden="true">
+              <polygon class="hex-pod-poly" points="10,2 32,2 40,18 32,34 10,34 2,18" />
+              <text x="21" y="22" text-anchor="middle" class="hex-pod-txt">${esc(code)}</text>
+            </svg>
             <span>${esc(ch.title)}</span>
           </button>`;
           })
@@ -326,7 +415,7 @@
 
     mobSel.innerHTML = CHAPTER_ORDER.map((code) => {
       const ch = KB.chapters[code];
-      return `<option value="${code}" ${code === state.chapterCode ? 'selected' : ''}>${esc(code)} · ${esc(ch.title)}</option>`;
+      return `<option value="${code}" ${code === state.chapterCode ? 'selected' : ''}>MK-${esc(code)} · ${esc(ch.title)}</option>`;
     }).join('');
 
     listEl.querySelectorAll('[data-code]').forEach((b) =>
@@ -338,16 +427,15 @@
   function selectChapter(code, scrollToStage) {
     if (!KB.chapters[code]) return;
     const stageEl = document.getElementById('chapter-stage');
-    const update = () => {
-      state.chapterCode = code;
-      persist();
-      renderSidebar();
-      renderChapterStage();
-      if (scrollToStage) {
-        stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    };
-    runTransition(update, stageEl);
+    state.chapterCode = code;
+    persist();
+    renderSidebar();
+    renderChapterStage();
+    playMechaStageChoreography(stageEl);
+    stageEl.focus({ preventScroll: true });
+    if (scrollToStage) {
+      stageEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   }
 
   function renderDiagramsHTML(diagrams) {
@@ -363,7 +451,7 @@
             </div>
             <figcaption class="diag-cap">
               <span>${esc(d.caption)}</span>
-              <span class="diag-zoom-hint">放大查看</span>
+              <span class="diag-zoom-hint">[全息放大]</span>
             </figcaption>
           </figure>`
           )
@@ -375,7 +463,7 @@
   function renderFormulasHTML(formulas) {
     if (!formulas || !formulas.length) return '';
     return `
-      <h3 class="sec-heading"><span class="sec-dot"></span>核心工程公式与全字母物理释义</h3>
+      <h3 class="sec-heading"><span class="sec-dot"></span>核心工程公式反应堆与全字母物理释义</h3>
       <div class="formulas-stack">
         ${formulas
           .map(
@@ -417,24 +505,29 @@
     const nextCode = idx < CHAPTER_ORDER.length - 1 ? CHAPTER_ORDER[idx + 1] : null;
 
     stageEl.innerHTML = `
-      <header class="stage-header">
+      <span class="hud-corner tl" aria-hidden="true"></span>
+      <span class="hud-corner tr" aria-hidden="true"></span>
+      <span class="hud-corner bl" aria-hidden="true"></span>
+      <span class="hud-corner br" aria-hidden="true"></span>
+
+      <header class="stage-header" data-watermark="MK // ${esc(ch.code)}">
         <div class="stage-title-row">
-          <span class="stage-code-pill">${esc(ch.code)}</span>
-          <h1 class="stage-title">${esc(ch.title)}</h1>
+          <span class="stage-code-pill" id="stage-code-decode">MK-${esc(ch.code)}</span>
+          <h1 class="stage-title" id="stage-title-decode">${esc(ch.title)}</h1>
         </div>
         <button type="button" class="stage-practice-btn" data-practice-set="${esc(ch.quizSet)}">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6.5 10.2l2.3 2.3 4.8-5" />
-            <rect x="2.5" y="2.5" width="15" height="15" rx="3.5" />
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2" />
+            <circle cx="10" cy="10" r="2.2" fill="currentColor" />
           </svg>
-          <span>练本讲配套真题</span>
+          <span>启动本讲真题靶场</span>
         </button>
       </header>
 
-      <!-- Teacher Engineering Pain-Point Lead-In -->
+      <!-- J.A.R.V.I.S. Engineering Pain-Point Lead-In -->
       <div class="mentor-box">
         <span class="mentor-icon" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M10 2.5a5.5 5.5 0 0 1 3.5 9.7c-.6.5-1 1.2-1 2v.8h-5v-.8c0-.8-.4-1.5-1-2A5.5 5.5 0 0 1 10 2.5Z" />
             <path d="M8 17.5h4" />
           </svg>
@@ -445,14 +538,16 @@
       </div>
 
       <!-- PPT Red Highlights -->
-      <h3 class="sec-heading"><span class="sec-dot is-red"></span>课件标红必背核心</h3>
+      <h3 class="sec-heading"><span class="sec-dot is-red"></span>课件标红战甲核心</h3>
       <div class="reds-grid">
         ${ch.reds
           .map(
             (r) => `
           <div class="red-card">
             <div class="red-card-title">
-              <svg width="14" height="14" viewBox="0 0 20 20" fill="#FF3B30" aria-hidden="true"><circle cx="10" cy="10" r="6"/></svg>
+              <svg width="13" height="13" viewBox="0 0 20 20" fill="#FFE38E" aria-hidden="true">
+                <polygon points="10,2 18,10 10,18 2,10" />
+              </svg>
               <span>${esc(r.label)}</span>
             </div>
             <p class="red-card-val">${formatRedText(r.val)}</p>
@@ -461,7 +556,7 @@
           .join('')}
       </div>
 
-      <!-- Dedicated Interactive Lecture Simulator (100% 17-Lecture Coverage) -->
+      <!-- Dedicated Interactive Lecture Holographic Simulator -->
       <div id="chapter-sim-container" class="chapter-sim-mount"></div>
 
       <!-- Engineering Formulas with Every Letter's Chinese Meaning -->
@@ -478,7 +573,7 @@
               ? `
             <div class="mentor-box is-pitfall">
               <span class="mentor-icon" aria-hidden="true">
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M10 3.2L2.6 16.2h14.8L10 3.2Z" />
                   <path d="M10 8.2v3.8M10 14.3h.01" />
                 </svg>
@@ -532,7 +627,7 @@
       <!-- Teacher Handoff to Next Lecture -->
       <div class="mentor-box is-next">
         <span class="mentor-icon" aria-hidden="true">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
             <path d="M4 10h12M11.5 5.5L16 10l-4.5 4.5" />
           </svg>
         </span>
@@ -543,18 +638,21 @@
 
       <footer class="stage-footer-nav">
         <button type="button" class="nav-step-btn" ${prevCode ? `data-nav="${prevCode}"` : 'disabled'}>
-          ← 上一讲${prevCode ? `：${esc(prevCode)} ${esc(KB.chapters[prevCode].title)}` : ''}
+          ◂ 上一讲${prevCode ? `：${esc(prevCode)} ${esc(KB.chapters[prevCode].title)}` : ''}
         </button>
         <button type="button" class="stage-practice-btn" data-practice-set="${esc(ch.quizSet)}">
-          去刷本讲配套真题 →
+          去刷本讲配套真题 ▸
         </button>
         <button type="button" class="nav-step-btn" ${nextCode ? `data-nav="${nextCode}"` : 'disabled'}>
-          下一讲${nextCode ? `：${esc(nextCode)} ${esc(KB.chapters[nextCode].title)}` : ''} →
+          下一讲${nextCode ? `：${esc(nextCode)} ${esc(KB.chapters[nextCode].title)}` : ''} ▸
         </button>
       </footer>
     `;
 
-    // Mount dedicated chapter interactive animation
+    // J.A.R.V.I.S. Kinetic Scramble Decode on Code & Lecture Title
+    scrambleDecodeText(document.getElementById('stage-code-decode'), `MK-${ch.code}`, 240);
+    scrambleDecodeText(document.getElementById('stage-title-decode'), ch.title, 340);
+
     if (window.AutoAnimations && ch.simId) {
       window.AutoAnimations.mountChapterSim(
         ch.simId,
@@ -562,7 +660,6 @@
       );
     }
 
-    // Bind diagram lightbox zoom
     stageEl.querySelectorAll('[data-zoom-src]').forEach((card) => {
       const open = () => openLightbox(card.dataset.zoomSrc, card.dataset.zoomCap);
       card.addEventListener('click', open);
@@ -574,12 +671,10 @@
       });
     });
 
-    // Bind Prev/Next lecture navigation
     stageEl.querySelectorAll('[data-nav]').forEach((btn) =>
       btn.addEventListener('click', () => selectChapter(btn.dataset.nav, true))
     );
 
-    // Bind Jump to Practice
     stageEl.querySelectorAll('[data-practice-set]').forEach((btn) =>
       btn.addEventListener('click', () =>
         switchView('quiz', { quizSet: btn.dataset.practiceSet })
@@ -630,21 +725,21 @@
         if (matched) {
           hits.push({
             code,
-            title: `${code} ${ch.title}`,
+            title: `MK-${code} ${ch.title}`,
             snip: matched.replace(/【|】/g, '').slice(0, 72)
           });
         }
       }
 
       if (!hits.length) {
-        dd.innerHTML = `<div class="search-hit"><div class="search-hit-snip">未找到匹配考点，请尝试其他关键词</div></div>`;
+        dd.innerHTML = `<div class="search-hit"><div class="search-hit-snip">未检索到匹配考点，请更换关键词</div></div>`;
       } else {
         dd.innerHTML = hits
           .slice(0, 8)
           .map(
             (h) => `
           <button type="button" class="search-hit" data-hit="${h.code}">
-            <div class="search-hit-top"><span>${esc(h.title)}</span><span>查看 →</span></div>
+            <div class="search-hit-top"><span>${esc(h.title)}</span><span>锁定 ▸</span></div>
             <div class="search-hit-snip">${esc(h.snip)}…</div>
           </button>`
           )
@@ -683,7 +778,6 @@
 
   document.getElementById('lightbox-close').addEventListener('click', () => dialogEl.close());
 
-  // Mandatory fallback for browsers without declarative closedby="any" support
   if (!('closedBy' in HTMLDialogElement.prototype)) {
     dialogEl.addEventListener('click', (event) => {
       if (event.target !== dialogEl) return;
@@ -698,15 +792,8 @@
   }
 
   // =========================================================================
-  // PART 2: UNIFORM 134-QUESTION PRACTICE ENGINE + CONFETTI & COMBO STREAK
+  // PART 2: UNIFORM 134-QUESTION PRACTICE ENGINE + REPULSOR CONFETTI & COMBO
   // =========================================================================
-  const TYPE_LABELS = {
-    single: '单选题',
-    multiple: '多选题',
-    boolean: '判断题',
-    fill: '填空题'
-  };
-
   function initQuizControls() {
     const sel = document.getElementById('quiz-set-select');
     const sets = [];
@@ -773,22 +860,17 @@
       renderQuizAll();
     });
 
-    // Keyboard shortcuts in single-card quiz mode (IME safe)
     document.addEventListener('keydown', (e) => {
       if (state.view !== 'quiz' || state.quizMode !== 'card' || e.isComposing) return;
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
       const list = getFilteredQuestions(true);
       if (!list.length) return;
-      if (e.key === 'ArrowRight') {
-        if (state.currentIdx < list.length - 1) {
-          state.currentIdx++;
-          renderQuizAll();
-        }
-      } else if (e.key === 'ArrowLeft') {
-        if (state.currentIdx > 0) {
-          state.currentIdx--;
-          renderQuizAll();
-        }
+      if (e.key === 'ArrowRight' && state.currentIdx < list.length - 1) {
+        state.currentIdx++;
+        renderQuizAll();
+      } else if (e.key === 'ArrowLeft' && state.currentIdx > 0) {
+        state.currentIdx--;
+        renderQuizAll();
       }
     });
   }
@@ -853,7 +935,7 @@
   function updateComboBanner() {
     const banner = document.getElementById('combo-banner');
     const hudCombo = document.getElementById('hud-combo');
-    hudCombo.textContent = `连对 ×${state.combo}`;
+    hudCombo.textContent = `COMBO ×${state.combo}`;
 
     if (state.combo < 2 || !window.ConfettiFX) {
       banner.hidden = true;
@@ -861,9 +943,9 @@
     }
     const meta = window.ConfettiFX.getComboMeta(state.combo);
     banner.hidden = false;
-    banner.className = `combo-banner is-${meta.level} combo-pop`;
+    banner.className = `combo-banner armor-plate is-${meta.level} combo-pop`;
     banner.innerHTML = `
-      <span class="combo-badge">${esc(meta.label)}</span>
+      <span class="combo-badge">⬡ ${esc(meta.label)}</span>
       <span class="combo-tag">${esc(meta.tag)}</span>
     `;
   }
@@ -928,7 +1010,7 @@
         ${
           !answered
             ? `<div class="q-submit-row">
-                 <button type="button" class="primary-btn" data-msubmit="${q.id}">确认提交多选答案</button>
+                 <button type="button" class="primary-btn" data-msubmit="${q.id}">锁定提交多选答案</button>
                </div>`
             : ''
         }`;
@@ -952,7 +1034,7 @@
         ${
           !answered
             ? `<div class="q-submit-row">
-                 <button type="button" class="primary-btn" data-fsubmit="${q.id}">提交填空答案</button>
+                 <button type="button" class="primary-btn" data-fsubmit="${q.id}">锁定提交填空答案</button>
                </div>`
             : ''
         }`;
@@ -963,10 +1045,10 @@
       <div class="q-explain ${rec.isCorrect ? '' : 'is-wrong'}">
         <div class="exp-head">
           <span class="exp-verdict">
-            ${rec.isCorrect ? '✓ 回答正确！' : `✗ 本题需留意 · 标准答案：${esc(formatStandardAnswer(q))}`}
+            ${rec.isCorrect ? '⬡ TARGET HIT · 回答正确' : `⚠ 偏差校准 · 标准答案：${esc(formatStandardAnswer(q))}`}
           </span>
           <button type="button" class="exp-jump-btn" data-jump-lec="${esc(q.lectureCode)}">
-            回看 ${esc(q.lectureTitle)} 图解动画 →
+            调出 ${esc(q.lectureTitle)} 全息动画 ▸
           </button>
         </div>
         <p class="exp-text">${esc(q.explanation)}</p>
@@ -977,19 +1059,21 @@
       state.quizMode === 'card'
         ? `
       <div class="q-nav-bar">
-        <button type="button" class="nav-step-btn" data-qprev="1" ${idx === 0 ? 'disabled' : ''}>← 上一题</button>
-        <button type="button" class="nav-step-btn" data-qnext="1" ${idx >= total - 1 ? 'disabled' : ''}>下一题 →</button>
+        <button type="button" class="nav-step-btn" data-qprev="1" ${idx === 0 ? 'disabled' : ''}>◂ 上一题</button>
+        <button type="button" class="nav-step-btn" data-qnext="1" ${idx >= total - 1 ? 'disabled' : ''}>下一题 ▸</button>
       </div>`
         : '';
 
     return `
       <article class="q-card" id="qcard-${q.id}">
+        <span class="hud-corner tl" aria-hidden="true"></span>
+        <span class="hud-corner tr" aria-hidden="true"></span>
         <div class="q-meta">
           <div class="q-badges">
-            <span class="q-type-tag">${esc(TYPE_LABELS[q.type] || q.type)}</span>
+            <span class="q-type-tag">${esc(q.type)}</span>
             <span class="q-set-tag">${esc(q.set)}</span>
           </div>
-          <span class="q-index-tag">第 ${idx + 1} / ${total} 题</span>
+          <span class="q-index-tag">TARGET ${idx + 1} / ${total}</span>
         </div>
         <h2 class="q-stem">${esc(q.stem)}</h2>
         ${bodyHTML}
@@ -1006,7 +1090,7 @@
 
     const totalAnswered = Object.keys(state.answers).length;
     const totalCorrect = Object.values(state.answers).filter((a) => a.isCorrect).length;
-    document.getElementById('hud-score').textContent = `已练 ${totalAnswered} / ${QB.length}`;
+    document.getElementById('hud-score').textContent = `${totalAnswered} / ${QB.length}`;
     document.getElementById('stat-answered').textContent = `${totalAnswered}/${QB.length}`;
     document.getElementById('stat-accuracy').textContent =
       totalAnswered > 0 ? `${Math.round((totalCorrect / totalAnswered) * 100)}%` : '—';
@@ -1040,7 +1124,6 @@
       })
       .join('');
 
-    // Bind Single / Boolean option clicks
     arena.querySelectorAll('[data-pick]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const q = QB.find((x) => x.id === Number(btn.dataset.qid));
@@ -1050,7 +1133,6 @@
       })
     );
 
-    // Bind Multiple-choice option toggles & submit
     arena.querySelectorAll('[data-mpick]').forEach((btn) =>
       btn.addEventListener('click', () => {
         const qid = Number(btn.dataset.qid);
@@ -1076,7 +1158,6 @@
       })
     );
 
-    // Bind Fill-in-the-blank submit & Enter key (with IME composition guard)
     const submitFill = (qid, triggerBtn) => {
       const q = QB.find((x) => x.id === qid);
       if (!q) return;
@@ -1102,7 +1183,6 @@
       })
     );
 
-    // Bind Prev / Next & Lecture Jump
     arena.querySelectorAll('[data-qprev]').forEach((b) =>
       b.addEventListener('click', () => {
         if (state.currentIdx > 0) {
@@ -1125,7 +1205,6 @@
       )
     );
 
-    // Bind Matrix Grid Jump
     matrixGrid.querySelectorAll('[data-mjump]').forEach((b) =>
       b.addEventListener('click', () => {
         const targetIdx = Number(b.dataset.mjump);
@@ -1141,20 +1220,29 @@
   }
 
   // =========================================================================
-  // BOOTSTRAP
+  // BOOTSTRAP & 3D HERO MOUNT HANDSHAKE
   // =========================================================================
+  function mountHeroBay() {
+    const heroEl = document.getElementById('vehicle-blueprint-mount');
+    if (window.StarkHero3D) {
+      window.StarkHero3D.mountStarkHeroBay(heroEl, (code) => selectChapter(code, true));
+    } else if (window.AutoAnimations) {
+      window.AutoAnimations.initVehicleBlueprint(heroEl, (code) => selectChapter(code, true));
+    }
+  }
+
   function boot() {
-    if (window.AutoAnimations) {
-      window.AutoAnimations.initVehicleBlueprint(
-        document.getElementById('vehicle-blueprint-mount'),
-        (code) => selectChapter(code, true)
-      );
+    if (window.StarkHero3D) {
+      mountHeroBay();
+    } else {
+      window.addEventListener('stark-hero-ready', mountHeroBay, { once: true });
     }
     renderChains();
     renderSidebar();
     renderChapterStage();
     initSearch();
     initQuizControls();
+    playMechaStageChoreography(document.getElementById('chapter-stage'));
   }
 
   boot();

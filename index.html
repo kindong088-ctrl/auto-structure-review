@@ -4,63 +4,95 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#07090E" />
-  <title>汽车构造与原理 · 数字工程图解与真题实训</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B111B' stroke='%2338BDF8' stroke-width='2'/%3E%3Cpath d='M6 19h20M9 19l3-6h8l3 6' fill='none' stroke='%2338BDF8' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='10.5' cy='20.5' r='2.5' fill='%23FF3B30'/%3E%3Ccircle cx='21.5' cy='20.5' r='2.5' fill='%23FF3B30'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <meta name="theme-color" content="#090304" />
+  <title>汽车构造与原理 · STARK MK-85 红金机甲驾驶舱</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='18,2 33,10 33,26 18,34 3,26 3,10' fill='%2328080D' stroke='%23FFE082' stroke-width='2.2'/%3E%3Cpolygon points='11,9 25,9 28,16 23,28 13,28 8,16' fill='%23D91829' stroke='%23F5B942' stroke-width='1.4'/%3E%3Cpolygon points='11.5,15.5 16,17.2 12,19' fill='%237CE8FF'/%3E%3Cpolygon points='24.5,15.5 20,17.2 24,19' fill='%237CE8FF'/%3E%3C/svg%3E" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./assets/vendor/three.module.min.js"
+    }
+  }
+  </script>
+  <link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
-  <!-- Sticky Digital Engineering Showroom Command Bar -->
+  <!-- Ambient J.A.R.V.I.S. Helmet Peripheral Reticles -->
+  <div class="hud-backdrop" aria-hidden="true">
+    <svg class="hud-rings-svg" viewBox="0 0 800 800" fill="none">
+      <circle cx="400" cy="400" r="350" stroke="#F5B942" stroke-opacity="0.09" stroke-width="1" stroke-dasharray="16 8 3 8" class="ring-spin-slow" />
+      <circle cx="400" cy="400" r="275" stroke="#E11D2E" stroke-opacity="0.13" stroke-width="1.6" stroke-dasharray="44 18" class="ring-spin-rev" />
+      <circle cx="400" cy="400" r="195" stroke="#FFE082" stroke-opacity="0.07" stroke-width="1" stroke-dasharray="4 10" />
+    </svg>
+  </div>
+
+  <!-- GSAP Mechanical Laser Scan Sweep Bar -->
+  <div id="mecha-scanbar" class="mecha-scanbar" aria-hidden="true"></div>
+
+  <!-- =================================================================== -->
+  <!-- STARK MARK-85 HELMET VISOR TOP HUD RIM & ARC-REACTOR COMMAND DECK   -->
+  <!-- =================================================================== -->
   <header class="topbar">
+    <!-- Fighter-Helmet Azimuth Compass Strip -->
+    <div class="visor-compass-bar" aria-hidden="true">
+      <span>-045° ─── -030° ─── -015°</span>
+      <span class="visor-center-code">⬡ STARK INDUSTRIES // MK-85 AUTOMOTIVE VISOR // ARC CORE: 3.2 GJ/s ⬡</span>
+      <span>+015° ─── +030° ─── +045°</span>
+    </div>
+
     <div class="topbar-inner">
       <div class="brand">
-        <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 17.5h20M6.5 17.5l3-6.5h9l3 6.5" />
-            <circle cx="8.5" cy="18.5" r="2.3" fill="#FF3B30" stroke="none" />
-            <circle cx="19.5" cy="18.5" r="2.3" fill="#FF3B30" stroke="none" />
-            <path d="M11 8h6" stroke="#38BDF8" />
+        <!-- Multi-Coil Rotating Mark-85 Chest Arc-Reactor -->
+        <span class="arc-emblem" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none">
+            <polygon points="24,2 44,13 44,35 24,46 4,35 4,13" fill="#22070B" stroke="#F5B942" stroke-width="2" />
+            <circle cx="24" cy="24" r="15.5" stroke="#FFE082" stroke-opacity="0.7" stroke-width="2.2" stroke-dasharray="5 3.2" class="arc-ring-rot" />
+            <polygon points="24,11 35,30 13,30" fill="rgba(124,232,255,0.16)" stroke="#7CE8FF" stroke-width="1.4" />
+            <circle cx="24" cy="24" r="5.5" fill="#7CE8FF" fill-opacity="0.35" />
+            <circle cx="24" cy="24" r="3.2" fill="#E0FAFF" />
           </svg>
         </span>
         <div class="brand-copy">
-          <span class="brand-title">汽车构造与原理</span>
-          <span class="brand-meta">17讲全动画串讲 · 134道真题</span>
+          <div class="brand-title-row">
+            <span class="brand-title" id="brand-main-title">汽车构造与原理</span>
+            <span class="stark-mark-tag">MARK-85</span>
+          </div>
+          <span class="brand-meta">17讲红金机甲串讲 · 18套全息实验舱 · 134道真题靶场</span>
         </div>
       </div>
 
-      <!-- Strictly Two Core Parts Switcher -->
+      <!-- Strictly Two Core Modules — Interlocking Candy-Red & Titanium-Gold Wing Blades -->
       <nav class="main-switch" aria-label="两大核心模块切换">
         <button type="button" id="tab-knowledge" class="switch-btn active" data-view="knowledge">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="3" width="6" height="6" rx="1.5" />
-            <rect x="11.5" y="3" width="6" height="6" rx="1.5" />
-            <rect x="7" y="11.5" width="6" height="5.5" rx="1.5" />
-            <path d="M5.5 9v2.5h9V9" />
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="10,1.8 17.8,6.2 17.8,13.8 10,18.2 2.2,13.8 2.2,6.2" />
+            <circle cx="10" cy="10" r="2.8" />
           </svg>
           <span>知识图解与串联</span>
           <span class="switch-badge">17讲</span>
         </button>
         <button type="button" id="tab-quiz" class="switch-btn" data-view="quiz">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M6.5 10.2l2.3 2.3 4.8-5" />
-            <rect x="2.5" y="2.5" width="15" height="15" rx="3.5" />
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10" cy="10" r="7.2" />
+            <path d="M10 2.5v3.2M10 14.3v3.2M2.5 10h3.2M14.3 10h3.2" />
+            <circle cx="10" cy="10" r="2" fill="currentColor" />
           </svg>
           <span>真题练习</span>
           <span class="switch-badge">134题</span>
         </button>
       </nav>
 
-      <!-- Right Showroom Search / Live Combo Telemetry -->
+      <!-- J.A.R.V.I.S. Tactical Search & Combat Combo Telemetry -->
       <div class="topbar-tools">
         <div id="knowledge-search-box" class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="9" cy="9" r="5.8" />
             <path d="M13.5 13.5L17 17" />
           </svg>
           <input
             type="search"
             id="global-search"
-            placeholder="搜考点 / 标红词 / 公式 (按 /)"
+            placeholder="检索考点 / 标红词 / 公式 [/]"
             autocomplete="off"
             aria-label="搜索课程知识点与公式"
           />
@@ -68,24 +100,31 @@
         </div>
 
         <div id="quiz-hud-pill" class="quiz-hud-pill" hidden>
-          <span id="hud-combo" class="hud-combo">连对 ×0</span>
-          <span id="hud-score" class="hud-score">已练 0 / 134</span>
+          <span id="hud-combo" class="hud-combo">COMBO ×0</span>
+          <span id="hud-score" class="hud-score">0 / 134</span>
         </div>
       </div>
     </div>
+    <div class="topbar-gold-trim" aria-hidden="true"></div>
   </header>
 
   <!-- =================================================================== -->
-  <!-- PART 1: 知识图解与串联 (Mentor-Guided Showroom + 18 Animations)     -->
+  <!-- PART 1: 知识图解与串联 (3D Cutaway Supercar + Hexagonal Cockpit)    -->
   <!-- =================================================================== -->
   <main id="view-knowledge" class="view-container active" tabindex="-1">
-    <!-- Top Interactive Whole-Vehicle Energy Flow Blueprint + 4 Master Chains -->
-    <section class="showroom-overview" aria-label="整车透视能量流与四大串联主线">
-      <div id="vehicle-blueprint-mount"></div>
+    <section class="stark-holo-deck" aria-label="3D红金机甲半剖跑车与四大跨章主线">
+      <!-- Real-Time PBR 3D Metallic Red-Gold Cutaway Supercar + J.A.R.V.I.S. Radar Pins -->
+      <div id="vehicle-blueprint-mount" class="holo-bay-wrap"></div>
 
-      <div class="chains-panel">
+      <!-- Horizontal 4-Stage Interlocking Armor Chevron Conduits -->
+      <div class="chains-panel armor-plate">
+        <span class="hud-corner tl" aria-hidden="true"></span>
+        <span class="hud-corner tr" aria-hidden="true"></span>
         <div class="chains-bar">
-          <h2 class="chains-heading">全书跨章节四大串联主线</h2>
+          <div class="chains-title-group">
+            <span class="gold-diamond" aria-hidden="true"></span>
+            <h2 class="chains-heading">全书跨章节四大动力与控制主线</h2>
+          </div>
           <div id="chain-tabs" class="chain-tabs" role="tablist" aria-label="四大知识串联主线"></div>
         </div>
         <p id="chain-lead" class="chain-lead"></p>
@@ -93,9 +132,13 @@
       </div>
     </section>
 
-    <!-- Main 2-Column Showroom Workspace: Left 17-Lecture Navigator + Right Mentor Stage -->
+    <!-- Main Cockpit Workspace: Left Hexagonal Suit-Pod Armory + Right Cut-Corner Main Screen -->
     <section class="knowledge-workspace" aria-label="17讲名师导学与交互图解">
-      <aside class="chapter-sidebar" aria-label="课程章节目录">
+      <aside class="chapter-sidebar armor-plate" aria-label="六边形战甲舱位章节导航">
+        <div class="armory-rail-head" aria-hidden="true">
+          <span class="armory-rail-dot"></span>
+          <span>HALL OF ARMOR // 17 PODS</span>
+        </div>
         <div class="sidebar-mobile-bar">
           <label for="mobile-chapter-select" class="sr-only">选择讲次</label>
           <select id="mobile-chapter-select" class="mobile-select"></select>
@@ -103,17 +146,16 @@
         <div id="chapter-nav-list" class="chapter-nav-list"></div>
       </aside>
 
-      <article id="chapter-stage" class="chapter-stage" tabindex="-1" aria-live="polite"></article>
+      <article id="chapter-stage" class="chapter-stage armor-plate" tabindex="-1" aria-live="polite"></article>
     </section>
   </main>
 
   <!-- =================================================================== -->
-  <!-- PART 2: 真题练习 (134 Uniform Questions + Confetti Cannon & Combo)  -->
+  <!-- PART 2: 真题练习 (134 Uniform Questions + Repulsor Gold Fireworks)  -->
   <!-- =================================================================== -->
   <main id="view-quiz" class="view-container" hidden tabindex="-1">
-    <section class="quiz-shell" aria-label="134道课程作业真题练习">
-      <!-- Filter & Mode Command Strip -->
-      <div class="quiz-toolbar">
+    <section class="quiz-shell" aria-label="134道课程作业真题靶场">
+      <div class="quiz-toolbar armor-plate">
         <div class="quiz-filters">
           <label class="filter-select-wrap">
             <span class="sr-only">按作业筛选</span>
@@ -139,14 +181,13 @@
         </div>
       </div>
 
-      <!-- Combo Celebration Banner (Appears dynamically on streak >= 2) -->
-      <div id="combo-banner" class="combo-banner" hidden aria-live="polite"></div>
+      <!-- Mark-85 Repulsor Combo Overdrive Banner -->
+      <div id="combo-banner" class="combo-banner armor-plate" hidden aria-live="polite"></div>
 
-      <!-- Quiz Workspace: Main Question Arena + Right Question Matrix -->
       <div class="quiz-workspace">
         <div id="quiz-arena" class="quiz-arena" tabindex="-1"></div>
 
-        <aside class="quiz-matrix-card" aria-label="题号导航与实时统计">
+        <aside class="quiz-matrix-card armor-plate" aria-label="题号矩阵与战绩遥测">
           <div class="matrix-stats">
             <div class="m-stat">
               <span class="m-stat-val" id="stat-answered">0</span>
@@ -154,11 +195,11 @@
             </div>
             <div class="m-stat">
               <span class="m-stat-val ok" id="stat-accuracy">—</span>
-              <span class="m-stat-lbl">正确率</span>
+              <span class="m-stat-lbl">命中率</span>
             </div>
             <div class="m-stat">
               <span class="m-stat-val gold" id="stat-best-combo">0</span>
-              <span class="m-stat-lbl">最高连对</span>
+              <span class="m-stat-lbl">最高连击</span>
             </div>
           </div>
           <div id="quiz-matrix-grid" class="matrix-grid"></div>
@@ -169,14 +210,14 @@
 
   <!-- Native Top-Layer Lightbox Dialog for High-Res PPT Engineering Diagrams -->
   <dialog id="lightbox-dialog" class="lightbox-dialog" closedby="any" aria-labelledby="lightbox-caption">
-    <div class="lightbox-frame">
+    <div class="lightbox-frame armor-plate">
       <div class="lightbox-bar">
         <p id="lightbox-caption" class="lightbox-caption"></p>
         <button type="button" id="lightbox-close" class="lightbox-close" aria-label="关闭大图预览">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
             <path d="M5 5l10 10M15 5L5 15" />
           </svg>
-          <span>关闭 (Esc)</span>
+          <span>关闭 [ESC]</span>
         </button>
       </div>
       <div class="lightbox-img-wrap">
@@ -185,10 +226,12 @@
     </div>
   </dialog>
 
-  <script src="data/knowledge.js?v=4"></script>
-  <script src="data/questions.js?v=4"></script>
-  <script src="confetti.js?v=4"></script>
-  <script src="animations.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="data/knowledge.js?v=8"></script>
+  <script src="data/questions.js?v=8"></script>
+  <script src="confetti.js?v=8"></script>
+  <script src="animations.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+  <script type="module" src="stark-hero-3d.js?v=8"></script>
 </body>
 </html>

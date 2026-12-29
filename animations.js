@@ -98,19 +98,19 @@
       bev: {
         label: '纯电驱动',
         code: 'BEV DRIVE',
-        color: '#38BDF8',
+        color: '#F5B942',
         desc: '动力电池包输出高压直流 → 四步预充与高压配电 → MCU (IGBT) 逆变为三相交流 → 永磁同步电机经单级减速差速驱动车轮'
       },
       regen: {
         label: '制动能量回馈',
         code: 'REGEN BRAKE',
-        color: '#34D399',
+        color: '#3AE89C',
         desc: '松加速踏板或制动滑行 → 车轮反拖电机变为发电机 → MCU 整流升压逆向回充动力电池（铁律：一旦 ABS 介入调节立即停止回馈）'
       },
       phev: {
         label: '混联四模式协同',
         code: 'DM-i / THS 80%',
-        color: '#FF3B30',
+        color: '#FF2A3C',
         desc: '当前主流混联架构（占约80%）：低速纯电、亏电串联增程发电、急加速油电并联同驱、高速发动机直驱避免二次能量转换损耗'
       },
       ice: {
@@ -152,12 +152,12 @@
             <svg class="bp-svg" viewBox="0 0 920 264" role="img" aria-label="整车底盘透视与能量流向交互图">
               <defs>
                 <linearGradient id="bpBodyFill" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.05"/>
-                  <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.11"/>
-                  <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.04"/>
+                  <stop offset="0%" stop-color="#F5B942" stop-opacity="0.05"/>
+                  <stop offset="50%" stop-color="#F5B942" stop-opacity="0.11"/>
+                  <stop offset="100%" stop-color="#F5B942" stop-opacity="0.04"/>
                 </linearGradient>
                 <pattern id="bpGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#38BDF8" stroke-opacity="0.07" stroke-width="0.8"/>
+                  <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#F5B942" stroke-opacity="0.07" stroke-width="0.8"/>
                 </pattern>
               </defs>
 
@@ -165,14 +165,14 @@
 
               <!-- Aerodynamic Chassis Silhouette -->
               <path d="M98,58 C168,36 300,32 480,32 C655,32 775,44 826,70 C856,85 868,108 868,132 C868,156 856,179 826,194 C775,220 655,232 480,232 C300,232 168,228 98,206 C64,193 48,166 48,132 C48,98 64,71 98,58 Z"
-                    fill="url(#bpBodyFill)" stroke="#38BDF8" stroke-opacity="0.32" stroke-width="1.5"/>
+                    fill="url(#bpBodyFill)" stroke="#F5B942" stroke-opacity="0.32" stroke-width="1.5"/>
               <path d="M245,54 C330,46 530,46 645,58 L615,206 C530,218 330,218 245,210 Z"
-                    fill="none" stroke="#9FB0C7" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 4"/>
+                    fill="none" stroke="#E4CBB0" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="4 4"/>
 
               <!-- Axles -->
-              <line x1="204" y1="42" x2="204" y2="222" stroke="#64748B" stroke-width="4.5"/>
-              <line x1="700" y1="42" x2="700" y2="222" stroke="#64748B" stroke-width="4.5"/>
-              <line x1="204" y1="132" x2="700" y2="132" stroke="#475569" stroke-width="3" stroke-dasharray="6 5"/>
+              <line x1="204" y1="42" x2="204" y2="222" stroke="#B68A56" stroke-width="4.5"/>
+              <line x1="700" y1="42" x2="700" y2="222" stroke="#B68A56" stroke-width="4.5"/>
+              <line x1="204" y1="132" x2="700" y2="132" stroke="#8C583A" stroke-width="3" stroke-dasharray="6 5"/>
 
               <!-- 4 Tire Assemblies -->
               <g class="bp-hotspot" data-jump="6-2" tabindex="0" role="button" aria-label="跳转 6-2 行驶系统与子午线轮胎">
@@ -320,42 +320,42 @@
               ? `
             <div class="sim-viewport">
               <svg viewBox="0 0 760 200" class="sim-svg">
-                <rect x="0" y="34" width="760" height="132" fill="#0B111B"/>
-                <line x1="0" y1="34" x2="760" y2="34" stroke="#334155" stroke-width="2"/>
-                <line x1="0" y1="166" x2="760" y2="166" stroke="#334155" stroke-width="2"/>
-                <line x1="0" y1="100" x2="760" y2="100" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="18 14"/>
+                <rect x="0" y="34" width="760" height="132" fill="#110507"/>
+                <line x1="0" y1="34" x2="760" y2="34" stroke="#5C2229" stroke-width="2"/>
+                <line x1="0" y1="166" x2="760" y2="166" stroke="#5C2229" stroke-width="2"/>
+                <line x1="0" y1="100" x2="760" y2="100" stroke="#F5B942" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="18 14"/>
 
                 <!-- Perception Radar Waves -->
                 ${Array.from({ length: lv.radar })
                   .map(
                     (_, i) => `
                   <path d="M ${310 + i * 32},${72 - i * 8} A ${42 + i * 24} ${32 + i * 16} 0 0 1 ${310 + i * 32},${128 + i * 8}"
-                        fill="none" stroke="${isAuto ? '#34D399' : '#38BDF8'}" stroke-opacity="${0.75 - i * 0.1}" stroke-width="2.5"/>
+                        fill="none" stroke="${isAuto ? '#3AE89C' : '#F5B942'}" stroke-opacity="${0.75 - i * 0.1}" stroke-width="2.5"/>
                 `
                   )
                   .join('')}
                 ${
                   level >= 3
-                    ? `<circle cx="240" cy="100" r="${52 + level * 8}" fill="none" stroke="#34D399" stroke-opacity="0.28" stroke-dasharray="6 4" stroke-width="1.8"/>`
+                    ? `<circle cx="240" cy="100" r="${52 + level * 8}" fill="none" stroke="#3AE89C" stroke-opacity="0.28" stroke-dasharray="6 4" stroke-width="1.8"/>`
                     : ''
                 }
 
                 <!-- Subject Car -->
-                <rect x="175" y="74" width="130" height="52" rx="14" fill="#152033" stroke="${isAuto ? '#34D399' : '#38BDF8'}" stroke-width="2.2"/>
-                <rect x="252" y="81" width="32" height="38" rx="6" fill="#38BDF8" fill-opacity="0.22"/>
-                <text x="226" y="105" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">${lv.l}</text>
+                <rect x="175" y="74" width="130" height="52" rx="14" fill="#2B0B12" stroke="${isAuto ? '#3AE89C' : '#F5B942'}" stroke-width="2.2"/>
+                <rect x="252" y="81" width="32" height="38" rx="6" fill="#F5B942" fill-opacity="0.22"/>
+                <text x="226" y="105" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">${lv.l}</text>
 
                 <!-- Lead Target Car -->
-                <rect x="560" y="76" width="116" height="48" rx="12" fill="#1E293B" stroke="#94A3B8" stroke-width="1.5"/>
-                <text x="618" y="104" text-anchor="middle" fill="#CBD5E1" font-size="12">前向目标车</text>
+                <rect x="560" y="76" width="116" height="48" rx="12" fill="#361017" stroke="#D6B48C" stroke-width="1.5"/>
+                <text x="618" y="104" text-anchor="middle" fill="#F3E1C8" font-size="12">前向目标车</text>
 
                 <!-- Steering Wheel HUD -->
                 <g transform="translate(82, 100)">
-                  <circle cx="0" cy="0" r="34" fill="#0F172A" stroke="${isAuto ? '#34D399' : '#FBBF24'}" stroke-width="3"/>
-                  <circle cx="0" cy="0" r="8" fill="${isAuto ? '#34D399' : '#FBBF24'}"/>
-                  <line x1="-30" y1="0" x2="30" y2="0" stroke="#94A3B8" stroke-width="3"/>
-                  <line x1="0" y1="0" x2="0" y2="30" stroke="#94A3B8" stroke-width="3"/>
-                  <text x="0" y="52" text-anchor="middle" fill="${isAuto ? '#34D399' : '#FBBF24'}" font-size="11" font-weight="700">
+                  <circle cx="0" cy="0" r="34" fill="#1E080C" stroke="${isAuto ? '#3AE89C' : '#FBBF24'}" stroke-width="3"/>
+                  <circle cx="0" cy="0" r="8" fill="${isAuto ? '#3AE89C' : '#FBBF24'}"/>
+                  <line x1="-30" y1="0" x2="30" y2="0" stroke="#D6B48C" stroke-width="3"/>
+                  <line x1="0" y1="0" x2="0" y2="30" stroke="#D6B48C" stroke-width="3"/>
+                  <text x="0" y="52" text-anchor="middle" fill="${isAuto ? '#3AE89C' : '#FBBF24'}" font-size="11" font-weight="700">
                     ${lv.hands ? '驾驶员主责手扶' : '系统自动驾驶域'}
                   </text>
                 </g>
@@ -380,28 +380,28 @@
               : `
             <div class="sim-viewport">
               <svg viewBox="0 0 760 190" class="sim-svg">
-                <rect x="0" y="0" width="760" height="190" fill="#0B111B"/>
+                <rect x="0" y="0" width="760" height="190" fill="#110507"/>
                 <!-- Stylized Region Nodes -->
                 <g>
-                  <circle cx="190" cy="96" r="30" fill="#131E30" stroke="${sh.x2 === 190 ? '#FF3B30' : '#475569'}" stroke-width="2.2"/>
-                  <text x="190" y="94" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">美国</text>
-                  <text x="190" y="110" text-anchor="middle" fill="#9FB0C7" font-size="10">底特律流水线</text>
+                  <circle cx="190" cy="96" r="30" fill="#250A0F" stroke="${sh.x2 === 190 ? '#FF2A3C' : '#8C583A'}" stroke-width="2.2"/>
+                  <text x="190" y="94" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">美国</text>
+                  <text x="190" y="110" text-anchor="middle" fill="#E4CBB0" font-size="10">底特律流水线</text>
 
-                  <circle cx="420" cy="78" r="30" fill="#131E30" stroke="${sh.x2 === 420 ? '#FF3B30' : '#475569'}" stroke-width="2.2"/>
-                  <text x="420" y="76" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">欧洲</text>
-                  <text x="420" y="92" text-anchor="middle" fill="#9FB0C7" font-size="10">发源与多样化</text>
+                  <circle cx="420" cy="78" r="30" fill="#250A0F" stroke="${sh.x2 === 420 ? '#FF2A3C' : '#8C583A'}" stroke-width="2.2"/>
+                  <text x="420" y="76" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">欧洲</text>
+                  <text x="420" y="92" text-anchor="middle" fill="#E4CBB0" font-size="10">发源与多样化</text>
 
-                  <circle cx="680" cy="102" r="28" fill="#131E30" stroke="${sh.x2 === 680 ? '#FF3B30' : '#475569'}" stroke-width="2.2"/>
-                  <text x="680" y="100" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">日本</text>
-                  <text x="680" y="116" text-anchor="middle" fill="#9FB0C7" font-size="10">丰田精益生产</text>
+                  <circle cx="680" cy="102" r="28" fill="#250A0F" stroke="${sh.x2 === 680 ? '#FF2A3C' : '#8C583A'}" stroke-width="2.2"/>
+                  <text x="680" y="100" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">日本</text>
+                  <text x="680" y="116" text-anchor="middle" fill="#E4CBB0" font-size="10">丰田精益生产</text>
 
-                  <circle cx="575" cy="126" r="32" fill="#131E30" stroke="${sh.x2 === 595 ? '#FF3B30' : '#475569'}" stroke-width="2.4"/>
-                  <text x="575" y="123" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">中国</text>
-                  <text x="575" y="139" text-anchor="middle" fill="#34D399" font-size="10">2009起世界第一</text>
+                  <circle cx="575" cy="126" r="32" fill="#250A0F" stroke="${sh.x2 === 595 ? '#FF2A3C' : '#8C583A'}" stroke-width="2.4"/>
+                  <text x="575" y="123" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">中国</text>
+                  <text x="575" y="139" text-anchor="middle" fill="#3AE89C" font-size="10">2009起世界第一</text>
                 </g>
 
                 <path d="M ${sh.x1},${sh.y1} Q ${(sh.x1 + sh.x2) / 2},22 ${sh.x2 === 595 ? 575 : sh.x2},${sh.x2 === 595 ? 126 : sh.y2}"
-                      pathLength="1" fill="none" stroke="#FF3B30" stroke-width="3.5" stroke-linecap="round" class="bp-flow is-fwd"/>
+                      pathLength="1" fill="none" stroke="#FF2A3C" stroke-width="3.5" stroke-linecap="round" class="bp-flow is-fwd"/>
               </svg>
             </div>
             <div class="sim-controls">
@@ -457,14 +457,14 @@
     const INFO = {
       ice: {
         power: { t: '发动机总成', c: '#FBBF24', d: '乘用车多用汽油机、商用车多用柴油机，由两大机构+八大系统将化学能转为旋转机械能。' },
-        chassis: { t: '底盘四大子系统', c: '#38BDF8', d: '传动系（减速增扭/倒车/【中断传动】/差速）+ 行驶系 + 转向系 + 制动系。注意等红灯必须中断传动防熄火！' },
-        body: { t: '车身（承载 vs 非承载）', c: '#34D399', d: '多数轿车用无独立大梁的承载式车身；但硬派越野乘用车与货车用带独立刚性车架的非承载式车身！' },
+        chassis: { t: '底盘四大子系统', c: '#F5B942', d: '传动系（减速增扭/倒车/【中断传动】/差速）+ 行驶系 + 转向系 + 制动系。注意等红灯必须中断传动防熄火！' },
+        body: { t: '车身（承载 vs 非承载）', c: '#3AE89C', d: '多数轿车用无独立大梁的承载式车身；但硬派越野乘用车与货车用带独立刚性车架的非承载式车身！' },
         elec: { t: '12V/24V 电气设备', c: '#A78BFA', d: '电源（蓄电池+发电机并联）、点火、起动、照明信号、仪表空调与辅助电子设备。' }
       },
       nev: {
-        power: { t: '动力电池 + 驱动三合一', c: '#FF3B30', d: '【标红重点】比亚迪等主流纯电将【驱动电机 + 电机控制器(电控) + 减速器】高度集成为驱动三合一总成！' },
-        chassis: { t: '电驱化线控底盘', c: '#38BDF8', d: '取消离合器与多挡变速箱，单级固定速比减速器+差速器直驱半轴；滑行时车轮反拖电机发电回收动能。' },
-        body: { t: '电池底盘一体化车身', c: '#34D399', d: '动力电池包平铺于前后轴之间地板下方，大幅降低整车质心并提升抗扭刚度。' },
+        power: { t: '动力电池 + 驱动三合一', c: '#FF2A3C', d: '【标红重点】比亚迪等主流纯电将【驱动电机 + 电机控制器(电控) + 减速器】高度集成为驱动三合一总成！' },
+        chassis: { t: '电驱化线控底盘', c: '#F5B942', d: '取消离合器与多挡变速箱，单级固定速比减速器+差速器直驱半轴；滑行时车轮反拖电机发电回收动能。' },
+        body: { t: '电池底盘一体化车身', c: '#3AE89C', d: '动力电池包平铺于前后轴之间地板下方，大幅降低整车质心并提升抗扭刚度。' },
         elec: { t: '高低压双电网 + VCU大脑', c: '#A78BFA', d: '400V~800V 高压配电驱动三电与空调压缩机/PTC；DC/DC 降压 12V 供给车灯、音响与车载大屏。' }
       }
     };
@@ -488,38 +488,38 @@
             <svg viewBox="0 0 760 195" class="sim-svg">
               <!-- Body Shell Layer -->
               <path d="M115,138 L155,82 L285,48 L515,48 L625,92 L665,138 Z"
-                    fill="${layer === 'body' ? cur.c : '#1E293B'}" fill-opacity="${layer === 'body' ? '0.28' : '0.18'}"
-                    stroke="${layer === 'body' ? cur.c : '#64748B'}" stroke-width="${layer === 'body' ? '2.8' : '1.4'}"/>
+                    fill="${layer === 'body' ? cur.c : '#361017'}" fill-opacity="${layer === 'body' ? '0.28' : '0.18'}"
+                    stroke="${layer === 'body' ? cur.c : '#B68A56'}" stroke-width="${layer === 'body' ? '2.8' : '1.4'}"/>
 
               <!-- Chassis & Axles Layer -->
               <rect x="110" y="136" width="555" height="14" rx="5"
-                    fill="${layer === 'chassis' ? cur.c : '#334155'}" fill-opacity="${layer === 'chassis' ? '0.85' : '0.45'}"/>
-              <circle cx="210" cy="152" r="28" fill="#0F172A" stroke="${layer === 'chassis' ? cur.c : '#94A3B8'}" stroke-width="4"/>
-              <circle cx="565" cy="152" r="28" fill="#0F172A" stroke="${layer === 'chassis' ? cur.c : '#94A3B8'}" stroke-width="4"/>
+                    fill="${layer === 'chassis' ? cur.c : '#5C2229'}" fill-opacity="${layer === 'chassis' ? '0.85' : '0.45'}"/>
+              <circle cx="210" cy="152" r="28" fill="#1E080C" stroke="${layer === 'chassis' ? cur.c : '#D6B48C'}" stroke-width="4"/>
+              <circle cx="565" cy="152" r="28" fill="#1E080C" stroke="${layer === 'chassis' ? cur.c : '#D6B48C'}" stroke-width="4"/>
 
               <!-- Power Unit Layer -->
               ${
                 arch === 'nev'
                   ? `
-                <rect x="275" y="120" width="230" height="22" rx="4" fill="#132235" stroke="${layer === 'power' ? '#FF3B30' : '#38BDF8'}" stroke-width="2.2"/>
-                <text x="390" y="135" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">动力电池包 PACK</text>
-                <rect x="156" y="96" width="106" height="40" rx="7" fill="${layer === 'power' ? '#FF3B30' : '#1E293B'}" fill-opacity="0.32" stroke="#FF3B30" stroke-width="2.4"/>
-                <text x="209" y="113" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">驱动三合一</text>
+                <rect x="275" y="120" width="230" height="22" rx="4" fill="#2A0B11" stroke="${layer === 'power' ? '#FF2A3C' : '#F5B942'}" stroke-width="2.2"/>
+                <text x="390" y="135" text-anchor="middle" fill="#FFF9F0" font-size="11" font-weight="700">动力电池包 PACK</text>
+                <rect x="156" y="96" width="106" height="40" rx="7" fill="${layer === 'power' ? '#FF2A3C' : '#361017'}" fill-opacity="0.32" stroke="#FF2A3C" stroke-width="2.4"/>
+                <text x="209" y="113" text-anchor="middle" fill="#FFF9F0" font-size="11" font-weight="700">驱动三合一</text>
                 <text x="209" y="128" text-anchor="middle" fill="#FCA5A5" font-size="10">电机+电控+减速器</text>
               `
                   : `
-                <rect x="148" y="88" width="96" height="48" rx="7" fill="${layer === 'power' ? '#FBBF24' : '#1E293B'}" fill-opacity="0.32" stroke="#FBBF24" stroke-width="2.2"/>
-                <text x="196" y="110" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">内燃发动机</text>
+                <rect x="148" y="88" width="96" height="48" rx="7" fill="${layer === 'power' ? '#FBBF24' : '#361017'}" fill-opacity="0.32" stroke="#FBBF24" stroke-width="2.2"/>
+                <text x="196" y="110" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">内燃发动机</text>
                 <text x="196" y="126" text-anchor="middle" fill="#FDE68A" font-size="10">两大机构八大系</text>
-                <rect x="252" y="104" width="76" height="30" rx="5" fill="#1E293B" stroke="${layer === 'chassis' ? '#38BDF8' : '#64748B'}" stroke-width="1.8"/>
-                <text x="290" y="123" text-anchor="middle" fill="#E2E8F0" font-size="10">离合+变速箱</text>
+                <rect x="252" y="104" width="76" height="30" rx="5" fill="#361017" stroke="${layer === 'chassis' ? '#F5B942' : '#B68A56'}" stroke-width="1.8"/>
+                <text x="290" y="123" text-anchor="middle" fill="#FFF3E0" font-size="10">离合+变速箱</text>
               `
               }
 
               <!-- Electrical Harness Layer -->
-              <path d="M220,92 L370,74 L545,95" fill="none" stroke="${layer === 'elec' ? '#A78BFA' : '#475569'}"
+              <path d="M220,92 L370,74 L545,95" fill="none" stroke="${layer === 'elec' ? '#A78BFA' : '#8C583A'}"
                     stroke-width="${layer === 'elec' ? '3.2' : '1.5'}" stroke-dasharray="6 4"/>
-              <rect x="345" y="60" width="90" height="24" rx="5" fill="#1E1B4B" stroke="${layer === 'elec' ? '#A78BFA' : '#475569'}" stroke-width="1.8"/>
+              <rect x="345" y="60" width="90" height="24" rx="5" fill="#350D15" stroke="${layer === 'elec' ? '#A78BFA' : '#8C583A'}" stroke-width="1.8"/>
               <text x="390" y="76" text-anchor="middle" fill="#DDD6FE" font-size="10">${arch === 'nev' ? 'VCU + DC/DC' : '12V 电气总线'}</text>
             </svg>
           </div>
@@ -577,54 +577,54 @@
         <div class="sim-viewport">
           <svg viewBox="0 0 760 230" class="sim-svg">
             <!-- Cylinder Block -->
-            <rect x="150" y="38" width="110" height="122" rx="4" fill="#0F172A" stroke="#475569" stroke-width="2.5"/>
+            <rect x="150" y="38" width="110" height="122" rx="4" fill="#1E080C" stroke="#8C583A" stroke-width="2.5"/>
             <!-- Gas Chamber Dynamic Fill -->
-            <rect id="s21-gas" x="153" y="42" width="104" height="40" fill="#FF3B30" fill-opacity="0.45"/>
+            <rect id="s21-gas" x="153" y="42" width="104" height="40" fill="#FF2A3C" fill-opacity="0.45"/>
 
             <!-- TDC / BDC S = 2R Reference Lines -->
-            <line x1="126" y1="54" x2="148" y2="54" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <text x="122" y="58" text-anchor="end" fill="#38BDF8" font-size="10">上止点 TDC</text>
-            <line x1="126" y1="114" x2="148" y2="114" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="3 2"/>
-            <text x="122" y="118" text-anchor="end" fill="#38BDF8" font-size="10">下止点 (S=2R)</text>
+            <line x1="126" y1="54" x2="148" y2="54" stroke="#F5B942" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="122" y="58" text-anchor="end" fill="#F5B942" font-size="10">上止点 TDC</text>
+            <line x1="126" y1="114" x2="148" y2="114" stroke="#F5B942" stroke-width="1.2" stroke-dasharray="3 2"/>
+            <text x="122" y="118" text-anchor="end" fill="#F5B942" font-size="10">下止点 (S=2R)</text>
 
             <!-- Intake & Exhaust Valves + Spark Plug -->
             <g id="s21-in-valve">
-              <line x1="176" y1="16" x2="176" y2="42" stroke="#38BDF8" stroke-width="3.5"/>
-              <line x1="165" y1="42" x2="187" y2="42" stroke="#38BDF8" stroke-width="4"/>
+              <line x1="176" y1="16" x2="176" y2="42" stroke="#F5B942" stroke-width="3.5"/>
+              <line x1="165" y1="42" x2="187" y2="42" stroke="#F5B942" stroke-width="4"/>
             </g>
             <g id="s21-ex-valve">
               <line x1="234" y1="16" x2="234" y2="42" stroke="#F97316" stroke-width="3.5"/>
               <line x1="223" y1="42" x2="245" y2="42" stroke="#F97316" stroke-width="4"/>
             </g>
-            <line x1="205" y1="14" x2="205" y2="39" stroke="#E2E8F0" stroke-width="4"/>
+            <line x1="205" y1="14" x2="205" y2="39" stroke="#FFF3E0" stroke-width="4"/>
             <circle id="s21-spark" cx="205" cy="43" r="7" fill="#FBBF24" opacity="0"/>
 
             <!-- Piston + Connecting Rod + Crankshaft -->
-            <line id="s21-rod" x1="205" y1="80" x2="205" y2="176" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
-            <rect id="s21-piston" x="155" y="54" width="100" height="34" rx="4" fill="#334155" stroke="#CBD5E1" stroke-width="2"/>
-            <circle cx="205" cy="176" r="34" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/>
-            <line id="s21-crank" x1="205" y1="176" x2="205" y2="146" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="205" cy="176" r="6" fill="#F8FAFC"/>
-            <circle id="s21-pin" cx="205" cy="146" r="5" fill="#38BDF8"/>
+            <line id="s21-rod" x1="205" y1="80" x2="205" y2="176" stroke="#D6B48C" stroke-width="6" stroke-linecap="round"/>
+            <rect id="s21-piston" x="155" y="54" width="100" height="34" rx="4" fill="#5C2229" stroke="#F3E1C8" stroke-width="2"/>
+            <circle cx="205" cy="176" r="34" fill="none" stroke="#5C2229" stroke-width="2" stroke-dasharray="4 4"/>
+            <line id="s21-crank" x1="205" y1="176" x2="205" y2="146" stroke="#F5B942" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="205" cy="176" r="6" fill="#FFF9F0"/>
+            <circle id="s21-pin" cx="205" cy="146" r="5" fill="#F5B942"/>
 
             <!-- Right Panel: 720 deg Phase Bar & VVT Overlap Alert -->
             <g transform="translate(318, 36)">
-              <text x="0" y="14" fill="#E2E8F0" font-size="13" font-weight="700">720° 四冲程相位环（曲轴转 2 周 · 凸轮轴转 1 周）</text>
-              <rect x="0" y="28" width="99" height="26" rx="5" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8"/>
-              <text x="49" y="45" text-anchor="middle" fill="#BAE6FD" font-size="11">进气 0–180°</text>
+              <text x="0" y="14" fill="#FFF3E0" font-size="13" font-weight="700">720° 四冲程相位环（曲轴转 2 周 · 凸轮轴转 1 周）</text>
+              <rect x="0" y="28" width="99" height="26" rx="5" fill="#E11D2E" fill-opacity="0.22" stroke="#F5B942"/>
+              <text x="49" y="45" text-anchor="middle" fill="#FFE082" font-size="11">进气 0–180°</text>
               <rect x="103" y="28" width="99" height="26" rx="5" fill="#F59E0B" fill-opacity="0.22" stroke="#FBBF24"/>
               <text x="152" y="45" text-anchor="middle" fill="#FDE68A" font-size="11">压缩 180–360°</text>
-              <rect x="206" y="28" width="99" height="26" rx="5" fill="#EF4444" fill-opacity="0.32" stroke="#FF3B30" stroke-width="2"/>
+              <rect x="206" y="28" width="99" height="26" rx="5" fill="#EF4444" fill-opacity="0.32" stroke="#FF2A3C" stroke-width="2"/>
               <text x="255" y="45" text-anchor="middle" fill="#FECACA" font-size="11" font-weight="700">做功(唯一产功)</text>
-              <rect x="309" y="28" width="99" height="26" rx="5" fill="#64748B" fill-opacity="0.25" stroke="#94A3B8"/>
-              <text x="358" y="45" text-anchor="middle" fill="#CBD5E1" font-size="11">排气 540–720°</text>
+              <rect x="309" y="28" width="99" height="26" rx="5" fill="#B68A56" fill-opacity="0.25" stroke="#D6B48C"/>
+              <text x="358" y="45" text-anchor="middle" fill="#F3E1C8" font-size="11">排气 540–720°</text>
 
-              <circle id="s21-cursor" cx="215" cy="64" r="5" fill="#FF3B30"/>
+              <circle id="s21-cursor" cx="215" cy="64" r="5" fill="#FF2A3C"/>
 
-              <rect x="0" y="84" width="414" height="92" rx="10" fill="#0D1522" stroke="#1E293B"/>
-              <text id="s21-stroke-title" x="15" y="110" fill="#F8FAFC" font-size="14" font-weight="700">做功冲程 · 唯一产生动力</text>
-              <text id="s21-stroke-sub" x="15" y="132" fill="#9FB0C7" font-size="11.4">双阀紧闭，火花塞点燃混合气爆发 3~5MPa 高压推活塞下行</text>
-              <text id="s21-vvt-msg" x="15" y="156" fill="#34D399" font-size="11.4" font-weight="600">VVT 状态：配气重叠角适中，换气顺畅无倒流</text>
+              <rect x="0" y="84" width="414" height="92" rx="10" fill="#19070A" stroke="#361017"/>
+              <text id="s21-stroke-title" x="15" y="110" fill="#FFF9F0" font-size="14" font-weight="700">做功冲程 · 唯一产生动力</text>
+              <text id="s21-stroke-sub" x="15" y="132" fill="#E4CBB0" font-size="11.4">双阀紧闭，火花塞点燃混合气爆发 3~5MPa 高压推活塞下行</text>
+              <text id="s21-vvt-msg" x="15" y="156" fill="#3AE89C" font-size="11.4" font-weight="600">VVT 状态：配气重叠角适中，换气顺畅无倒流</text>
             </g>
           </svg>
         </div>
@@ -699,7 +699,7 @@
       sparkEl.setAttribute('opacity', isSpark ? '1' : '0');
 
       if (crankDeg < 180) {
-        gasEl.setAttribute('fill', '#38BDF8');
+        gasEl.setAttribute('fill', '#F5B942');
         stTitle.textContent = `进气冲程 (${Math.round(crankDeg)}°) · 辅助耗能`;
         stSub.textContent = '进气门开、排气门关，活塞下行抽真空吸入可燃混合气';
       } else if (crankDeg < 360) {
@@ -707,11 +707,11 @@
         stTitle.textContent = `压缩冲程 (${Math.round(crankDeg)}°) · 辅助耗能`;
         stSub.textContent = '进排气门双双紧闭，活塞上行将混合气压缩升温升压';
       } else if (crankDeg < 540) {
-        gasEl.setAttribute('fill', '#FF3B30');
+        gasEl.setAttribute('fill', '#FF2A3C');
         stTitle.textContent = `做功冲程 (${Math.round(crankDeg)}°) · 【唯一产生动力！】`;
         stSub.textContent = '上止点点火爆发 3~5MPa 燃气高压（上止点后10°峰值），推动活塞下行做功';
       } else {
-        gasEl.setAttribute('fill', '#94A3B8');
+        gasEl.setAttribute('fill', '#D6B48C');
         stTitle.textContent = `排气冲程 (${Math.round(crankDeg)}°) · 辅助耗能`;
         stSub.textContent = '排气门开、进气门关，靠飞轮惯性推动活塞上行扫出废气';
       }
@@ -720,7 +720,7 @@
       vvtMsg.textContent = backflow
         ? `【标红警告】低速(${rpm}rpm)重叠角过大(${overlap}°)，废气倒流怠速不稳！`
         : `VVT 机油调相正常：${rpm}rpm / 重叠角 ${overlap}°，气流惯性充气顺畅`;
-      vvtMsg.setAttribute('fill', backflow ? '#FF3B30' : '#34D399');
+      vvtMsg.setAttribute('fill', backflow ? '#FF2A3C' : '#3AE89C');
     }
 
     const loop = createSmartLoop(el, (dt) => {
@@ -813,35 +813,35 @@
             <div class="sim-viewport">
               <svg viewBox="0 0 760 195" class="sim-svg">
                 <!-- 12V Battery -->
-                <rect x="34" y="64" width="94" height="74" rx="8" fill="#131E30" stroke="#38BDF8" stroke-width="2"/>
-                <text x="81" y="96" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">12V 蓄电池</text>
-                <text x="81" y="116" text-anchor="middle" fill="#9FB0C7" font-size="10">AGM / EFB</text>
+                <rect x="34" y="64" width="94" height="74" rx="8" fill="#250A0F" stroke="#F5B942" stroke-width="2"/>
+                <text x="81" y="96" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">12V 蓄电池</text>
+                <text x="81" y="116" text-anchor="middle" fill="#E4CBB0" font-size="10">AGM / EFB</text>
 
                 <!-- Main Heavy Cable B -> Contact Plate -> M -->
-                <path d="M128,82 L310,82" stroke="${st.main ? '#FF3B30' : '#475569'}" stroke-width="4.5"/>
-                <rect x="310" y="${st.main ? '74' : '54'}" width="58" height="14" rx="4" fill="${st.main ? '#FF3B30' : '#94A3B8'}"/>
-                <text x="339" y="46" text-anchor="middle" fill="#CBD5E1" font-size="10">接触盘 (B↔M)</text>
-                <path d="M368,82 L540,82" stroke="${st.main ? '#FF3B30' : '#475569'}" stroke-width="4.5"/>
+                <path d="M128,82 L310,82" stroke="${st.main ? '#FF2A3C' : '#8C583A'}" stroke-width="4.5"/>
+                <rect x="310" y="${st.main ? '74' : '54'}" width="58" height="14" rx="4" fill="${st.main ? '#FF2A3C' : '#D6B48C'}"/>
+                <text x="339" y="46" text-anchor="middle" fill="#F3E1C8" font-size="10">接触盘 (B↔M)</text>
+                <path d="M368,82 L540,82" stroke="${st.main ? '#FF2A3C' : '#8C583A'}" stroke-width="4.5"/>
 
                 <!-- Pull-in Coil (吸拉线圈) -->
-                <rect x="245" y="110" width="175" height="30" rx="6" fill="#131E30" stroke="${st.pull ? '#FBBF24' : '#334155'}" stroke-width="2.2"/>
-                <text x="332" y="129" text-anchor="middle" fill="${st.pull ? '#FBBF24' : '#64748B'}" font-size="12" font-weight="700">
+                <rect x="245" y="110" width="175" height="30" rx="6" fill="#250A0F" stroke="${st.pull ? '#FBBF24' : '#5C2229'}" stroke-width="2.2"/>
+                <text x="332" y="129" text-anchor="middle" fill="${st.pull ? '#FBBF24' : '#B68A56'}" font-size="12" font-weight="700">
                   吸拉线圈：${st.pull ? '通电强力吸拉' : step === 2 ? '已被等电位短路断电！' : '未通电'}
                 </text>
 
                 <!-- Hold-in Coil (保持线圈) -->
-                <rect x="245" y="150" width="175" height="30" rx="6" fill="#131E30" stroke="${st.hold ? '#34D399' : '#334155'}" stroke-width="2.2"/>
-                <text x="332" y="169" text-anchor="middle" fill="${st.hold ? '#34D399' : '#64748B'}" font-size="12" font-weight="700">
+                <rect x="245" y="150" width="175" height="30" rx="6" fill="#250A0F" stroke="${st.hold ? '#3AE89C' : '#5C2229'}" stroke-width="2.2"/>
+                <text x="332" y="169" text-anchor="middle" fill="${st.hold ? '#3AE89C' : '#B68A56'}" font-size="12" font-weight="700">
                   保持线圈：${st.hold ? '通电搭铁保持啮合' : '未通电'}
                 </text>
 
                 <!-- Starter Motor & Flywheel Ring Gear -->
-                <circle cx="585" cy="98" r="42" fill="#152238" stroke="${st.main ? '#FF3B30' : '#475569'}" stroke-width="3"/>
-                <text x="585" y="96" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">直流起动机</text>
-                <text x="585" y="113" text-anchor="middle" fill="${st.main ? '#FCA5A5' : '#64748B'}" font-size="10">${st.main ? '全功率旋转起动' : '待机'}</text>
+                <circle cx="585" cy="98" r="42" fill="#2D0C13" stroke="${st.main ? '#FF2A3C' : '#8C583A'}" stroke-width="3"/>
+                <text x="585" y="96" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">直流起动机</text>
+                <text x="585" y="113" text-anchor="middle" fill="${st.main ? '#FCA5A5' : '#B68A56'}" font-size="10">${st.main ? '全功率旋转起动' : '待机'}</text>
 
-                <circle cx="690" cy="98" r="48" fill="none" stroke="${st.hold ? '#38BDF8' : '#334155'}" stroke-width="5" stroke-dasharray="8 5"/>
-                <text x="690" y="102" text-anchor="middle" fill="#BAE6FD" font-size="11">飞轮齿圈</text>
+                <circle cx="690" cy="98" r="48" fill="none" stroke="${st.hold ? '#F5B942' : '#5C2229'}" stroke-width="5" stroke-dasharray="8 5"/>
+                <text x="690" y="102" text-anchor="middle" fill="#FFE082" font-size="11">飞轮齿圈</text>
               </svg>
             </div>
             <div class="sim-controls">
@@ -859,22 +859,22 @@
               : `
             <div class="sim-viewport">
               <svg viewBox="0 0 760 190" class="sim-svg">
-                <rect x="44" y="64" width="150" height="62" rx="10" fill="#131E30" stroke="#38BDF8" stroke-width="2"/>
-                <text x="119" y="92" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">缸内直喷 + 涡轮进气</text>
-                <text x="119" y="112" text-anchor="middle" fill="#38BDF8" font-size="11">空燃比 ${afr} : 1</text>
+                <rect x="44" y="64" width="150" height="62" rx="10" fill="#250A0F" stroke="#F5B942" stroke-width="2"/>
+                <text x="119" y="92" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">缸内直喷 + 涡轮进气</text>
+                <text x="119" y="112" text-anchor="middle" fill="#F5B942" font-size="11">空燃比 ${afr} : 1</text>
 
                 <path d="M194,95 L290,95" stroke="#FBBF24" stroke-width="4" class="bp-flow is-fwd" pathLength="1"/>
 
-                <rect x="290" y="52" width="190" height="86" rx="12" fill="#152238" stroke="${eff > 85 ? '#34D399' : '#FF3B30'}" stroke-width="2.5"/>
-                <text x="385" y="80" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">三元催化转换器 (TWC)</text>
-                <text x="385" y="101" text-anchor="middle" fill="#9FB0C7" font-size="11">前氧修空燃比 · 后氧监催化器</text>
-                <text x="385" y="122" text-anchor="middle" fill="${eff > 85 ? '#34D399' : '#FF3B30'}" font-size="12" font-weight="700">三害同步净化率：${eff}%</text>
+                <rect x="290" y="52" width="190" height="86" rx="12" fill="#2D0C13" stroke="${eff > 85 ? '#3AE89C' : '#FF2A3C'}" stroke-width="2.5"/>
+                <text x="385" y="80" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">三元催化转换器 (TWC)</text>
+                <text x="385" y="101" text-anchor="middle" fill="#E4CBB0" font-size="11">前氧修空燃比 · 后氧监催化器</text>
+                <text x="385" y="122" text-anchor="middle" fill="${eff > 85 ? '#3AE89C' : '#FF2A3C'}" font-size="12" font-weight="700">三害同步净化率：${eff}%</text>
 
-                <path d="M480,95 L568,95" stroke="${eff > 85 ? '#34D399' : '#FF3B30'}" stroke-width="4" class="bp-flow is-fwd" pathLength="1"/>
+                <path d="M480,95 L568,95" stroke="${eff > 85 ? '#3AE89C' : '#FF2A3C'}" stroke-width="4" class="bp-flow is-fwd" pathLength="1"/>
 
-                <rect x="568" y="58" width="152" height="74" rx="10" fill="#0F172A" stroke="#475569" stroke-width="1.8"/>
-                <text x="644" y="86" text-anchor="middle" fill="#34D399" font-size="12" font-weight="700">无害产物：H₂O · CO₂ · N₂</text>
-                <text x="644" y="108" text-anchor="middle" fill="#94A3B8" font-size="10">原有害气：HC · CO · NOx</text>
+                <rect x="568" y="58" width="152" height="74" rx="10" fill="#1E080C" stroke="#8C583A" stroke-width="1.8"/>
+                <text x="644" y="86" text-anchor="middle" fill="#3AE89C" font-size="12" font-weight="700">无害产物：H₂O · CO₂ · N₂</text>
+                <text x="644" y="108" text-anchor="middle" fill="#D6B48C" font-size="10">原有害气：HC · CO · NOx</text>
               </svg>
             </div>
             <div class="sim-controls">
@@ -924,11 +924,11 @@
 
     function render() {
       const isDis = dir === 'discharge';
-      let tState = { tag: '黄金工作温区 (15~35℃)', color: '#34D399', msg: '水冷系统低功耗巡航，电芯内阻低、可用容量 SOC 处于最佳平台。' };
+      let tState = { tag: '黄金工作温区 (15~35℃)', color: '#3AE89C', msg: '水冷系统低功耗巡航，电芯内阻低、可用容量 SOC 处于最佳平台。' };
       if (temp <= 5) {
-        tState = { tag: '低温衰减区 · PTC水冷加热启动', color: '#38BDF8', msg: '低温下电解液黏度增高、锂离子扩散变慢（磷酸铁锂低温衰减尤明显），BMS 启动【PTC 加热冷却液】为电池水冷回路暖机！' };
+        tState = { tag: '低温衰减区 · PTC水冷加热启动', color: '#F5B942', msg: '低温下电解液黏度增高、锂离子扩散变慢（磷酸铁锂低温衰减尤明显），BMS 启动【PTC 加热冷却液】为电池水冷回路暖机！' };
       } else if (temp >= 120) {
-        tState = { tag: '【热失控红线 ≥120℃！】', color: '#FF3B30', msg: '【PPT标红警报】温度突破 120℃ 微孔聚丙烯隔膜闭孔乃至融毁，正负极内短路引发剧烈热失控，BMS 一级故障紧急切断高压接触器！' };
+        tState = { tag: '【热失控红线 ≥120℃！】', color: '#FF2A3C', msg: '【PPT标红警报】温度突破 120℃ 微孔聚丙烯隔膜闭孔乃至融毁，正负极内短路引发剧烈热失控，BMS 一级故障紧急切断高压接触器！' };
       } else if (temp > 40) {
         tState = { tag: '高温加速衰老区 (>40℃) · 空调水冷强冷', color: '#FBBF24', msg: '超过 40℃ 副反应加剧加速寿命 SOH 衰减，BMS 开启空调制冷冷却液进行【水冷】（填空标准词必写“水冷”！）强力降温。' };
       }
@@ -951,7 +951,7 @@
               <!-- External Electron Wire (Top) -->
               <path d="M135,38 L135,18 L625,18 L625,38" fill="none" stroke="#FBBF24" stroke-width="3"
                     pathLength="1" class="bp-flow ${isDis ? 'is-fwd' : 'is-rev'}"/>
-              <rect x="315" y="6" width="130" height="24" rx="6" fill="#1E293B" stroke="#FBBF24"/>
+              <rect x="315" y="6" width="130" height="24" rx="6" fill="#361017" stroke="#FBBF24"/>
               <text x="380" y="22" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">
                 外电路电子 e⁻ → ${isDis ? '驱动电机做功' : '充电机泵入'}
               </text>
@@ -959,25 +959,25 @@
               <!-- Anode (Negative: Copper + Graphite) -->
               <rect x="65" y="42" width="24" height="132" rx="3" fill="#B45309"/>
               <text x="77" y="188" text-anchor="middle" fill="#FBBF24" font-size="10">铜箔集流体</text>
-              <rect x="92" y="42" width="115" height="132" rx="6" fill="#131E30" stroke="#38BDF8" stroke-width="1.8"/>
-              <text x="149" y="65" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">负极 · 石墨层 LiₓC₆</text>
+              <rect x="92" y="42" width="115" height="132" rx="6" fill="#250A0F" stroke="#F5B942" stroke-width="1.8"/>
+              <text x="149" y="65" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">负极 · 石墨层 LiₓC₆</text>
 
               <!-- Microporous Polypropylene Separator -->
-              <rect x="366" y="38" width="28" height="140" rx="4" fill="${temp >= 120 ? '#FF3B30' : '#334155'}" stroke="#94A3B8" stroke-dasharray="5 3"/>
-              <text x="380" y="191" text-anchor="middle" fill="#CBD5E1" font-size="10">聚丙烯隔膜 (0.03~0.12μm 通Li⁺阻e⁻)</text>
+              <rect x="366" y="38" width="28" height="140" rx="4" fill="${temp >= 120 ? '#FF2A3C' : '#5C2229'}" stroke="#D6B48C" stroke-dasharray="5 3"/>
+              <text x="380" y="191" text-anchor="middle" fill="#F3E1C8" font-size="10">聚丙烯隔膜 (0.03~0.12μm 通Li⁺阻e⁻)</text>
 
               <!-- Cathode (Positive: LFP/NCM + Aluminum) -->
-              <rect x="553" y="42" width="115" height="132" rx="6" fill="#131E30" stroke="#34D399" stroke-width="1.8"/>
-              <text x="610" y="65" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">正极 · 磷酸铁锂/三元</text>
-              <rect x="671" y="42" width="24" height="132" rx="3" fill="#94A3B8"/>
-              <text x="683" y="188" text-anchor="middle" fill="#CBD5E1" font-size="10">铝箔集流体</text>
+              <rect x="553" y="42" width="115" height="132" rx="6" fill="#250A0F" stroke="#3AE89C" stroke-width="1.8"/>
+              <text x="610" y="65" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">正极 · 磷酸铁锂/三元</text>
+              <rect x="671" y="42" width="24" height="132" rx="3" fill="#D6B48C"/>
+              <text x="683" y="188" text-anchor="middle" fill="#F3E1C8" font-size="10">铝箔集流体</text>
 
               <!-- Electrolyte & Moving Li+ Ions -->
-              <path d="M220,95 L540,95 M220,132 L540,132" fill="none" stroke="#38BDF8" stroke-width="3.5"
+              <path d="M220,95 L540,95 M220,132 L540,132" fill="none" stroke="#F5B942" stroke-width="3.5"
                     pathLength="1" class="bp-flow ${isDis ? 'is-fwd' : 'is-rev'}"/>
-              <circle cx="${isDis ? 450 : 295}" cy="95" r="12" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.5"/>
+              <circle cx="${isDis ? 450 : 295}" cy="95" r="12" fill="#C81628" stroke="#FFE082" stroke-width="1.5"/>
               <text x="${isDis ? 450 : 295}" y="99" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">Li⁺</text>
-              <circle cx="${isDis ? 310 : 465}" cy="132" r="12" fill="#0284C7" stroke="#BAE6FD" stroke-width="1.5"/>
+              <circle cx="${isDis ? 310 : 465}" cy="132" r="12" fill="#C81628" stroke="#FFE082" stroke-width="1.5"/>
               <text x="${isDis ? 310 : 465}" y="136" text-anchor="middle" fill="#FFF" font-size="10" font-weight="700">Li⁺</text>
 
               <!-- Water Cooling Plate Underneath -->
@@ -1037,40 +1037,40 @@
         <div class="sim-viewport">
           <svg viewBox="0 0 760 205" class="sim-svg">
             <!-- MCU Inverter Box -->
-            <rect x="34" y="42" width="185" height="122" rx="10" fill="#131E30" stroke="#38BDF8" stroke-width="2"/>
-            <text x="126" y="68" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">电机控制器 MCU</text>
-            <text x="126" y="88" text-anchor="middle" fill="#38BDF8" font-size="11">IGBT · SPWM 逆变</text>
-            <text id="s32-phase-txt" x="126" y="112" text-anchor="middle" fill="#34D399" font-size="11">当前相序：U → V → W</text>
-            <text x="126" y="134" text-anchor="middle" fill="#9FB0C7" font-size="10">注意：整车能量管理归 VCU！</text>
-            <text id="s32-board-badge" x="126" y="152" text-anchor="middle" fill="#34D399" font-size="10">基板 58℃ (&lt;85℃正常)</text>
+            <rect x="34" y="42" width="185" height="122" rx="10" fill="#250A0F" stroke="#F5B942" stroke-width="2"/>
+            <text x="126" y="68" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">电机控制器 MCU</text>
+            <text x="126" y="88" text-anchor="middle" fill="#F5B942" font-size="11">IGBT · SPWM 逆变</text>
+            <text id="s32-phase-txt" x="126" y="112" text-anchor="middle" fill="#3AE89C" font-size="11">当前相序：U → V → W</text>
+            <text x="126" y="134" text-anchor="middle" fill="#E4CBB0" font-size="10">注意：整车能量管理归 VCU！</text>
+            <text id="s32-board-badge" x="126" y="152" text-anchor="middle" fill="#3AE89C" font-size="10">基板 58℃ (&lt;85℃正常)</text>
 
             <!-- 3-Phase AC Feed Lines -->
-            <line x1="219" y1="74" x2="338" y2="74" stroke="#FF3B30" stroke-width="3"/>
-            <line x1="219" y1="103" x2="338" y2="103" stroke="#34D399" stroke-width="3"/>
-            <line x1="219" y1="132" x2="338" y2="132" stroke="#38BDF8" stroke-width="3"/>
+            <line x1="219" y1="74" x2="338" y2="74" stroke="#FF2A3C" stroke-width="3"/>
+            <line x1="219" y1="103" x2="338" y2="103" stroke="#3AE89C" stroke-width="3"/>
+            <line x1="219" y1="132" x2="338" y2="132" stroke="#F5B942" stroke-width="3"/>
 
             <!-- PMSM Stator & Permanent Magnet Rotor -->
             <g transform="translate(415, 103)">
-              <circle cx="0" cy="0" r="76" fill="#0F172A" stroke="#475569" stroke-width="6"/>
-              <circle cx="0" cy="-60" r="10" fill="#FF3B30"/>
-              <circle cx="52" cy="30" r="10" fill="#34D399"/>
-              <circle cx="-52" cy="30" r="10" fill="#38BDF8"/>
+              <circle cx="0" cy="0" r="76" fill="#1E080C" stroke="#8C583A" stroke-width="6"/>
+              <circle cx="0" cy="-60" r="10" fill="#FF2A3C"/>
+              <circle cx="52" cy="30" r="10" fill="#3AE89C"/>
+              <circle cx="-52" cy="30" r="10" fill="#F5B942"/>
               <g id="s32-rotor">
-                <circle cx="0" cy="0" r="42" fill="#1E293B" stroke="#CBD5E1" stroke-width="2"/>
-                <path d="M -38,0 A 38,38 0 0,1 38,0 Z" fill="#FF3B30" fill-opacity="0.8"/>
-                <path d="M -38,0 A 38,38 0 0,0 38,0 Z" fill="#38BDF8" fill-opacity="0.8"/>
+                <circle cx="0" cy="0" r="42" fill="#361017" stroke="#F3E1C8" stroke-width="2"/>
+                <path d="M -38,0 A 38,38 0 0,1 38,0 Z" fill="#FF2A3C" fill-opacity="0.8"/>
+                <path d="M -38,0 A 38,38 0 0,0 38,0 Z" fill="#F5B942" fill-opacity="0.8"/>
                 <text x="0" y="-14" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">N</text>
                 <text x="0" y="24" text-anchor="middle" fill="#FFF" font-size="12" font-weight="800">S</text>
-                <circle cx="0" cy="0" r="7" fill="#F8FAFC"/>
+                <circle cx="0" cy="0" r="7" fill="#FFF9F0"/>
               </g>
             </g>
 
             <!-- Telemetry Readout Panel -->
-            <rect x="525" y="38" width="205" height="130" rx="10" fill="#0D1522" stroke="#1E293B"/>
-            <text x="540" y="64" fill="#9FB0C7" font-size="11">同步转速 (极对数 p=4)：</text>
-            <text id="s32-rpm" x="540" y="90" fill="#38BDF8" font-size="20" font-weight="800">1200 r/min</text>
-            <text id="s32-prot" x="540" y="118" fill="#34D399" font-size="12" font-weight="700">运行正常 · 满功率输出</text>
-            <text id="s32-sub" x="540" y="142" fill="#9FB0C7" font-size="11">旋变传感器实时反馈转子位置</text>
+            <rect x="525" y="38" width="205" height="130" rx="10" fill="#19070A" stroke="#361017"/>
+            <text x="540" y="64" fill="#E4CBB0" font-size="11">同步转速 (极对数 p=4)：</text>
+            <text id="s32-rpm" x="540" y="90" fill="#F5B942" font-size="20" font-weight="800">1200 r/min</text>
+            <text id="s32-prot" x="540" y="118" fill="#3AE89C" font-size="12" font-weight="700">运行正常 · 满功率输出</text>
+            <text id="s32-sub" x="540" y="142" fill="#E4CBB0" font-size="11">旋变传感器实时反馈转子位置</text>
           </svg>
         </div>
 
@@ -1116,11 +1116,11 @@
       rpmEl.textContent = `${reverse && n0 > 0 ? '-' : ''}${n0} r/min`;
       phaseTxt.textContent = reverse ? '当前相序：U → W → V (反转)' : '当前相序：U → V → W (正转)';
       boardBadge.textContent = `基板 ${boardTemp}℃ (${boardTemp >= 85 ? '≥85℃超温停机!' : '<85℃正常'})`;
-      boardBadge.setAttribute('fill', boardTemp >= 85 ? '#FF3B30' : '#34D399');
+      boardBadge.setAttribute('fill', boardTemp >= 85 ? '#FF2A3C' : '#3AE89C');
 
       if (motorTemp >= 140 || boardTemp >= 85) {
         protEl.textContent = '【超温停机保护 · 功率降至 0！】';
-        protEl.setAttribute('fill', '#FF3B30');
+        protEl.setAttribute('fill', '#FF2A3C');
         subEl.textContent = motorTemp >= 140 ? '触发条件：电机温度 ≥ 140℃' : '触发条件：控制器基板 ≥ 85℃';
       } else if (motorTemp >= 120) {
         protEl.textContent = '高温限扭降功率运行 (120~140℃)';
@@ -1128,11 +1128,11 @@
         subEl.textContent = 'PT1000 铂电阻监测绕组高温限流';
       } else if (motorTemp >= 80) {
         protEl.textContent = '80℃ 冷却风扇高速运转（未停机！）';
-        protEl.setAttribute('fill', '#38BDF8');
+        protEl.setAttribute('fill', '#F5B942');
         subEl.textContent = '考题说 ≥80℃ 停机保护必判【错】！';
       } else {
         protEl.textContent = '运行正常 · 效率 95%~97%';
-        protEl.setAttribute('fill', '#34D399');
+        protEl.setAttribute('fill', '#3AE89C');
         subEl.textContent = '磁通沿磁阻最小路径拉动永磁转子';
       }
     }
@@ -1182,7 +1182,7 @@
         name: '高速 CAN 总线 (500kbps)',
         wire: '双绞线差分电平 (CAN_H - CAN_L)',
         target: '发动机 EMS / 电驱 MCU 节点',
-        color: '#38BDF8',
+        color: '#F5B942',
         waveH: 'M460,72 L490,72 L490,50 L530,50 L530,72 L560,72 L560,50 L620,50 L620,72 L700,72',
         waveL: 'M460,96 L490,96 L490,118 L530,118 L530,96 L560,96 L560,118 L620,118 L620,96 L700,96',
         note: '博世开发，事件触发，靠双线电压差识别 0 和 1，外界电磁干扰同时抬高两根线但压差不变，抗干扰极强！'
@@ -1191,7 +1191,7 @@
         name: '低速 LIN 总线 (最高 20kbps)',
         wire: '单线 12V 电平识别 (一主多从)',
         target: '车窗 / 电动座椅 / 雨刮从节点',
-        color: '#34D399',
+        color: '#3AE89C',
         waveH: 'M460,56 L505,56 L505,112 L545,112 L545,56 L595,56 L595,112 L645,112 L645,56 L700,56',
         waveL: '',
         note: '【标红考点】1999年推出，单线传输成本极低，最高速率仅 20kbps，作为 CAN 网络的末梢子网控制车身舒适件。'
@@ -1226,29 +1226,29 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 190" class="sim-svg">
               <!-- Central Gateway -->
-              <rect x="165" y="58" width="132" height="74" rx="12" fill="#172554" stroke="#38BDF8" stroke-width="2.5"/>
-              <text x="231" y="88" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="800">中央网关 Gateway</text>
-              <text x="231" y="108" text-anchor="middle" fill="#93C5FD" font-size="10">跨协议 · 跨网速无差错转换</text>
+              <rect x="165" y="58" width="132" height="74" rx="12" fill="#3D0E17" stroke="#F5B942" stroke-width="2.5"/>
+              <text x="231" y="88" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="800">中央网关 Gateway</text>
+              <text x="231" y="108" text-anchor="middle" fill="#FFD66B" font-size="10">跨协议 · 跨网速无差错转换</text>
 
               <!-- Source Node -->
-              <rect x="24" y="68" width="96" height="54" rx="8" fill="#131E30" stroke="#94A3B8" stroke-width="1.6"/>
-              <text x="72" y="92" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">仪表/诊断节点</text>
-              <text x="72" y="108" text-anchor="middle" fill="#94A3B8" font-size="10">(Node 终端)</text>
-              <path d="M120,95 L165,95" stroke="#38BDF8" stroke-width="3" pathLength="1" class="bp-flow is-fwd"/>
+              <rect x="24" y="68" width="96" height="54" rx="8" fill="#250A0F" stroke="#D6B48C" stroke-width="1.6"/>
+              <text x="72" y="92" text-anchor="middle" fill="#FFF3E0" font-size="11" font-weight="700">仪表/诊断节点</text>
+              <text x="72" y="108" text-anchor="middle" fill="#D6B48C" font-size="10">(Node 终端)</text>
+              <path d="M120,95 L165,95" stroke="#F5B942" stroke-width="3" pathLength="1" class="bp-flow is-fwd"/>
 
               <!-- Target Bus Branch -->
               <path d="M297,95 L345,95" stroke="${b.color}" stroke-width="3.5" pathLength="1" class="bp-flow is-fwd"/>
-              <rect x="345" y="68" width="92" height="54" rx="8" fill="#131E30" stroke="${b.color}" stroke-width="2"/>
-              <text x="391" y="92" text-anchor="middle" fill="#F8FAFC" font-size="11" font-weight="700">目标节点</text>
+              <rect x="345" y="68" width="92" height="54" rx="8" fill="#250A0F" stroke="${b.color}" stroke-width="2"/>
+              <text x="391" y="92" text-anchor="middle" fill="#FFF9F0" font-size="11" font-weight="700">目标节点</text>
               <text x="391" y="108" text-anchor="middle" fill="${b.color}" font-size="10">Node ECU</text>
 
               <!-- Oscilloscope Screen -->
-              <rect x="450" y="26" width="282" height="138" rx="10" fill="#070B12" stroke="#334155" stroke-width="1.8"/>
+              <rect x="450" y="26" width="282" height="138" rx="10" fill="#090304" stroke="#5C2229" stroke-width="1.8"/>
               <text x="466" y="44" fill="${b.color}" font-size="11" font-weight="700">${b.wire}</text>
-              <line x1="460" y1="84" x2="718" y2="84" stroke="#1E293B" stroke-dasharray="4 4"/>
+              <line x1="460" y1="84" x2="718" y2="84" stroke="#361017" stroke-dasharray="4 4"/>
               <path d="${b.waveH}" fill="none" stroke="${b.color}" stroke-width="2.6"/>
-              ${b.waveL ? `<path d="${b.waveL}" fill="none" stroke="#FF3B30" stroke-width="2.4"/>` : ''}
-              <text x="466" y="148" fill="#9FB0C7" font-size="10">${b.name} → ${b.target}</text>
+              ${b.waveL ? `<path d="${b.waveL}" fill="none" stroke="#FF2A3C" stroke-width="2.4"/>` : ''}
+              <text x="466" y="148" fill="#E4CBB0" font-size="10">${b.name} → ${b.target}</text>
             </svg>
           </div>
           <div class="sim-mentor"><strong>老师同步解说：</strong>${b.note}</div>
@@ -1275,10 +1275,10 @@
     let beam = 'low'; // low | high | brake
 
     const AC_STEPS = [
-      { t: '1 压缩机增压', c: '#FF3B30', d: '压缩机吸入低温低压气态 R134a（四氟乙烷环保冷媒），压缩成高温高压气体送往车头。' },
+      { t: '1 压缩机增压', c: '#FF2A3C', d: '压缩机吸入低温低压气态 R134a（四氟乙烷环保冷媒），压缩成高温高压气体送往车头。' },
       { t: '2 冷凝器【散热】', c: '#F97316', d: '【必考填空】高温冷媒流经车头迎风的【冷凝器】（散热部件！），向车外空气放热凝结成高压液体。' },
-      { t: '3 干燥与膨胀阀节流', c: '#38BDF8', d: '储液干燥器滤水滤杂后，经膨胀阀小孔急剧节流降压雾化成低温低压气液混合物。' },
-      { t: '4 蒸发器【吸热】制冷', c: '#34D399', d: '【必考填空】冷媒在仪表台内的【蒸发器】（吸热部件！）沸腾汽化大量吸收车厢热量，鼓风机吹出凉爽冷风！' }
+      { t: '3 干燥与膨胀阀节流', c: '#F5B942', d: '储液干燥器滤水滤杂后，经膨胀阀小孔急剧节流降压雾化成低温低压气液混合物。' },
+      { t: '4 蒸发器【吸热】制冷', c: '#3AE89C', d: '【必考填空】冷媒在仪表台内的【蒸发器】（吸热部件！）沸腾汽化大量吸收车厢热量，鼓风机吹出凉爽冷风！' }
     ];
 
     function render() {
@@ -1302,26 +1302,26 @@
             <div class="sim-viewport">
               <svg viewBox="0 0 760 190" class="sim-svg">
                 <!-- Loop Pipe -->
-                <rect x="130" y="42" width="500" height="108" rx="22" fill="none" stroke="#334155" stroke-width="6"/>
+                <rect x="130" y="42" width="500" height="108" rx="22" fill="none" stroke="#5C2229" stroke-width="6"/>
                 <rect x="130" y="42" width="500" height="108" rx="22" fill="none" stroke="${st.c}" stroke-width="4" pathLength="1" class="bp-flow is-fwd"/>
 
                 <!-- 1 Compressor -->
-                <rect x="318" y="22" width="124" height="40" rx="8" fill="#131E30" stroke="${acStep === 0 ? '#FF3B30' : '#475569'}" stroke-width="2.2"/>
-                <text x="380" y="46" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">① 压缩机</text>
+                <rect x="318" y="22" width="124" height="40" rx="8" fill="#250A0F" stroke="${acStep === 0 ? '#FF2A3C' : '#8C583A'}" stroke-width="2.2"/>
+                <text x="380" y="46" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">① 压缩机</text>
 
                 <!-- 2 Condenser (Front) -->
-                <rect x="556" y="64" width="146" height="64" rx="10" fill="#131E30" stroke="${acStep === 1 ? '#F97316' : '#475569'}" stroke-width="2.5"/>
+                <rect x="556" y="64" width="146" height="64" rx="10" fill="#250A0F" stroke="${acStep === 1 ? '#F97316' : '#8C583A'}" stroke-width="2.5"/>
                 <text x="629" y="90" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="800">② 冷凝器【散热】</text>
-                <text x="629" y="110" text-anchor="middle" fill="#9FB0C7" font-size="10">车头迎风向车外放热</text>
+                <text x="629" y="110" text-anchor="middle" fill="#E4CBB0" font-size="10">车头迎风向车外放热</text>
 
                 <!-- 3 Expansion Valve -->
-                <rect x="310" y="130" width="140" height="40" rx="8" fill="#131E30" stroke="${acStep === 2 ? '#38BDF8' : '#475569'}" stroke-width="2.2"/>
-                <text x="380" y="154" text-anchor="middle" fill="#BAE6FD" font-size="12" font-weight="700">③ 干燥器+膨胀阀</text>
+                <rect x="310" y="130" width="140" height="40" rx="8" fill="#250A0F" stroke="${acStep === 2 ? '#F5B942' : '#8C583A'}" stroke-width="2.2"/>
+                <text x="380" y="154" text-anchor="middle" fill="#FFE082" font-size="12" font-weight="700">③ 干燥器+膨胀阀</text>
 
                 <!-- 4 Evaporator (Cabin) -->
-                <rect x="58" y="64" width="146" height="64" rx="10" fill="#131E30" stroke="${acStep === 3 ? '#34D399' : '#475569'}" stroke-width="2.5"/>
-                <text x="131" y="90" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="800">④ 蒸发器【吸热】</text>
-                <text x="131" y="110" text-anchor="middle" fill="#9FB0C7" font-size="10">座舱内吸热吹出冷风</text>
+                <rect x="58" y="64" width="146" height="64" rx="10" fill="#250A0F" stroke="${acStep === 3 ? '#3AE89C' : '#8C583A'}" stroke-width="2.5"/>
+                <text x="131" y="90" text-anchor="middle" fill="#7CE8FF" font-size="12" font-weight="800">④ 蒸发器【吸热】</text>
+                <text x="131" y="110" text-anchor="middle" fill="#E4CBB0" font-size="10">座舱内吸热吹出冷风</text>
               </svg>
             </div>
             <div class="sim-controls">
@@ -1334,24 +1334,24 @@
               : `
             <div class="sim-viewport">
               <svg viewBox="0 0 760 185" class="sim-svg">
-                <line x1="20" y1="148" x2="740" y2="148" stroke="#334155" stroke-width="2"/>
+                <line x1="20" y1="148" x2="740" y2="148" stroke="#5C2229" stroke-width="2"/>
                 <!-- Tail / Brake Lamp on Left -->
-                <rect x="130" y="96" width="165" height="48" rx="12" fill="#152238" stroke="#38BDF8" stroke-width="2"/>
-                <rect x="124" y="106" width="12" height="22" rx="3" fill="#FF3B30" opacity="${beam === 'brake' ? '1' : '0.42'}"/>
-                ${beam === 'brake' ? `<circle cx="122" cy="117" r="28" fill="#FF3B30" fill-opacity="0.32"/>` : ''}
-                <text x="120" y="84" text-anchor="middle" fill="${beam === 'brake' ? '#FF3B30' : '#94A3B8'}" font-size="11" font-weight="700">
+                <rect x="130" y="96" width="165" height="48" rx="12" fill="#2D0C13" stroke="#F5B942" stroke-width="2"/>
+                <rect x="124" y="106" width="12" height="22" rx="3" fill="#FF2A3C" opacity="${beam === 'brake' ? '1' : '0.42'}"/>
+                ${beam === 'brake' ? `<circle cx="122" cy="117" r="28" fill="#FF2A3C" fill-opacity="0.32"/>` : ''}
+                <text x="120" y="84" text-anchor="middle" fill="${beam === 'brake' ? '#FF2A3C' : '#D6B48C'}" font-size="11" font-weight="700">
                   ${beam === 'brake' ? '踩刹车：制动灯高亮醒目！' : '常规尾灯（亮度较低）'}
                 </text>
 
                 <!-- Headlight Cone on Right -->
                 ${
                   beam === 'high'
-                    ? `<polygon points="295,112 720,48 720,146" fill="#38BDF8" fill-opacity="0.24"/>
-                       <text x="535" y="82" fill="#BAE6FD" font-size="13" font-weight="700">远光灯：平直射程 ≥ 100m（会车会眩目！）</text>`
+                    ? `<polygon points="295,112 720,48 720,146" fill="#F5B942" fill-opacity="0.24"/>
+                       <text x="535" y="82" fill="#FFE082" font-size="13" font-weight="700">远光灯：平直射程 ≥ 100m（会车会眩目！）</text>`
                     : `<polygon points="295,114 520,108 520,146" fill="#FBBF24" fill-opacity="0.26"/>
                        <text x="485" y="100" fill="#FDE68A" font-size="13" font-weight="700">近光灯：光束下切【防眩目】（约40m）</text>`
                 }
-                <text x="580" y="168" fill="#64748B" font-size="10">距离标尺：0m ———— 40m ———————————— 100m+</text>
+                <text x="580" y="168" fill="#B68A56" font-size="10">距离标尺：0m ———— 40m ———————————— 100m+</text>
               </svg>
             </div>
             <div class="sim-controls">
@@ -1438,43 +1438,43 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 200" class="sim-svg">
               <!-- Battery Pack + MSD -->
-              <rect x="28" y="42" width="136" height="118" rx="10" fill="#131E30" stroke="${msdPulled ? '#FF3B30' : '#38BDF8'}" stroke-width="2.2"/>
-              <text x="96" y="74" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">400V 动力电池</text>
-              <rect x="52" y="96" width="88" height="36" rx="6" fill="${msdPulled ? '#450A0A' : '#0F172A'}" stroke="${msdPulled ? '#FF3B30' : '#FBBF24'}" stroke-width="2"/>
+              <rect x="28" y="42" width="136" height="118" rx="10" fill="#250A0F" stroke="${msdPulled ? '#FF2A3C' : '#F5B942'}" stroke-width="2.2"/>
+              <text x="96" y="74" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">400V 动力电池</text>
+              <rect x="52" y="96" width="88" height="36" rx="6" fill="${msdPulled ? '#450A0A' : '#1E080C'}" stroke="${msdPulled ? '#FF2A3C' : '#FBBF24'}" stroke-width="2"/>
               <text x="96" y="118" text-anchor="middle" fill="${msdPulled ? '#FCA5A5' : '#FDE68A'}" font-size="11" font-weight="700">
                 MSD：${msdPulled ? '已物理断开' : '在位导通'}
               </text>
 
               <!-- Precharge Contactor + Resistor (Top branch) -->
-              <path d="M164,62 L235,62 L235,34 L435,34 L435,62" fill="none" stroke="${st.pre ? '#FBBF24' : '#334155'}" stroke-width="2.8"/>
-              <rect x="268" y="20" width="72" height="26" rx="5" fill="#1E293B" stroke="${st.pre ? '#FBBF24' : '#475569'}" stroke-width="2"/>
-              <text x="304" y="37" text-anchor="middle" fill="${st.pre ? '#FDE68A' : '#64748B'}" font-size="10" font-weight="700">预充:${st.pre ? '闭合' : '断开'}</text>
-              <rect x="352" y="23" width="60" height="20" rx="3" fill="#0F172A" stroke="#FBBF24"/>
+              <path d="M164,62 L235,62 L235,34 L435,34 L435,62" fill="none" stroke="${st.pre ? '#FBBF24' : '#5C2229'}" stroke-width="2.8"/>
+              <rect x="268" y="20" width="72" height="26" rx="5" fill="#361017" stroke="${st.pre ? '#FBBF24' : '#8C583A'}" stroke-width="2"/>
+              <text x="304" y="37" text-anchor="middle" fill="${st.pre ? '#FDE68A' : '#B68A56'}" font-size="10" font-weight="700">预充:${st.pre ? '闭合' : '断开'}</text>
+              <rect x="352" y="23" width="60" height="20" rx="3" fill="#1E080C" stroke="#FBBF24"/>
               <text x="382" y="37" text-anchor="middle" fill="#FBBF24" font-size="9">预充电阻</text>
 
               <!-- Main Positive Contactor -->
-              <line x1="164" y1="62" x2="530" y2="62" stroke="${st.pos ? '#FF3B30' : '#334155'}" stroke-width="4"/>
-              <rect x="292" y="50" width="88" height="26" rx="5" fill="#1E293B" stroke="${st.pos ? '#FF3B30' : '#475569'}" stroke-width="2"/>
-              <text x="336" y="67" text-anchor="middle" fill="${st.pos ? '#FCA5A5' : '#64748B'}" font-size="11" font-weight="700">主正:${st.pos ? '闭合' : '断开'}</text>
+              <line x1="164" y1="62" x2="530" y2="62" stroke="${st.pos ? '#FF2A3C' : '#5C2229'}" stroke-width="4"/>
+              <rect x="292" y="50" width="88" height="26" rx="5" fill="#361017" stroke="${st.pos ? '#FF2A3C' : '#8C583A'}" stroke-width="2"/>
+              <text x="336" y="67" text-anchor="middle" fill="${st.pos ? '#FCA5A5' : '#B68A56'}" font-size="11" font-weight="700">主正:${st.pos ? '闭合' : '断开'}</text>
 
               <!-- Main Negative Contactor -->
-              <line x1="164" y1="142" x2="530" y2="142" stroke="${st.neg ? '#38BDF8' : '#334155'}" stroke-width="4"/>
-              <rect x="292" y="130" width="88" height="26" rx="5" fill="#1E293B" stroke="${st.neg ? '#38BDF8' : '#475569'}" stroke-width="2"/>
-              <text x="336" y="147" text-anchor="middle" fill="${st.neg ? '#BAE6FD' : '#64748B'}" font-size="11" font-weight="700">主负:${st.neg ? '闭合' : '断开'}</text>
+              <line x1="164" y1="142" x2="530" y2="142" stroke="${st.neg ? '#F5B942' : '#5C2229'}" stroke-width="4"/>
+              <rect x="292" y="130" width="88" height="26" rx="5" fill="#361017" stroke="${st.neg ? '#F5B942' : '#8C583A'}" stroke-width="2"/>
+              <text x="336" y="147" text-anchor="middle" fill="${st.neg ? '#FFE082' : '#B68A56'}" font-size="11" font-weight="700">主负:${st.neg ? '闭合' : '断开'}</text>
 
               <!-- Precharge Capacitor & Discharge Resistor -->
-              <line x1="485" y1="62" x2="485" y2="94" stroke="#38BDF8" stroke-width="3"/>
-              <line x1="468" y1="94" x2="502" y2="94" stroke="#38BDF8" stroke-width="3.5"/>
-              <line x1="468" y1="106" x2="502" y2="106" stroke="#38BDF8" stroke-width="3.5"/>
-              <line x1="485" y1="106" x2="485" y2="142" stroke="#38BDF8" stroke-width="3"/>
-              <text x="485" y="172" text-anchor="middle" fill="#BAE6FD" font-size="10" font-weight="700">预充电容 ${st.v}V</text>
+              <line x1="485" y1="62" x2="485" y2="94" stroke="#F5B942" stroke-width="3"/>
+              <line x1="468" y1="94" x2="502" y2="94" stroke="#F5B942" stroke-width="3.5"/>
+              <line x1="468" y1="106" x2="502" y2="106" stroke="#F5B942" stroke-width="3.5"/>
+              <line x1="485" y1="106" x2="485" y2="142" stroke="#F5B942" stroke-width="3"/>
+              <text x="485" y="172" text-anchor="middle" fill="#FFE082" font-size="10" font-weight="700">预充电容 ${st.v}V</text>
 
               <!-- PDU & High Voltage Loads -->
-              <rect x="530" y="44" width="198" height="116" rx="10" fill="#131E30" stroke="${st.v >= 360 ? '#34D399' : '#475569'}" stroke-width="2.2"/>
-              <text x="629" y="70" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">高压配电盒 PDU (${st.v}V)</text>
-              <text x="629" y="92" text-anchor="middle" fill="#9FB0C7" font-size="10">MCU · 电动压缩机 · 高压PTC · DC/DC</text>
-              <rect x="548" y="108" width="162" height="34" rx="6" fill="#0F172A" stroke="${hvilOpen ? '#FF3B30' : '#34D399'}" stroke-dasharray="4 3"/>
-              <text x="629" y="129" text-anchor="middle" fill="${hvilOpen ? '#FF3B30' : '#34D399'}" font-size="10" font-weight="700">
+              <rect x="530" y="44" width="198" height="116" rx="10" fill="#250A0F" stroke="${st.v >= 360 ? '#3AE89C' : '#8C583A'}" stroke-width="2.2"/>
+              <text x="629" y="70" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">高压配电盒 PDU (${st.v}V)</text>
+              <text x="629" y="92" text-anchor="middle" fill="#E4CBB0" font-size="10">MCU · 电动压缩机 · 高压PTC · DC/DC</text>
+              <rect x="548" y="108" width="162" height="34" rx="6" fill="#1E080C" stroke="${hvilOpen ? '#FF2A3C' : '#3AE89C'}" stroke-dasharray="4 3"/>
+              <text x="629" y="129" text-anchor="middle" fill="${hvilOpen ? '#FF2A3C' : '#3AE89C'}" font-size="10" font-weight="700">
                 12V 低压互锁链：${hvilOpen ? '断路报警！' : '完整闭合'}
               </text>
             </svg>
@@ -1544,34 +1544,34 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 195" class="sim-svg">
               <!-- DCT Dual Clutch Input -->
-              <rect x="30" y="48" width="210" height="100" rx="10" fill="#131E30" stroke="#38BDF8" stroke-width="2"/>
-              <text x="135" y="72" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">DCT 双离合变速器</text>
-              <rect x="46" y="84" width="178" height="24" rx="5" fill="${clutch === 1 ? '#FF3B30' : '#0F172A'}" fill-opacity="0.35" stroke="${clutch === 1 ? '#FF3B30' : '#334155'}"/>
-              <text x="135" y="100" text-anchor="middle" fill="#F8FAFC" font-size="10">K1 实心轴(1/3/5挡)：${clutch === 1 ? '传递动力 i=3.17' : '预挂待命'}</text>
-              <rect x="46" y="114" width="178" height="24" rx="5" fill="${clutch === 2 ? '#34D399' : '#0F172A'}" fill-opacity="0.35" stroke="${clutch === 2 ? '#34D399' : '#334155'}"/>
-              <text x="135" y="130" text-anchor="middle" fill="#F8FAFC" font-size="10">K2 空心轴(2/4/6挡)：${clutch === 2 ? '无缝接棒 i=2.05' : '预挂2挡待命'}</text>
+              <rect x="30" y="48" width="210" height="100" rx="10" fill="#250A0F" stroke="#F5B942" stroke-width="2"/>
+              <text x="135" y="72" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">DCT 双离合变速器</text>
+              <rect x="46" y="84" width="178" height="24" rx="5" fill="${clutch === 1 ? '#FF2A3C' : '#1E080C'}" fill-opacity="0.35" stroke="${clutch === 1 ? '#FF2A3C' : '#5C2229'}"/>
+              <text x="135" y="100" text-anchor="middle" fill="#FFF9F0" font-size="10">K1 实心轴(1/3/5挡)：${clutch === 1 ? '传递动力 i=3.17' : '预挂待命'}</text>
+              <rect x="46" y="114" width="178" height="24" rx="5" fill="${clutch === 2 ? '#3AE89C' : '#1E080C'}" fill-opacity="0.35" stroke="${clutch === 2 ? '#3AE89C' : '#5C2229'}"/>
+              <text x="135" y="130" text-anchor="middle" fill="#FFF9F0" font-size="10">K2 空心轴(2/4/6挡)：${clutch === 2 ? '无缝接棒 i=2.05' : '预挂2挡待命'}</text>
 
               <!-- Telescoping Prop Shaft -->
               <line x1="240" y1="98" x2="435" y2="98" stroke="#FBBF24" stroke-width="5" pathLength="1" class="bp-flow is-fwd"/>
               <text x="338" y="84" text-anchor="middle" fill="#FDE68A" font-size="10">空心可伸缩传动轴（十字轴万向节）</text>
 
               <!-- Final Drive + Differential + Half Shafts -->
-              <rect x="435" y="64" width="110" height="68" rx="10" fill="#152238" stroke="#38BDF8" stroke-width="2.2"/>
-              <text x="490" y="92" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">主减速+差速器</text>
-              <text x="490" y="112" text-anchor="middle" fill="#38BDF8" font-size="11">壳体 ${nCase} r/min</text>
+              <rect x="435" y="64" width="110" height="68" rx="10" fill="#2D0C13" stroke="#F5B942" stroke-width="2.2"/>
+              <text x="490" y="92" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">主减速+差速器</text>
+              <text x="490" y="112" text-anchor="middle" fill="#F5B942" font-size="11">壳体 ${nCase} r/min</text>
 
               <!-- Left & Right Telescoping Half-Shafts & Wheels -->
-              <line x1="490" y1="28" x2="490" y2="64" stroke="#34D399" stroke-width="4"/>
-              <rect x="454" y="10" width="72" height="20" rx="5" fill="#0F172A" stroke="#34D399" stroke-width="2" transform="rotate(${-steer * 0.45} 490 20)"/>
-              <line x1="490" y1="132" x2="490" y2="168" stroke="#38BDF8" stroke-width="4"/>
-              <rect x="454" y="166" width="72" height="20" rx="5" fill="#0F172A" stroke="#38BDF8" stroke-width="2" transform="rotate(${-steer * 0.45} 490 176)"/>
+              <line x1="490" y1="28" x2="490" y2="64" stroke="#3AE89C" stroke-width="4"/>
+              <rect x="454" y="10" width="72" height="20" rx="5" fill="#1E080C" stroke="#3AE89C" stroke-width="2" transform="rotate(${-steer * 0.45} 490 20)"/>
+              <line x1="490" y1="132" x2="490" y2="168" stroke="#F5B942" stroke-width="4"/>
+              <rect x="454" y="166" width="72" height="20" rx="5" fill="#1E080C" stroke="#F5B942" stroke-width="2" transform="rotate(${-steer * 0.45} 490 176)"/>
 
               <!-- Wheel Speed Telemetry -->
-              <rect x="572" y="34" width="164" height="128" rx="10" fill="#0D1522" stroke="#1E293B"/>
-              <text x="586" y="62" fill="#6EE7B7" font-size="12" font-weight="700">左轮 n左：${nLeft} r/min</text>
-              <text x="586" y="90" fill="#BAE6FD" font-size="12" font-weight="700">右轮 n右：${nRight} r/min</text>
+              <rect x="572" y="34" width="164" height="128" rx="10" fill="#19070A" stroke="#361017"/>
+              <text x="586" y="62" fill="#7CE8FF" font-size="12" font-weight="700">左轮 n左：${nLeft} r/min</text>
+              <text x="586" y="90" fill="#FFE082" font-size="12" font-weight="700">右轮 n右：${nRight} r/min</text>
               <text x="586" y="118" fill="#FDE68A" font-size="11">n左 + n右 = ${nLeft + nRight} = 2n壳</text>
-              <text x="586" y="142" fill="#9FB0C7" font-size="10">双等速万向节可伸缩半轴</text>
+              <text x="586" y="142" fill="#E4CBB0" font-size="10">双等速万向节可伸缩半轴</text>
             </svg>
           </div>
 
@@ -1660,39 +1660,39 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 190" class="sim-svg">
               <!-- Engine -->
-              <rect x="34" y="42" width="134" height="54" rx="8" fill="#131E30" stroke="${m.eng ? '#FBBF24' : '#334155'}" stroke-width="2.2"/>
-              <text x="101" y="66" text-anchor="middle" fill="${m.eng ? '#FDE68A' : '#64748B'}" font-size="12" font-weight="700">骁云混动发动机</text>
-              <text x="101" y="84" text-anchor="middle" fill="#94A3B8" font-size="10">${m.eng ? '高效区运转' : '停机静默'}</text>
+              <rect x="34" y="42" width="134" height="54" rx="8" fill="#250A0F" stroke="${m.eng ? '#FBBF24' : '#5C2229'}" stroke-width="2.2"/>
+              <text x="101" y="66" text-anchor="middle" fill="${m.eng ? '#FDE68A' : '#B68A56'}" font-size="12" font-weight="700">骁云混动发动机</text>
+              <text x="101" y="84" text-anchor="middle" fill="#D6B48C" font-size="10">${m.eng ? '高效区运转' : '停机静默'}</text>
 
               <!-- Generator -->
-              <rect x="218" y="20" width="120" height="44" rx="8" fill="#131E30" stroke="${m.gen ? '#38BDF8' : '#334155'}" stroke-width="2"/>
-              <text x="278" y="46" text-anchor="middle" fill="${m.gen ? '#BAE6FD' : '#64748B'}" font-size="11" font-weight="700">发电机 ${m.gen ? '(发电)' : '(待机)'}</text>
+              <rect x="218" y="20" width="120" height="44" rx="8" fill="#250A0F" stroke="${m.gen ? '#F5B942' : '#5C2229'}" stroke-width="2"/>
+              <text x="278" y="46" text-anchor="middle" fill="${m.gen ? '#FFE082' : '#B68A56'}" font-size="11" font-weight="700">发电机 ${m.gen ? '(发电)' : '(待机)'}</text>
 
               <!-- Direct Drive Clutch -->
-              <rect x="228" y="76" width="100" height="34" rx="6" fill="${m.clutch ? '#450A0A' : '#0F172A'}" stroke="${m.clutch ? '#FF3B30' : '#475569'}" stroke-width="2.2"/>
-              <text x="278" y="97" text-anchor="middle" fill="${m.clutch ? '#FCA5A5' : '#64748B'}" font-size="11" font-weight="700">
+              <rect x="228" y="76" width="100" height="34" rx="6" fill="${m.clutch ? '#450A0A' : '#1E080C'}" stroke="${m.clutch ? '#FF2A3C' : '#8C583A'}" stroke-width="2.2"/>
+              <text x="278" y="97" text-anchor="middle" fill="${m.clutch ? '#FCA5A5' : '#B68A56'}" font-size="11" font-weight="700">
                 直驱离合：${m.clutch ? '结合' : '断开'}
               </text>
 
               <!-- Blade Battery -->
-              <rect x="208" y="130" width="140" height="46" rx="8" fill="#131E30" stroke="${m.batt !== 'idle' ? '#34D399' : '#334155'}" stroke-width="2"/>
-              <text x="278" y="157" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="700">动力电池包</text>
+              <rect x="208" y="130" width="140" height="46" rx="8" fill="#250A0F" stroke="${m.batt !== 'idle' ? '#3AE89C' : '#5C2229'}" stroke-width="2"/>
+              <text x="278" y="157" text-anchor="middle" fill="#7CE8FF" font-size="12" font-weight="700">动力电池包</text>
 
               <!-- Traction Motor -->
-              <rect x="410" y="92" width="136" height="58" rx="9" fill="#131E30" stroke="${m.mot ? '#38BDF8' : '#334155'}" stroke-width="2.2"/>
-              <text x="478" y="118" text-anchor="middle" fill="${m.mot ? '#BAE6FD' : '#64748B'}" font-size="12" font-weight="700">EHS 驱动电机</text>
-              <text x="478" y="136" text-anchor="middle" fill="#94A3B8" font-size="10">${m.mot ? '输出电驱扭矩' : '随动滑行'}</text>
+              <rect x="410" y="92" width="136" height="58" rx="9" fill="#250A0F" stroke="${m.mot ? '#F5B942' : '#5C2229'}" stroke-width="2.2"/>
+              <text x="478" y="118" text-anchor="middle" fill="${m.mot ? '#FFE082' : '#B68A56'}" font-size="12" font-weight="700">EHS 驱动电机</text>
+              <text x="478" y="136" text-anchor="middle" fill="#D6B48C" font-size="10">${m.mot ? '输出电驱扭矩' : '随动滑行'}</text>
 
               <!-- Wheels -->
-              <rect x="615" y="64" width="110" height="72" rx="12" fill="#152238" stroke="#34D399" stroke-width="2.4"/>
-              <text x="670" y="96" text-anchor="middle" fill="#F8FAFC" font-size="13" font-weight="700">驱动车轮</text>
-              <text x="670" y="116" text-anchor="middle" fill="#34D399" font-size="10">单挡减速输出</text>
+              <rect x="615" y="64" width="110" height="72" rx="12" fill="#2D0C13" stroke="#3AE89C" stroke-width="2.4"/>
+              <text x="670" y="96" text-anchor="middle" fill="#FFF9F0" font-size="13" font-weight="700">驱动车轮</text>
+              <text x="670" y="116" text-anchor="middle" fill="#3AE89C" font-size="10">单挡减速输出</text>
 
               <!-- Active Flow Lines -->
-              ${m.gen ? `<path d="M168,56 L218,42 M338,42 L478,92" fill="none" stroke="#38BDF8" stroke-width="3.5" pathLength="1" class="bp-flow is-fwd"/>` : ''}
-              ${m.clutch ? `<path d="M168,84 L228,93 M328,93 L615,93" fill="none" stroke="#FF3B30" stroke-width="3.8" pathLength="1" class="bp-flow is-fwd"/>` : ''}
-              ${m.batt === 'out' ? `<path d="M348,153 L410,128" fill="none" stroke="#34D399" stroke-width="3.5" pathLength="1" class="bp-flow is-fwd"/>` : ''}
-              ${m.mot ? `<path d="M546,118 L615,108" fill="none" stroke="#38BDF8" stroke-width="4" pathLength="1" class="bp-flow is-fwd"/>` : ''}
+              ${m.gen ? `<path d="M168,56 L218,42 M338,42 L478,92" fill="none" stroke="#F5B942" stroke-width="3.5" pathLength="1" class="bp-flow is-fwd"/>` : ''}
+              ${m.clutch ? `<path d="M168,84 L228,93 M328,93 L615,93" fill="none" stroke="#FF2A3C" stroke-width="3.8" pathLength="1" class="bp-flow is-fwd"/>` : ''}
+              ${m.batt === 'out' ? `<path d="M348,153 L410,128" fill="none" stroke="#3AE89C" stroke-width="3.5" pathLength="1" class="bp-flow is-fwd"/>` : ''}
+              ${m.mot ? `<path d="M546,118 L615,108" fill="none" stroke="#F5B942" stroke-width="4" pathLength="1" class="bp-flow is-fwd"/>` : ''}
             </svg>
           </div>
 
@@ -1746,35 +1746,35 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 190" class="sim-svg">
               <!-- NCAP Rigid Barrier Wall -->
-              <rect x="74" y="34" width="26" height="126" fill="#334155" stroke="#FF3B30" stroke-width="2"/>
+              <rect x="74" y="34" width="26" height="126" fill="#5C2229" stroke="#FF2A3C" stroke-width="2"/>
               <text x="64" y="102" text-anchor="end" fill="#FCA5A5" font-size="11" font-weight="700">NCAP刚性壁障</text>
 
               <!-- Zone A: Front Crumple Zone -->
               <rect x="100" y="92" width="${Math.max(48, 140 - crushPx)}" height="44" rx="6"
-                    fill="${rigid ? '#475569' : '#F59E0B'}" fill-opacity="0.35" stroke="${rigid ? '#94A3B8' : '#FBBF24'}" stroke-width="2.4"/>
+                    fill="${rigid ? '#8C583A' : '#F59E0B'}" fill-opacity="0.35" stroke="${rigid ? '#D6B48C' : '#FBBF24'}" stroke-width="2.4"/>
               <text x="${100 + Math.max(48, 140 - crushPx) / 2}" y="118" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">
                 A段溃缩吸能
               </text>
 
               <!-- Zone B: High-Strength Steel Passenger Survival Cell -->
               <g transform="translate(${100 + Math.max(48, 140 - crushPx)}, 54)">
-                <path d="M0,82 L34,12 L196,12 L222,82 Z" fill="#132238" stroke="#34D399" stroke-width="3"/>
-                <text x="112" y="46" text-anchor="middle" fill="#6EE7B7" font-size="12" font-weight="800">B段 高强钢箱型乘员舱</text>
-                <text x="112" y="66" text-anchor="middle" fill="#CBD5E1" font-size="10">1400MPa 防撞梁 · 零变形保生存空间</text>
+                <path d="M0,82 L34,12 L196,12 L222,82 Z" fill="#2A0B11" stroke="#3AE89C" stroke-width="3"/>
+                <text x="112" y="46" text-anchor="middle" fill="#7CE8FF" font-size="12" font-weight="800">B段 高强钢箱型乘员舱</text>
+                <text x="112" y="66" text-anchor="middle" fill="#F3E1C8" font-size="10">1400MPa 防撞梁 · 零变形保生存空间</text>
 
                 <!-- Zone C: Rear Crumple Zone -->
-                <rect x="222" y="38" width="98" height="44" rx="6" fill="#0EA5E9" fill-opacity="0.22" stroke="#38BDF8" stroke-width="2"/>
-                <text x="271" y="64" text-anchor="middle" fill="#BAE6FD" font-size="11">C段后溃缩区</text>
+                <rect x="222" y="38" width="98" height="44" rx="6" fill="#E11D2E" fill-opacity="0.22" stroke="#F5B942" stroke-width="2"/>
+                <text x="271" y="64" text-anchor="middle" fill="#FFE082" font-size="11">C段后溃缩区</text>
               </g>
 
               <!-- Telemetry G-Force Gauge -->
-              <rect x="556" y="38" width="178" height="118" rx="10" fill="#0D1522" stroke="#1E293B"/>
-              <text x="572" y="64" fill="#9FB0C7" font-size="11">乘员承受峰值减速度：</text>
-              <text x="572" y="96" fill="${gForce > 35 ? '#FF3B30' : '#34D399'}" font-size="24" font-weight="800">${gForce} G</text>
-              <text x="572" y="120" fill="${gForce > 35 ? '#FCA5A5' : '#6EE7B7'}" font-size="11" font-weight="700">
+              <rect x="556" y="38" width="178" height="118" rx="10" fill="#19070A" stroke="#361017"/>
+              <text x="572" y="64" fill="#E4CBB0" font-size="11">乘员承受峰值减速度：</text>
+              <text x="572" y="96" fill="${gForce > 35 ? '#FF2A3C' : '#3AE89C'}" font-size="24" font-weight="800">${gForce} G</text>
+              <text x="572" y="120" fill="${gForce > 35 ? '#FCA5A5' : '#7CE8FF'}" font-size="11" font-weight="700">
                 ${gForce > 35 ? '减速度过高危及内脏！' : '溃缩延长缓冲时间 · 乘员安全'}
               </text>
-              <text x="572" y="142" fill="#94A3B8" font-size="10">乘员舱侵入量：${cabinDeform} mm</text>
+              <text x="572" y="142" fill="#D6B48C" font-size="10">乘员舱侵入量：${cabinDeform} mm</text>
             </svg>
           </div>
 
@@ -1855,41 +1855,41 @@
             <svg viewBox="0 0 760 195" class="sim-svg">
               <!-- Left Half: Cornering Anti-Roll Bar Demo -->
               <g transform="translate(185, 118)">
-                <line x1="-130" y1="46" x2="130" y2="46" stroke="#334155" stroke-width="2"/>
-                <rect x="-105" y="6" width="24" height="40" rx="5" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
-                <rect x="81" y="6" width="24" height="40" rx="5" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+                <line x1="-130" y1="46" x2="130" y2="46" stroke="#5C2229" stroke-width="2"/>
+                <rect x="-105" y="6" width="24" height="40" rx="5" fill="#361017" stroke="#D6B48C" stroke-width="2"/>
+                <rect x="81" y="6" width="24" height="40" rx="5" fill="#361017" stroke="#D6B48C" stroke-width="2"/>
                 <!-- Sway Bar -->
                 ${
                   hasBar
-                    ? `<path d="M-93,26 L-65,38 L65,38 L93,26" fill="none" stroke="#FF3B30" stroke-width="3.5"/>`
+                    ? `<path d="M-93,26 L-65,38 L65,38 L93,26" fill="none" stroke="#FF2A3C" stroke-width="3.5"/>`
                     : ''
                 }
                 <!-- Tilting Body -->
                 <g transform="rotate(${rollDeg})">
-                  <rect x="-92" y="-44" width="184" height="46" rx="10" fill="#152238" stroke="${hasBar ? '#34D399' : '#FF3B30'}" stroke-width="2.4"/>
-                  <text x="0" y="-17" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700">急弯车身侧倾 ${rollDeg}°</text>
+                  <rect x="-92" y="-44" width="184" height="46" rx="10" fill="#2D0C13" stroke="${hasBar ? '#3AE89C' : '#FF2A3C'}" stroke-width="2.4"/>
+                  <text x="0" y="-17" text-anchor="middle" fill="#FFF9F0" font-size="12" font-weight="700">急弯车身侧倾 ${rollDeg}°</text>
                 </g>
-                <text x="0" y="66" text-anchor="middle" fill="#9FB0C7" font-size="10">悬架：弹簧缓冲 · 减振器减振 · 导向机构定类型</text>
+                <text x="0" y="66" text-anchor="middle" fill="#E4CBB0" font-size="10">悬架：弹簧缓冲 · 减振器减振 · 导向机构定类型</text>
               </g>
 
               <!-- Right Half: 4-Wheel Alignment Geometric Blueprint -->
               <g transform="translate(555, 98)">
-                <rect x="-175" y="-76" width="350" height="156" rx="10" fill="#0D1522" stroke="#1E293B"/>
-                <text x="-155" y="-50" fill="#38BDF8" font-size="12" font-weight="700">${p.name} · ${p.view}</text>
-                <line x1="0" y1="-34" x2="0" y2="62" stroke="#475569" stroke-dasharray="4 4"/>
+                <rect x="-175" y="-76" width="350" height="156" rx="10" fill="#19070A" stroke="#361017"/>
+                <text x="-155" y="-50" fill="#F5B942" font-size="12" font-weight="700">${p.name} · ${p.view}</text>
+                <line x1="0" y1="-34" x2="0" y2="62" stroke="#8C583A" stroke-dasharray="4 4"/>
                 ${
                   param === 'camber'
-                    ? `<rect x="-12" y="-26" width="24" height="78" rx="5" fill="#1E293B" stroke="#38BDF8" stroke-width="2.5" transform="rotate(9 0 15)"/>
-                       <text x="48" y="14" fill="#BAE6FD" font-size="11">车轮中心线向外倾 (+γ)</text>`
+                    ? `<rect x="-12" y="-26" width="24" height="78" rx="5" fill="#361017" stroke="#F5B942" stroke-width="2.5" transform="rotate(9 0 15)"/>
+                       <text x="48" y="14" fill="#FFE082" font-size="11">车轮中心线向外倾 (+γ)</text>`
                     : param === 'toe'
-                    ? `<rect x="-56" y="-24" width="18" height="68" rx="4" fill="#1E293B" stroke="#34D399" stroke-width="2.5" transform="rotate(8 -47 10)"/>
-                       <rect x="38" y="-24" width="18" height="68" rx="4" fill="#1E293B" stroke="#34D399" stroke-width="2.5" transform="rotate(-8 47 10)"/>
-                       <text x="0" y="-30" text-anchor="middle" fill="#6EE7B7" font-size="11">车头前进方向 ↑ (前端距离 A &lt; 后端 B)</text>`
+                    ? `<rect x="-56" y="-24" width="18" height="68" rx="4" fill="#361017" stroke="#3AE89C" stroke-width="2.5" transform="rotate(8 -47 10)"/>
+                       <rect x="38" y="-24" width="18" height="68" rx="4" fill="#361017" stroke="#3AE89C" stroke-width="2.5" transform="rotate(-8 47 10)"/>
+                       <text x="0" y="-30" text-anchor="middle" fill="#7CE8FF" font-size="11">车头前进方向 ↑ (前端距离 A &lt; 后端 B)</text>`
                     : param === 'kingpin_in'
-                    ? `<rect x="18" y="-24" width="22" height="76" rx="5" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
-                       <line x1="-18" y1="-30" x2="14" y2="54" stroke="#FF3B30" stroke-width="3"/>
+                    ? `<rect x="18" y="-24" width="22" height="76" rx="5" fill="#361017" stroke="#D6B48C" stroke-width="2"/>
+                       <line x1="-18" y1="-30" x2="14" y2="54" stroke="#FF2A3C" stroke-width="3"/>
                        <text x="-145" y="14" fill="#FCA5A5" font-size="11">主销轴线内倾 → 重力回正</text>`
-                    : `<circle cx="0" cy="18" r="34" fill="none" stroke="#38BDF8" stroke-width="3"/>
+                    : `<circle cx="0" cy="18" r="34" fill="none" stroke="#F5B942" stroke-width="3"/>
                        <line x1="-14" y1="-32" x2="16" y2="52" stroke="#FBBF24" stroke-width="3"/>
                        <text x="44" y="14" fill="#FDE68A" font-size="11">主销后倾 → 高速直线稳定</text>`
                 }
@@ -1954,30 +1954,30 @@
             <svg viewBox="0 0 760 195" class="sim-svg">
               <!-- Turning Radius Arc -->
               <path d="${sbw4ws && speed < 50 ? 'M140,165 Q210,36 420,44' : 'M140,165 Q260,82 520,76'}"
-                    fill="none" stroke="${sbw4ws ? '#34D399' : '#38BDF8'}" stroke-width="3" stroke-dasharray="8 6"/>
+                    fill="none" stroke="${sbw4ws ? '#3AE89C' : '#F5B942'}" stroke-width="3" stroke-dasharray="8 6"/>
 
               <!-- Top-down Car Chassis -->
               <g transform="translate(230, 112)">
-                <rect x="-82" y="-34" width="164" height="68" rx="14" fill="#152238" stroke="#38BDF8" stroke-width="2"/>
+                <rect x="-82" y="-34" width="164" height="68" rx="14" fill="#2D0C13" stroke="#F5B942" stroke-width="2"/>
                 <!-- Front Wheels (turned -24 deg) -->
-                <rect x="42" y="-44" width="32" height="11" rx="3" fill="#38BDF8" transform="rotate(-24 58 -38)"/>
-                <rect x="42" y="33" width="32" height="11" rx="3" fill="#38BDF8" transform="rotate(-20 58 38)"/>
+                <rect x="42" y="-44" width="32" height="11" rx="3" fill="#F5B942" transform="rotate(-24 58 -38)"/>
+                <rect x="42" y="33" width="32" height="11" rx="3" fill="#F5B942" transform="rotate(-20 58 38)"/>
                 <!-- Rear Wheels (counter-phase at low speed, in-phase at high speed if 4WS) -->
-                <rect x="-74" y="-44" width="32" height="11" rx="3" fill="${sbw4ws ? '#34D399' : '#64748B'}"
+                <rect x="-74" y="-44" width="32" height="11" rx="3" fill="${sbw4ws ? '#3AE89C' : '#B68A56'}"
                       transform="rotate(${!sbw4ws ? 0 : speed < 50 ? 12 : -8} -58 -38)"/>
-                <rect x="-74" y="33" width="32" height="11" rx="3" fill="${sbw4ws ? '#34D399' : '#64748B'}"
+                <rect x="-74" y="33" width="32" height="11" rx="3" fill="${sbw4ws ? '#3AE89C' : '#B68A56'}"
                       transform="rotate(${!sbw4ws ? 0 : speed < 50 ? 12 : -8} -58 38)"/>
                 <!-- SBW Wire-only Decoupled Link -->
-                <line x1="-15" y1="0" x2="52" y2="0" stroke="${sbw4ws ? '#FF3B30' : '#94A3B8'}" stroke-width="2.5" stroke-dasharray="${sbw4ws ? '4 3' : '0'}"/>
-                <text x="0" y="4" text-anchor="middle" fill="#F8FAFC" font-size="10">${sbw4ws ? '全电控无机械轴(路感+执行双电机)' : '机械齿轮齿条连接'}</text>
+                <line x1="-15" y1="0" x2="52" y2="0" stroke="${sbw4ws ? '#FF2A3C' : '#D6B48C'}" stroke-width="2.5" stroke-dasharray="${sbw4ws ? '4 3' : '0'}"/>
+                <text x="0" y="4" text-anchor="middle" fill="#FFF9F0" font-size="10">${sbw4ws ? '全电控无机械轴(路感+执行双电机)' : '机械齿轮齿条连接'}</text>
               </g>
 
               <!-- Right Telemetry Card -->
-              <rect x="460" y="30" width="270" height="136" rx="10" fill="#0D1522" stroke="#1E293B"/>
-              <text x="478" y="58" fill="#9FB0C7" font-size="11">EPS 助力电机电流（只在转向时耗电）：</text>
-              <text x="478" y="88" fill="#38BDF8" font-size="22" font-weight="800">${assistCurrent} A · ${speed < 35 ? '轻盈省力' : speed < 85 ? '均衡线性' : '高速沉稳防飘'}</text>
-              <text x="478" y="116" fill="#34D399" font-size="12" font-weight="700">最小转弯半径：${radiusM}</text>
-              <text x="478" y="140" fill="#CBD5E1" font-size="11">${sbw4ws ? rearMode : '后轮固定 0°，无主动转向'}</text>
+              <rect x="460" y="30" width="270" height="136" rx="10" fill="#19070A" stroke="#361017"/>
+              <text x="478" y="58" fill="#E4CBB0" font-size="11">EPS 助力电机电流（只在转向时耗电）：</text>
+              <text x="478" y="88" fill="#F5B942" font-size="22" font-weight="800">${assistCurrent} A · ${speed < 35 ? '轻盈省力' : speed < 85 ? '均衡线性' : '高速沉稳防飘'}</text>
+              <text x="478" y="116" fill="#3AE89C" font-size="12" font-weight="700">最小转弯半径：${radiusM}</text>
+              <text x="478" y="140" fill="#F3E1C8" font-size="11">${sbw4ws ? rearMode : '后轮固定 0°，无主动转向'}</text>
             </svg>
           </div>
 
@@ -2038,41 +2038,41 @@
           <svg viewBox="0 0 760 215" class="sim-svg">
             <!-- Left: Adhesion Curve Chart (S = 0..100%) -->
             <g transform="translate(46, 26)">
-              <rect x="0" y="0" width="270" height="162" rx="8" fill="#090E17" stroke="#1E293B"/>
-              <line x1="34" y1="134" x2="252" y2="134" stroke="#475569"/>
-              <line x1="34" y1="18" x2="34" y2="134" stroke="#475569"/>
+              <rect x="0" y="0" width="270" height="162" rx="8" fill="#0D0406" stroke="#361017"/>
+              <line x1="34" y1="134" x2="252" y2="134" stroke="#8C583A"/>
+              <line x1="34" y1="18" x2="34" y2="134" stroke="#8C583A"/>
               <!-- Optimal 15-25% ABS Window -->
-              <rect x="66" y="18" width="28" height="116" fill="#34D399" fill-opacity="0.14"/>
-              <text x="80" y="14" text-anchor="middle" fill="#34D399" font-size="9" font-weight="700">ABS 20%峰值区</text>
+              <rect x="66" y="18" width="28" height="116" fill="#3AE89C" fill-opacity="0.14"/>
+              <text x="80" y="14" text-anchor="middle" fill="#3AE89C" font-size="9" font-weight="700">ABS 20%峰值区</text>
               <!-- Longitudinal Curve (Red/Cyan) -->
-              <path d="M34,126 Q62,24 78,24 Q145,28 248,54" fill="none" stroke="#FF3B30" stroke-width="2.6"/>
+              <path d="M34,126 Q62,24 78,24 Q145,28 248,54" fill="none" stroke="#FF2A3C" stroke-width="2.6"/>
               <!-- Lateral Steering Curve (Cyan) -->
-              <path d="M34,28 Q110,48 248,130" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-dasharray="5 3"/>
+              <path d="M34,28 Q110,48 248,130" fill="none" stroke="#F5B942" stroke-width="2.4" stroke-dasharray="5 3"/>
               <!-- Live Slip Cursor -->
               <line id="s72-cur" x1="78" y1="18" x2="78" y2="134" stroke="#FBBF24" stroke-width="2"/>
-              <circle id="s72-dot-b" cx="78" cy="24" r="4.5" fill="#FF3B30"/>
-              <circle id="s72-dot-s" cx="78" cy="40" r="4.5" fill="#38BDF8"/>
-              <text x="142" y="152" text-anchor="middle" fill="#9FB0C7" font-size="10">滑移率 S (0%纯滚 → 20%最佳 → 100%抱死)</text>
+              <circle id="s72-dot-b" cx="78" cy="24" r="4.5" fill="#FF2A3C"/>
+              <circle id="s72-dot-s" cx="78" cy="40" r="4.5" fill="#F5B942"/>
+              <text x="142" y="152" text-anchor="middle" fill="#E4CBB0" font-size="10">滑移率 S (0%纯滚 → 20%最佳 → 100%抱死)</text>
             </g>
 
             <!-- Right: Dual-Lane Emergency Braking & Obstacle Avoidance Track -->
             <g transform="translate(342, 24)">
-              <rect x="0" y="0" width="390" height="166" rx="10" fill="#0B111B" stroke="#1E293B"/>
-              <line x1="12" y1="83" x2="378" y2="83" stroke="#334155" stroke-dasharray="10 8"/>
+              <rect x="0" y="0" width="390" height="166" rx="10" fill="#110507" stroke="#361017"/>
+              <line x1="12" y1="83" x2="378" y2="83" stroke="#5C2229" stroke-dasharray="10 8"/>
 
               <!-- Lane 1: With ABS (S=20%, steers safely around cone!) -->
-              <text x="14" y="20" fill="#34D399" font-size="11" font-weight="700">A车：开启 ABS (控滑移率≈20% · 保横向附着可转向避障)</text>
+              <text x="14" y="20" fill="#3AE89C" font-size="11" font-weight="700">A车：开启 ABS (控滑移率≈20% · 保横向附着可转向避障)</text>
               <circle cx="290" cy="54" r="11" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
               <g id="s72-car-abs" transform="translate(260, 26)">
-                <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#064E3B" stroke="#3AE89C" stroke-width="2"/>
                 <text x="0" y="4" text-anchor="middle" fill="#ECFDF5" font-size="9" font-weight="700">ABS 20%</text>
               </g>
 
               <!-- Lane 2: Locked Wheels (S=100%, skids straight into obstacle & fishtails!) -->
-              <text x="14" y="104" fill="#FF3B30" font-size="11" font-weight="700">B车：无 ABS 踩死 (S=100%抱死 · 横向附着≈0 丧失转向甩尾！)</text>
+              <text x="14" y="104" fill="#FF2A3C" font-size="11" font-weight="700">B车：无 ABS 踩死 (S=100%抱死 · 横向附着≈0 丧失转向甩尾！)</text>
               <circle cx="290" cy="136" r="11" fill="#F97316" stroke="#FFF" stroke-width="1.5"/>
               <g id="s72-car-lock" transform="translate(285, 136) rotate(26)">
-                <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#450A0A" stroke="#FF3B30" stroke-width="2"/>
+                <rect x="-28" y="-12" width="56" height="24" rx="6" fill="#450A0A" stroke="#FF2A3C" stroke-width="2"/>
                 <text x="0" y="4" text-anchor="middle" fill="#FECACA" font-size="9" font-weight="700">100%抱死</text>
               </g>
             </g>
@@ -2187,26 +2187,26 @@
           <div class="sim-viewport">
             <svg viewBox="0 0 760 195" class="sim-svg">
               <g transform="translate(230, 126) rotate(${-Math.min(grade * 0.5, 16)})">
-                <line x1="-190" y1="28" x2="220" y2="28" stroke="${phi < 0.3 ? '#BAE6FD' : '#475569'}" stroke-width="3"/>
-                <rect x="-72" y="-22" width="144" height="38" rx="10" fill="#152238" stroke="#38BDF8" stroke-width="2.2"/>
-                <circle cx="-44" cy="18" r="13" fill="#0F172A" stroke="${slipWarn ? '#FF3B30' : '#34D399'}" stroke-width="3"/>
-                <circle cx="44" cy="18" r="13" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>
+                <line x1="-190" y1="28" x2="220" y2="28" stroke="${phi < 0.3 ? '#FFE082' : '#8C583A'}" stroke-width="3"/>
+                <rect x="-72" y="-22" width="144" height="38" rx="10" fill="#2D0C13" stroke="#F5B942" stroke-width="2.2"/>
+                <circle cx="-44" cy="18" r="13" fill="#1E080C" stroke="${slipWarn ? '#FF2A3C' : '#3AE89C'}" stroke-width="3"/>
+                <circle cx="44" cy="18" r="13" fill="#1E080C" stroke="#D6B48C" stroke-width="3"/>
                 <!-- Ft Forward Vector -->
-                <line x1="74" y1="-2" x2="${74 + Math.min(130, FtReq / 45)}" y2="-2" stroke="#34D399" stroke-width="4"/>
-                <text x="84" y="-10" fill="#6EE7B7" font-size="11" font-weight="700">驱动力 Ft=${FtReq}N</text>
+                <line x1="74" y1="-2" x2="${74 + Math.min(130, FtReq / 45)}" y2="-2" stroke="#3AE89C" stroke-width="4"/>
+                <text x="84" y="-10" fill="#7CE8FF" font-size="11" font-weight="700">驱动力 Ft=${FtReq}N</text>
                 <!-- Sum Resistance Backward Vector -->
-                <line x1="-74" y1="-2" x2="${-74 - Math.min(125, sumR / 45)}" y2="-2" stroke="#FF3B30" stroke-width="4"/>
+                <line x1="-74" y1="-2" x2="${-74 - Math.min(125, sumR / 45)}" y2="-2" stroke="#FF2A3C" stroke-width="4"/>
                 <text x="-84" y="-10" text-anchor="end" fill="#FCA5A5" font-size="11" font-weight="700">总阻力 ΣF=${sumR}N</text>
               </g>
 
-              <rect x="475" y="24" width="258" height="146" rx="10" fill="#0D1522" stroke="#1E293B"/>
-              <text x="492" y="48" fill="#BAE6FD" font-size="11">常存阻力：滚动 Ff=${Ff}N · 空气 Fw=${Fw}N(∝u²)</text>
+              <rect x="475" y="24" width="258" height="146" rx="10" fill="#19070A" stroke="#361017"/>
+              <text x="492" y="48" fill="#FFE082" font-size="11">常存阻力：滚动 Ff=${Ff}N · 空气 Fw=${Fw}N(∝u²)</text>
               <text x="492" y="70" fill="#FDE68A" font-size="11">坡度阻力 Fi=${Fi}N（100%坡度 = 45°角）</text>
-              <text x="492" y="96" fill="#CBD5E1" font-size="11">地面附着极限 Fφ = FZ·φ = ${Fphi} N</text>
-              <text x="492" y="126" fill="${slipWarn ? '#FF3B30' : '#34D399'}" font-size="13" font-weight="800">
+              <text x="492" y="96" fill="#F3E1C8" font-size="11">地面附着极限 Fφ = FZ·φ = ${Fphi} N</text>
+              <text x="492" y="126" fill="${slipWarn ? '#FF2A3C' : '#3AE89C'}" font-size="13" font-weight="800">
                 ${slipWarn ? '⚠ Ft > Fφ：突破附着极限，驱动轮原地打滑！' : '✓ Ft ≤ Fφ：地面抓地稳固，有效加速爬坡'}
               </text>
-              <text x="492" y="150" fill="#94A3B8" font-size="10">纯电经济性看 Wh/km · 燃油看 L/100km</text>
+              <text x="492" y="150" fill="#D6B48C" font-size="10">纯电经济性看 Wh/km · 燃油看 L/100km</text>
             </svg>
           </div>
 
@@ -2257,16 +2257,16 @@
 
     function render() {
       let hzTag = '非共振平缓频段';
-      let hzColor = '#34D399';
+      let hzColor = '#3AE89C';
       if (hz >= 0.5 && hz <= 2.0) {
         hzTag = '【水平方向最敏感频段 0.5–2Hz · 极易晕车！(加权×1.4)】';
         hzColor = '#FBBF24';
       } else if (hz >= 4.0 && hz <= 8.0) {
         hzTag = '【垂直敏感区 4–8Hz · 人体内脏器官强烈共振！】';
-        hzColor = '#FF3B30';
+        hzColor = '#FF2A3C';
       } else if (hz > 8.0 && hz <= 12.5) {
         hzTag = '【垂直敏感区 8–12.5Hz · 人体脊椎系统强烈共振！】';
-        hzColor = '#FF3B30';
+        hzColor = '#FF2A3C';
       }
 
       el.innerHTML = `
@@ -2288,28 +2288,28 @@
             <div class="sim-viewport">
               <svg viewBox="0 0 760 190" class="sim-svg">
                 <!-- Ideal Neutral Reference Arc -->
-                <path d="M90,158 Q280,145 520,56" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="6 5"/>
-                <text x="530" y="54" fill="#94A3B8" font-size="10">中性转向基准线</text>
+                <path d="M90,158 Q280,145 520,56" fill="none" stroke="#B68A56" stroke-width="2" stroke-dasharray="6 5"/>
+                <text x="530" y="54" fill="#D6B48C" font-size="10">中性转向基准线</text>
 
                 <!-- Understeer Safe Wider Arc -->
-                <path d="M90,158 Q330,152 630,96" fill="none" stroke="#34D399" stroke-width="${steerType === 'under' ? '4' : '1.5'}"/>
-                <text x="605" y="116" fill="#6EE7B7" font-size="11" font-weight="700">不足转向（轿车安全标配）</text>
+                <path d="M90,158 Q330,152 630,96" fill="none" stroke="#3AE89C" stroke-width="${steerType === 'under' ? '4' : '1.5'}"/>
+                <text x="605" y="116" fill="#7CE8FF" font-size="11" font-weight="700">不足转向（轿车安全标配）</text>
 
                 <!-- Oversteer Spin vs ESP Corrected -->
                 ${
                   steerType === 'over_no_esp'
-                    ? `<path d="M90,158 Q230,130 330,36" fill="none" stroke="#FF3B30" stroke-width="4"/>
+                    ? `<path d="M90,158 Q230,130 330,36" fill="none" stroke="#FF2A3C" stroke-width="4"/>
                        <g transform="translate(332, 42) rotate(-65)">
-                         <rect x="-26" y="-13" width="52" height="26" rx="6" fill="#450A0A" stroke="#FF3B30" stroke-width="2"/>
+                         <rect x="-26" y="-13" width="52" height="26" rx="6" fill="#450A0A" stroke="#FF2A3C" stroke-width="2"/>
                        </g>
-                       <text x="355" y="34" fill="#FF3B30" font-size="12" font-weight="800">过多转向 / 后轮先抱死：剧烈甩尾失控！</text>`
+                       <text x="355" y="34" fill="#FF2A3C" font-size="12" font-weight="800">过多转向 / 后轮先抱死：剧烈甩尾失控！</text>`
                     : steerType === 'over_esp'
-                    ? `<path d="M90,158 Q270,138 505,52" fill="none" stroke="#38BDF8" stroke-width="4"/>
+                    ? `<path d="M90,158 Q270,138 505,52" fill="none" stroke="#F5B942" stroke-width="4"/>
                        <g transform="translate(360, 96) rotate(-20)">
-                         <rect x="-30" y="-15" width="60" height="30" rx="6" fill="#152238" stroke="#38BDF8" stroke-width="2"/>
-                         <circle cx="20" cy="15" r="7" fill="#FF3B30"/>
+                         <rect x="-30" y="-15" width="60" height="30" rx="6" fill="#2D0C13" stroke="#F5B942" stroke-width="2"/>
+                         <circle cx="20" cy="15" r="7" fill="#FF2A3C"/>
                        </g>
-                       <text x="395" y="138" fill="#BAE6FD" font-size="11" font-weight="700">ESP 独立点刹【外侧前轮】产生反向回正力矩救车！</text>`
+                       <text x="395" y="138" fill="#FFE082" font-size="11" font-weight="700">ESP 独立点刹【外侧前轮】产生反向回正力矩救车！</text>`
                     : ''
                 }
               </svg>
@@ -2328,26 +2328,26 @@
               : `
             <div class="sim-viewport">
               <svg viewBox="0 0 760 190" class="sim-svg">
-                <rect x="48" y="34" width="664" height="122" rx="10" fill="#090E17" stroke="#1E293B"/>
+                <rect x="48" y="34" width="664" height="122" rx="10" fill="#0D0406" stroke="#361017"/>
                 <!-- Frequency Bands -->
                 <rect x="66" y="48" width="76" height="92" rx="6" fill="#FBBF24" fill-opacity="0.2" stroke="#FBBF24"/>
                 <text x="104" y="88" text-anchor="middle" fill="#FDE68A" font-size="11" font-weight="700">0.5–2 Hz</text>
                 <text x="104" y="106" text-anchor="middle" fill="#FDE68A" font-size="10">水平最敏感</text>
 
-                <rect x="195" y="48" width="140" height="92" rx="6" fill="#FF3B30" fill-opacity="0.22" stroke="#FF3B30"/>
+                <rect x="195" y="48" width="140" height="92" rx="6" fill="#FF2A3C" fill-opacity="0.22" stroke="#FF2A3C"/>
                 <text x="265" y="88" text-anchor="middle" fill="#FECACA" font-size="11" font-weight="700">4–8 Hz</text>
                 <text x="265" y="106" text-anchor="middle" fill="#FECACA" font-size="10">垂直·内脏共振</text>
 
-                <rect x="340" y="48" width="155" height="92" rx="6" fill="#FF3B30" fill-opacity="0.18" stroke="#F97316"/>
+                <rect x="340" y="48" width="155" height="92" rx="6" fill="#FF2A3C" fill-opacity="0.18" stroke="#F97316"/>
                 <text x="417" y="88" text-anchor="middle" fill="#FED7AA" font-size="11" font-weight="700">8–12.5 Hz</text>
                 <text x="417" y="106" text-anchor="middle" fill="#FED7AA" font-size="10">垂直·脊椎共振</text>
 
-                <rect x="502" y="48" width="192" height="92" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399"/>
-                <text x="598" y="88" text-anchor="middle" fill="#6EE7B7" font-size="11" font-weight="700">&gt;12.5 Hz 高频振动</text>
-                <text x="598" y="106" text-anchor="middle" fill="#9FB0C7" font-size="10">座椅海绵与橡胶衬套易滤除</text>
+                <rect x="502" y="48" width="192" height="92" rx="6" fill="#3AE89C" fill-opacity="0.12" stroke="#3AE89C"/>
+                <text x="598" y="88" text-anchor="middle" fill="#7CE8FF" font-size="11" font-weight="700">&gt;12.5 Hz 高频振动</text>
+                <text x="598" y="106" text-anchor="middle" fill="#E4CBB0" font-size="10">座椅海绵与橡胶衬套易滤除</text>
 
                 <!-- Current Hz Marker -->
-                <line x1="${55 + (hz / 20) * 635}" y1="38" x2="${55 + (hz / 20) * 635}" y2="150" stroke="#38BDF8" stroke-width="3"/>
+                <line x1="${55 + (hz / 20) * 635}" y1="38" x2="${55 + (hz / 20) * 635}" y2="150" stroke="#F5B942" stroke-width="3"/>
               </svg>
             </div>
             <div class="sim-controls">
