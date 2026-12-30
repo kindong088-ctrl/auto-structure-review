@@ -74,16 +74,33 @@
   }
 
   // =========================================================================
-  // 1. ROG / GUNDAM-GRADE 2.35s FULL-SCREEN IRON MAN MECHA ASSEMBLY SEQUENCE
+  // 1. 5.05s CINEMATIC 3D IRON MAN MARK-85 HELMET SUIT-UP & REAL FOLEY SYNC
   // =========================================================================
   let faceplateTl = null;
-  function playFaceplateBoot(withAudio) {
+  let pendingUnlockCleanup = null;
+
+  function clearUnlockListeners() {
+    if (pendingUnlockCleanup) {
+      pendingUnlockCleanup();
+      pendingUnlockCleanup = null;
+    }
+  }
+
+  function buildFaceplateTimeline(seekParam) {
     const bootEl = document.getElementById('faceplate-boot');
     const backdrop = document.getElementById('fp-backdrop');
     const shakeStage = document.getElementById('fp-shake-stage');
+    const hudRings = document.getElementById('fp-hud-rings');
     const cadLines = bootEl ? bootEl.querySelectorAll('.cad-line') : [];
-    const pieces = bootEl ? bootEl.querySelectorAll('.fp-piece') : [];
+    const waveEndo = bootEl ? bootEl.querySelectorAll('.fp-wave-endo') : [];
+    const waveCrimson = bootEl ? bootEl.querySelectorAll('.fp-wave-crimson') : [];
+    const goldenMask = document.getElementById('fp-golden-mask');
+    const goldSubs = bootEl ? bootEl.querySelectorAll('.fp-gold-sub') : [];
+    const goldSeams = bootEl ? bootEl.querySelectorAll('.fp-gold-seam') : [];
+    const unifiedSheen = document.getElementById('fp-unified-sheen');
+    const eyeBezels = document.getElementById('fp-eye-bezels');
     const eyes = document.getElementById('fp-eyes');
+    const chestArc = document.getElementById('fp-chest-arc');
     const anamorphic = document.getElementById('fp-anamorphic');
     const shockRing = document.getElementById('fp-shock-ring');
     const sparks = document.getElementById('fp-sparks');
@@ -91,134 +108,249 @@
     const exitBot = document.getElementById('fp-exit-bottom');
     const exitLeft = document.getElementById('fp-exit-left');
     const exitRight = document.getElementById('fp-exit-right');
-
-    if (!bootEl || !pieces.length || !window.gsap) {
-      if (bootEl) bootEl.hidden = true;
-      return;
-    }
-
-    if (faceplateTl) {
-      faceplateTl.kill();
-      faceplateTl = null;
-    }
-
-    bootEl.hidden = false;
-    document.documentElement.classList.add('boot-lock');
-    if (withAudio && window.StarkAudio) {
-      window.StarkAudio.unlockAndPlayBootIfRunning();
-      window.StarkAudio.playMechaAssemblySequence();
-    } else if (window.StarkAudio) {
-      // Plays automatically if browser AudioContext is already unlocked
-      window.StarkAudio.playMechaAssemblySequence();
-    }
+    const unlockBtn = document.getElementById('fp-reactor-unlock');
 
     const g = window.gsap;
-    const seekParam = new URLSearchParams(window.location.search).get('bootT');
-
-    faceplateTl = g.timeline({
+    const tl = g.timeline({
+      paused: true,
       onComplete: () => {
         if (seekParam === null) {
           bootEl.hidden = true;
+          bootEl.classList.remove('is-gated');
+          if (unlockBtn) unlockBtn.hidden = true;
           document.documentElement.classList.remove('boot-lock');
           faceplateTl = null;
         }
       }
     });
 
-    // Reset all mechanical rails, CAD paths, and sub-assemblies
-    faceplateTl
-      .set(backdrop, { autoAlpha: 1 })
+    // Reset all stages, rails, CAD paths, and sub-assemblies
+    tl.set(backdrop, { autoAlpha: 1 })
       .set(shakeStage, { x: 0, y: 0 })
+      .set(hudRings, { autoAlpha: 0.35, rotation: -18, svgOrigin: '720 405' })
       .set([exitTop, exitBot, exitLeft, exitRight], { x: 0, y: 0, autoAlpha: 1 })
       .set(cadLines, { strokeDashoffset: 1, autoAlpha: 1 })
-      .set(eyes, { autoAlpha: 0.04 })
-      .set(anamorphic, { autoAlpha: 0, scaleX: 0.06, scaleY: 1, svgOrigin: '720 410' })
-      .set(shockRing, { autoAlpha: 0, attr: { r: 36, 'stroke-width': 14 } })
-      .set(sparks, { autoAlpha: 0, scale: 0.48, svgOrigin: '720 445' });
+      .set(goldenMask, { y: -96, scale: 1.15, svgOrigin: '720 385', autoAlpha: 1 })
+      .set(goldSeams, { strokeOpacity: 0.9, strokeWidth: 1.6 })
+      .set(unifiedSheen, { autoAlpha: 0 })
+      .set(eyeBezels, { autoAlpha: 0 })
+      .set(eyes, { autoAlpha: 0.05 })
+      .set(chestArc, { autoAlpha: 0.08 })
+      .set(anamorphic, { autoAlpha: 0, scaleX: 0.06, scaleY: 1, svgOrigin: '720 366' })
+      .set(shockRing, { autoAlpha: 0, attr: { r: 44, 'stroke-width': 14 } })
+      .set(sparks, { autoAlpha: 0, scale: 0.72, svgOrigin: '720 395' });
 
-    pieces.forEach((p) => {
-      g.set(p, {
+    waveEndo.forEach((p) => {
+      tl.set(p, {
         x: Number(p.dataset.fx || 0),
         y: Number(p.dataset.fy || 0),
         rotation: Number(p.dataset.fr || 0),
-        svgOrigin: '720 450',
+        svgOrigin: '720 430',
         autoAlpha: 0
       });
     });
 
-    // PHASE 1 (0.00s -> 0.84s): 56 High-Speed Golden & Crimson CAD Laser Lines Draw-On
-    faceplateTl.to(
+    waveCrimson.forEach((p) => {
+      tl.set(p, {
+        x: Number(p.dataset.fx || 0),
+        y: Number(p.dataset.fy || 0),
+        rotation: Number(p.dataset.fr || 0),
+        svgOrigin: '720 420',
+        autoAlpha: 0
+      });
+    });
+
+    goldSubs.forEach((p) => {
+      tl.set(p, {
+        x: Number(p.dataset.gx || 0),
+        y: Number(p.dataset.gy || 0),
+        rotation: Number(p.dataset.gr || 0),
+        svgOrigin: '720 420',
+        autoAlpha: 0
+      });
+    });
+
+    // Ambient HUD ring counter-rotation across the 5.05s sequence
+    tl.to(hudRings, { rotation: 24, duration: 5.0, ease: 'none' }, 0);
+
+    // PHASE 1 (0.00s -> 1.42s): 94 Glowing J.A.R.V.I.S. Laser CAD Blueprint Curves Draw-On
+    tl.to(
       cadLines,
       {
         strokeDashoffset: 0,
-        duration: 0.52,
-        stagger: { amount: 0.34, from: 'center' },
+        duration: 0.88,
+        stagger: { amount: 0.54, from: 'center' },
         ease: 'power2.inOut'
       },
       0
     );
 
-    // PHASE 2 (0.60s -> 0.98s): 14 Multi-Plane 3D Armor Sub-Assemblies High-Velocity Inbound Fly-In
-    faceplateTl.to(pieces, { autoAlpha: 1, duration: 0.08, ease: 'none' }, 0.60);
-    faceplateTl.to(
-      pieces,
+    // PHASE 2A (1.32s -> 1.88s): Internal Gunmetal Endoskeleton, Servo Gears, Neck & Gantry Arms Lock
+    tl.to(waveEndo, { autoAlpha: 1, duration: 0.12, ease: 'none' }, 1.32);
+    tl.to(
+      waveEndo,
       {
         x: 0,
         y: 0,
         rotation: 0,
-        duration: 0.38,
-        stagger: { amount: 0.06, from: 'edges' },
-        ease: 'power4.in'
+        duration: 0.52,
+        stagger: { amount: 0.12, from: 'center' },
+        ease: 'back.out(1.15)'
       },
-      0.60
+      1.32
     );
 
-    // PHASE 3 (0.98s -> 1.24s): "砰——铿！！" Heavy Camera Shake + Seam Shockwave + 28 Radial Sparks
-    faceplateTl
-      .to(shakeStage, { x: -16, y: 12, duration: 0.038, ease: 'power2.out' }, 0.98)
-      .to(shakeStage, { x: 14, y: -10, duration: 0.042, ease: 'none' }, 1.018)
-      .to(shakeStage, { x: -9, y: 7, duration: 0.042, ease: 'none' }, 1.06)
-      .to(shakeStage, { x: 6, y: -4, duration: 0.045, ease: 'none' }, 1.102)
-      .to(shakeStage, { x: 0, y: 0, duration: 0.06, ease: 'power2.out' }, 1.147)
-      .to(
-        shockRing,
-        {
-          autoAlpha: 0.95,
-          duration: 0.03
-        },
-        0.98
-      )
+    // PHASE 2B (1.88s -> 2.58s): Crimson Cranium Dome, Ear Pods, Jaw Cowls, Chin Cup & Mark-85 Shoulders Clamp In
+    tl.to(waveCrimson, { autoAlpha: 1, duration: 0.10, ease: 'none' }, 1.88);
+    tl.to(
+      waveCrimson,
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        duration: 0.56,
+        stagger: { amount: 0.16, from: 'edges' },
+        ease: 'power3.out'
+      },
+      1.88
+    );
+
+    // PHASE 2C (2.26s -> 2.82s): 6 Golden Faceplate Sub-Plates Assemble Above Face & Weld Seamless
+    tl.to(goldSubs, { autoAlpha: 1, duration: 0.10, ease: 'none' }, 2.26);
+    tl.to(
+      goldSubs,
+      {
+        x: 0,
+        y: 0,
+        rotation: 0,
+        duration: 0.48,
+        stagger: { amount: 0.10, from: 'edges' },
+        ease: 'power3.out'
+      },
+      2.26
+    );
+    tl.to(eyeBezels, { autoAlpha: 1, duration: 0.16 }, 2.66)
+      .to(goldSeams, { strokeOpacity: 0, strokeWidth: 0, duration: 0.18 }, 2.68)
+      .to(unifiedSheen, { autoAlpha: 1, duration: 0.18 }, 2.68);
+
+    // PHASE 3 (2.84s -> 3.05s): ICONIC GOLDEN FACEPLATE SLAM-DOWN ("砰——哐咔！！咔哒！")
+    tl.to(
+      goldenMask,
+      {
+        y: 0,
+        scale: 1,
+        duration: 0.21,
+        ease: 'power4.in'
+      },
+      2.84
+    );
+
+    // Heavy Impact Camera Shake + Golden Shockwave Ring + 32 Radial Seam Sparks at t = 3.05s
+    tl.to(shakeStage, { x: -18, y: 14, duration: 0.038, ease: 'power2.out' }, 3.05)
+      .to(shakeStage, { x: 15, y: -11, duration: 0.042, ease: 'none' }, 3.088)
+      .to(shakeStage, { x: -10, y: 8, duration: 0.042, ease: 'none' }, 3.13)
+      .to(shakeStage, { x: 6, y: -5, duration: 0.045, ease: 'none' }, 3.172)
+      .to(shakeStage, { x: 0, y: 0, duration: 0.065, ease: 'power2.out' }, 3.217)
+      .to(shockRing, { autoAlpha: 0.96, duration: 0.03 }, 3.05)
       .to(
         shockRing,
         {
           autoAlpha: 0,
-          attr: { r: 790, 'stroke-width': 1.2 },
-          duration: 0.42,
+          attr: { r: 820, 'stroke-width': 1.2 },
+          duration: 0.48,
           ease: 'power2.out'
         },
-        1.01
+        3.08
       )
-      .to(sparks, { autoAlpha: 1, duration: 0.02 }, 0.98)
-      .to(sparks, { autoAlpha: 0, scale: 1.58, duration: 0.38, ease: 'power3.out' }, 1.0)
-      .to(cadLines, { autoAlpha: 0.14, duration: 0.22 }, 1.02);
+      .to(sparks, { autoAlpha: 1, duration: 0.025 }, 3.05)
+      .to(sparks, { autoAlpha: 0, scale: 1.42, duration: 0.42, ease: 'power3.out' }, 3.075)
+      .to(cadLines, { autoAlpha: 0.16, duration: 0.28 }, 3.06);
 
-    // PHASE 4 (1.24s -> 1.84s): High-Voltage Optic Ignition & Marvel Horizontal Anamorphic Flare
-    faceplateTl
-      .to(eyes, { autoAlpha: 1, duration: 0.14, ease: 'power3.out' }, 1.24)
-      .to(anamorphic, { autoAlpha: 1, scaleX: 1, duration: 0.24, ease: 'expo.out' }, 1.27);
+    // PHASE 4 (3.30s -> 4.35s): High-Voltage Arc Optic & Chest Reactor Ignition + 1.0s Hero Hold
+    tl.to([eyes, chestArc], { autoAlpha: 1, duration: 0.22, ease: 'power3.out' }, 3.30)
+      .to(anamorphic, { autoAlpha: 1, scaleX: 1, duration: 0.28, ease: 'expo.out' }, 3.38);
 
-    // PHASE 5 (1.84s -> 2.34s): 4-Way Mechanical Armor Rail Parting into Cockpit
-    faceplateTl
-      .to(anamorphic, { autoAlpha: 0, scaleY: 0.15, duration: 0.16, ease: 'power2.in' }, 1.82)
-      .to(cadLines, { autoAlpha: 0, duration: 0.14 }, 1.82)
-      .to(exitTop, { y: -560, duration: 0.48, ease: 'power3.inOut' }, 1.84)
-      .to(exitBot, { y: 520, duration: 0.48, ease: 'power3.inOut' }, 1.84)
-      .to(exitLeft, { x: -780, duration: 0.48, ease: 'power3.inOut' }, 1.86)
-      .to(exitRight, { x: 780, duration: 0.48, ease: 'power3.inOut' }, 1.86)
-      .to(backdrop, { autoAlpha: 0, duration: 0.36, ease: 'power2.inOut' }, 1.96);
+    // PHASE 5 (4.35s -> 5.05s): Hydraulic Armor Decompression & 4-Way Mechanical Hangar Parting
+    tl.to(anamorphic, { autoAlpha: 0, scaleY: 0.15, duration: 0.18, ease: 'power2.in' }, 4.34)
+      .to([cadLines, hudRings], { autoAlpha: 0, duration: 0.18 }, 4.34)
+      .to(goldenMask, { y: -110, duration: 0.34, ease: 'power2.inOut' }, 4.35)
+      .to(exitTop, { y: -820, duration: 0.62, ease: 'power3.inOut' }, 4.38)
+      .to(exitBot, { y: 360, duration: 0.62, ease: 'power3.inOut' }, 4.38)
+      .to(exitLeft, { x: -640, duration: 0.62, ease: 'power3.inOut' }, 4.40)
+      .to(exitRight, { x: 640, duration: 0.62, ease: 'power3.inOut' }, 4.40)
+      .to(backdrop, { autoAlpha: 0, duration: 0.46, ease: 'power2.inOut' }, 4.58);
 
+    return tl;
+  }
+
+  function playFaceplateBoot(fromGesture) {
+    const bootEl = document.getElementById('faceplate-boot');
+    const unlockBtn = document.getElementById('fp-reactor-unlock');
+    if (!bootEl || !window.gsap) {
+      if (bootEl) bootEl.hidden = true;
+      return;
+    }
+
+    clearUnlockListeners();
+    if (faceplateTl) {
+      faceplateTl.kill();
+      faceplateTl = null;
+    }
+    if (window.StarkAudio) {
+      window.StarkAudio.stopBootAudio();
+    }
+
+    const seekParam = new URLSearchParams(window.location.search).get('bootT');
+    bootEl.hidden = false;
+    bootEl.classList.remove('is-gated');
+    if (unlockBtn) unlockBtn.hidden = true;
+    document.documentElement.classList.add('boot-lock');
+
+    faceplateTl = buildFaceplateTimeline(seekParam);
+
+    // 1. Deterministic Frame-Freeze Mode (?bootT=N) for Keyframe Visual QA
     if (seekParam !== null && !Number.isNaN(parseFloat(seekParam))) {
       faceplateTl.pause(parseFloat(seekParam));
+      return;
+    }
+
+    // 2. Direct User Gesture (Replay Button / Reactor Unlock Click): Guaranteed 100% Real Audio!
+    if (fromGesture && window.StarkAudio) {
+      window.StarkAudio.playMechaAssemblyFromGesture(() => {
+        if (faceplateTl) faceplateTl.play(0);
+      });
+      return;
+    }
+
+    // 3. Initial Page Load / F5 Refresh: Try Unmuted Autoplay First!
+    if (window.StarkAudio) {
+      window.StarkAudio.tryPlayMechaBoot().then((playedWithSound) => {
+        if (!faceplateTl) return;
+        if (playedWithSound) {
+          // Browser allowed unmuted autoplay (or user muted via icon): run full 5.05s in lockstep!
+          faceplateTl.play(0);
+        } else {
+          // Browser blocked fresh-F5 unmuted audio: sketch glowing CAD blueprint to 0.92s & hold on
+          // pulsing Arc Reactor Ignition Core so 1 click anywhere unleashes 100% full audio + 5s assembly!
+          bootEl.classList.add('is-gated');
+          if (unlockBtn) unlockBtn.hidden = false;
+          faceplateTl.tweenFromTo(0, 0.92);
+
+          const igniteWithSound = (ev) => {
+            if (ev && ev.type === 'keydown' && ev.key === 'Tab') return;
+            clearUnlockListeners();
+            playFaceplateBoot(true);
+          };
+          window.addEventListener('pointerdown', igniteWithSound, { capture: true, once: true });
+          window.addEventListener('keydown', igniteWithSound, { capture: true, once: true });
+          pendingUnlockCleanup = () => {
+            window.removeEventListener('pointerdown', igniteWithSound, { capture: true });
+            window.removeEventListener('keydown', igniteWithSound, { capture: true });
+          };
+        }
+      });
+    } else {
+      faceplateTl.play(0);
     }
   }
 
